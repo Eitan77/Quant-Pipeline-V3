@@ -1,6 +1,15 @@
-# V3 strategy research — working index
+# V3 strategy research â€” working index
 
-Updated: 2026-09-28. This is the compact entry point; detailed evidence stays in linked reports and Parquet files.
+Updated: 2026-10-05. This is the compact entry point; detailed evidence stays in linked reports and Parquet files.
+
+**CURRENT run: [OHLCV-only plan](MARKET_STRUCTURE_NEXT_FEATURES_20261005.md),61 declared columns/574 pairs,1/2/3/5/10/15-minute targets. The subminute quote/trade drafts below are superseded/deferred. No tick acquisition needed. Successor `ohlcv_intraday_states_cached_20261006` resumed from 90/750 committed tasks with shared SQL membership and a persistent all-target cache. Full-year parity gate measured 25.7% less distribution time; overall batch throughput remains pending. Both earlier runs are preserved; features, targets and periods are unchanged. See [throughput investigation](OHLCV_RUN_SPEED_INVESTIGATION_20261006.md).**
+
+
+**New-run broad completion:** no convincing primary strategy survived; final 900-attempt opening-shock replay failed. See [saved results](INTRADAY_EXPANSION_RESEARCH_20261005.md#broad-completion-outcome). Move to actual NBBO/trade features; replacement run not launched.
+
+**Latest new-run work:** [Intraday expansion candidates and market-structure restart](INTRADAY_EXPANSION_RESEARCH_20261005.md). Recovery short is saved for later; current mandate is a higher-frequency, broadly applicable structure alpha with reduced market-trend dependence. Earlier leaders below belong to separate historical campaigns.
+
+The bounded higher-frequency restart found no stronger executable winner. Two initially positive quote samples both failed 144-attempt expansions. [Next feature scope](MARKET_STRUCTURE_NEXT_FEATURES_20261005.md) is prepared; continuous quote/trade input readiness is required before a replacement pipeline run.
 
 **Active research:** mechanism-first short-hold consistency and quote execution. Broad replay completed (187features,8269configurations). The earlier four-hour leader is retained as a benchmark, not the target design. Latest coverage-complete benchmark is documented below; old pauses and incomplete headlines are historical.
 
@@ -8,8 +17,8 @@ Updated: 2026-09-28. This is the compact entry point; detailed evidence stays in
 
 - Maximize executable account profit, not pooled edge size. Test ticker/time subsets, signal tails, confirmations, crossings, selective entries, and capital recycling.
 - Intraday only: exit at least five minutes before the actual exchange close, including early closes.
-- Costs: **−1, 0, 1, 2, 3, 4, 5 bps per side**, with no additional hidden friction assumption.
-- Entire **2025-05-01–2026-04-30** is discovery. May 2026 onward remains untouched for later validation.
+- Costs: **âˆ’1, 0, 1, 2, 3, 4, 5 bps per side**, with no additional hidden friction assumption.
+- Entire **2025-05-01â€“2026-04-30** is discovery. May 2026 onward remains untouched for later validation.
 - User permits one position at a time with **100% equity notional**, selecting the best simultaneous opportunity causally.
 
 ## Earlier findings (superseded where noted)
@@ -18,8 +27,8 @@ Updated: 2026-09-28. This is the compact entry point; detailed evidence stays in
 |---|---|---|
 | Top-one opening short + reversal backup | **58.63% at 1 bp/side; 30.54% at 5 bps/side**; 0.97 trades/day; daily Sharpe 1.63; one-minute-open marked drawdown 17.36% | Strongest current positive-cost full-equity candidate; about 69% of net additive profit comes from five trades. |
 | Diversified opening short combination, 10 slots | **29.24% at 1 bp/side**, 9.61% at 5; 8.21 trades/day; daily Sharpe 2.71; daily drawdown 3.58% | Lower concentration; figures average five deterministic tie orders. |
-| 10-minute acceleration-confirmed short | **49.09% at zero cost; 172.06% at −1 bp/side**; 11.98 trades/day; loses at +1 bp/side | Genuine frequent-trading lead under cheap execution assumptions; one-minute extra-delay diagnostic remains positive at zero cost. |
-| 5-minute high-frequency short | **47.98% at zero cost; 1,323.35% at −1 bp/side**; 45.10 trades/day | Mostly rebate-sensitive arithmetic. Gross edge is only 0.399 bp/trade and falls to 0.056 with one extra minute of delay. |
+| 10-minute acceleration-confirmed short | **49.09% at zero cost; 172.06% at âˆ’1 bp/side**; 11.98 trades/day; loses at +1 bp/side | Genuine frequent-trading lead under cheap execution assumptions; one-minute extra-delay diagnostic remains positive at zero cost. |
+| 5-minute high-frequency short | **47.98% at zero cost; 1,323.35% at âˆ’1 bp/side**; 45.10 trades/day | Mostly rebate-sensitive arithmetic. Gross edge is only 0.399 bp/trade and falls to 0.056 with one extra minute of delay. |
 | 15-minute fresh-cross short | **19.08% at 1 bp/side**; 0.92 trades/day | Timing check survives, but frequency is limited and second-half performance is much stronger. |
 | Full-year-selected ticker list | 50.61% at 1 bp/side, five slots | Earlier-selected tickers applied later produced only about 0.54%; aggressive discovery lead, weak selection stability. |
 
@@ -83,3 +92,10 @@ Keep the top-one core and diversified version separate. Before accessing OOS, fr
 ## Edge spreads and long-only
 
 [Matched spread and high-margin long-only tests](V3_SPREAD_LONG_ONLY_2026-09-28.md). Pair-aware unmatched-leg unwind included.
+
+
+**Next run design:** [actual liquidity/flow plan](MARKET_STRUCTURE_NEXT_FEATURES_20261005.md) and [explicit feature/pair manifest](MICROSTRUCTURE_RUN_DESIGN_20261005.json). Continuous discovery-only data and a measured pilot precede launch.
+
+**Revised horizons:** next run targets3/5/10/15-minute holds, with1-minute control;50 columns/44 pairs include persistent flow states. Core formula verifier passes28 checks; production real-data parity remains pending.
+
+**Two further design reviews completed:**50 features/414 mechanistic pairs with per-surface5s through15m targets;99 explicit terminal/execution/path labels,36 verifier checks. See current plan and target ledgers; supersedes the44-pair/minute-only draft.

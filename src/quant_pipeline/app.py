@@ -53,20 +53,24 @@ def _states(rank10,res):
     return np.minimum((rank10.astype(np.uint16)*3)//10,2).astype(np.uint8)
 
 def run_pipeline(*,research,machine,resume=False):
+    from quant_pipeline.production.research_jobs import worker_lock
+    # A rejected caller must never mutate the owner's request or telemetry.
+    with worker_lock(Path(machine["run_root"])/"numerical_owner.lock"):
+        request=Path(machine['run_root'])/research['run_name']/'request.yaml'
+        if request.exists() and yaml.safe_load(request.read_text(encoding='utf-8'))!=research:
+            raise ValueError('Stored request differs; use a new run name')
+        return _run_owned_pipeline(research=research,machine=machine,resume=resume)
+
+
+def _run_owned_pipeline(*,research,machine,resume=False):
     run_id=research["run_name"]; run_dir=Path(machine["run_root"])/run_id; run_dir.mkdir(parents=True,exist_ok=True); telemetry=Telemetry(run_dir); start=time.perf_counter(); reused=[]
     request_path=run_dir/"request.yaml"
     if not request_path.exists(): request_path.write_text(yaml.safe_dump(research,sort_keys=False),encoding="utf-8")
     for p in (machine["cache_root"],machine["scratch_root"],machine["duckdb_temp"]): Path(p).mkdir(parents=True,exist_ok=True)
     if research.get("fixture") in ("external_port",None):
         from quant_pipeline.production.runner import V3ProductionRunner
-        from quant_pipeline.production.research_jobs import worker_lock
         try:
-            with worker_lock(Path(machine["run_root"])/"numerical_owner.lock"):
-                if 'hf_intraday' in research:
-                    from quant_pipeline.hf_intraday.runner import run_hf
-                    result=run_hf(research,machine,Path(__file__).resolve().parents[2],telemetry)
-                else:
-                    result=V3ProductionRunner(research=research,machine=machine,repo_root=Path(__file__).resolve().parents[2],telemetry=telemetry).run()
+            result=V3ProductionRunner(research=research,machine=machine,repo_root=Path(__file__).resolve().parents[2],telemetry=telemetry).run()
         except Exception as error:
             telemetry.status.update({"stage":"failed","last_error":f"{type(error).__name__}: {error}",
                                      "elapsed_seconds":time.perf_counter()-start})

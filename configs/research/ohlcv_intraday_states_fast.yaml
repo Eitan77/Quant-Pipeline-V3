@@ -1,0 +1,33 @@
+run_name: ohlcv_intraday_states_fast_20261006
+mode: production
+fixture: null
+periods:
+  discovery:
+    start: '2025-05-01'
+    end: '2026-04-30'
+  replication:
+    start: '2026-05-01'
+    end: '2026-08-31'
+    sealed: true
+  final_holdout:
+    start: '2026-09-01'
+    end: null
+    sealed: true
+allow_replication_access: false
+allow_final_holdout_access: false
+resolutions:
+- 3
+- 5
+- 10
+discovery:
+  canonical_duals: exact_list
+  single_parent_gate: false
+  retain_negative_effects: true
+feature_pack:
+  id: ohlcv_intraday_states_v1
+  settings: {}
+evidence:
+  profile: comprehensive
+  mandatory_groupings:
+  - - security
+  - - month

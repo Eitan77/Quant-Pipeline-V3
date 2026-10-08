@@ -23,11 +23,11 @@ extern "C" __global__ void accumulate(
     int cells[1] = {(int)code_map[a]};
     if (!singles) cells[0] = cells[0] * JOINT_CODES + code_map[b];
     #else
-    int cells[3] = {a % 3, (a / 3) % 5, a / 15};
+    int cells[4] = {0, a % 3, (a / 3) % 5, a / 15};
     if (!singles) {
-        cells[0] = cells[0] * 3 + b % 3;
-        cells[1] = cells[1] * 5 + (b / 3) % 5;
-        cells[2] = cells[2] * 10 + b / 15;
+        cells[1] = cells[1] * 3 + b % 3;
+        cells[2] = cells[2] * 5 + (b / 3) % 5;
+        cells[3] = cells[3] * 10 + b / 15;
     }
     #endif
     for (int family = 0; family < families; ++family) {
@@ -56,11 +56,11 @@ extern "C" __global__ void accumulate(
 '''
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def _kernel(pair_tile, joint_codes=0):
     import cupy
     options = ["--std=c++11", f"-DPAIR_TILE={pair_tile}", f"-DJOINT_CODES={joint_codes}",
-               f"-DRESOLUTIONS={1 if joint_codes else 3}"]
+               f"-DRESOLUTIONS={1 if joint_codes else 4}"]
     # A full toolkit is optional when CUDA runtime headers are installed by pip.
     try:
         import nvidia.cuda_runtime
@@ -87,11 +87,11 @@ class FusedSegmentedBatch:
             size = max(task["group_stop"] for task, _ in live if task["grouping_id"] == family)
             offsets.append(sum(table.size for table in tables))
             sizes.append(size)
-            table = np.full((size, 3 if joint_codes is None else 1), -1, np.int64)
+            table = np.full((size, 4 if joint_codes is None else 1), -1, np.int64)
             for index, (task, _) in enumerate(live):
                 if task["grouping_id"] != family:
                     continue
-                column = (3, 5, 10).index(task["resolution"]) if joint_codes is None else 0
+                column = (1, 3, 5, 10).index(task["resolution"]) if joint_codes is None else 0
                 view = table[task["group_start"]:task["group_stop"], column]
                 if (view >= 0).any():
                     raise ValueError("Overlapping fused subgroup partitions")
@@ -216,9 +216,9 @@ class ResidentEvidenceGrid:
             [self.target_index[target] for target in target_ids], self.joint_codes)
         self._scan(fused, cancelled)
         projections = {}
-        for resolution in (3, 5, 10):
+        for resolution in (1, 3, 5, 10):
             codes = self.joint_codes
-            decoded = codes % 3 if resolution == 3 else (codes//3) % 5 if resolution == 5 else codes//15
+            decoded = codes * 0 if resolution == 1 else codes % 3 if resolution == 3 else (codes//3) % 5 if resolution == 5 else codes//15
             mapping = decoded if singles else (decoded[:, None]*resolution+decoded[None, :]).reshape(-1)
             projections[resolution] = torch.as_tensor(mapping, dtype=torch.int64, device=self.bins.device)
         results = []

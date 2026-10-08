@@ -1,0 +1,62 @@
+id,family,window_minutes,formula,role,target_horizons_minutes,novelty
+shock_retention_10m,shock,10,d*ln(C_t/C_(e-1))/abs(r_e),signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+shock_retention_30m,shock,30,d*ln(C_t/C_(e-1))/abs(r_e),signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+shock_counterbody_10m,shock,10,"-d*sum(V_j*ln(C_j/O_j),j=e+1..t)/sum(V_j*abs(ln(C_j/O_j)),j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+shock_counterbody_30m,shock,30,"-d*sum(V_j*ln(C_j/O_j),j=e+1..t)/sum(V_j*abs(ln(C_j/O_j)),j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+shock_vol_contraction_10m,shock,10,"sqrt(mean(r_j^2,j=e+1..t))/s_e",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+shock_vol_contraction_30m,shock,30,"sqrt(mean(r_j^2,j=e+1..t))/s_e",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+shock_participation_10m,shock,10,"mean(relative_volume_j,j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+shock_participation_30m,shock,30,"mean(relative_volume_j,j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+shock_age_30m,shock,30,t-e,context,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_break_accept_20m,level,20,d*(C_t-B_e)/ATR_e_prior,signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_break_accept_60m,level,60,d*(C_t-B_e)/ATR_e_prior,signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_break_dwell_20m,level,20,"mean(I(d*(C_j-B_e)>0),j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_break_dwell_60m,level,60,"mean(I(d*(C_j-B_e)>0),j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_retest_distance_20m,level,20,"min(distance(B_e,[L_j,H_j]),j=e+1..t)/ATR_e_prior",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_retest_distance_60m,level,60,"min(distance(B_e,[L_j,H_j]),j=e+1..t)/ATR_e_prior",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_break_reject_20m,level,20,"mean(I(d*(C_j-B_e)<0 AND ((d==1 AND H_j>B_e) OR (d==-1 AND L_j<B_e))),j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_break_reject_60m,level,60,"mean(I(d*(C_j-B_e)<0 AND ((d==1 AND H_j>B_e) OR (d==-1 AND L_j<B_e))),j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_break_participation_20m,level,20,"mean(relative_volume_j,j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+frozen_break_participation_60m,level,60,"mean(relative_volume_j,j=e+1..t)",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+impact_asymmetry_5m,effort,5,"ln((sum(max(r_j,0))/sum(D_j*I(r_j>0)))/(sum(max(-r_j,0))/sum(D_j*I(r_j<0)))),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+impact_asymmetry_15m,effort,15,"ln((sum(max(r_j,0))/sum(D_j*I(r_j>0)))/(sum(max(-r_j,0))/sum(D_j*I(r_j<0)))),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+high_activity_low_progress_5m,effort,5,"sum(V_j*I(relative_volume_j>prior_q90_relative_volume_j AND abs(r_j)<prior_q25_abs_return_j))/sum(V_j),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+high_activity_low_progress_15m,effort,15,"sum(V_j*I(relative_volume_j>prior_q90_relative_volume_j AND abs(r_j)<prior_q25_abs_return_j))/sum(V_j),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+range_overlap_5m,compression,5,"mean(max(0,min(H_j,H_(j-1))-max(L_j,L_(j-1)))/(max(H_j,H_(j-1))-min(L_j,L_(j-1)))),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+range_overlap_15m,compression,15,"mean(max(0,min(H_j,H_(j-1))-max(L_j,L_(j-1)))/(max(H_j,H_(j-1))-min(L_j,L_(j-1)))),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+volume_price_alignment_5m,effort,5,"sum(r_j)/sum(abs(r_j))-sum(V_j*sign(r_j))/sum(V_j),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+volume_price_alignment_15m,effort,15,"sum(r_j)/sum(abs(r_j))-sum(V_j*sign(r_j))/sum(V_j),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+participation_leads_price_15m,effort,15,"Corr(r_j,ln(relative_volume_(j-1))),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+participation_leads_price_30m,effort,30,"Corr(r_j,ln(relative_volume_(j-1))),j in W_30",signal,"[3, 5, 10, 15]",new event/composite formula
+bar_volume_concentration_5m,effort,5,"sum((V_j/sum(V_j))^2),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+bar_volume_concentration_15m,effort,15,"sum((V_j/sum(V_j))^2),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+body_gap_disagreement_5m,print_control,5,"sum(ln(C_j/O_j))-sum(ln(O_j/C_(j-1))),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+body_gap_disagreement_15m,print_control,15,"sum(ln(C_j/O_j))-sum(ln(O_j/C_(j-1))),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+range_close_resilience_5m,effort,5,"sum((H_j-L_j)*sign(r_j))/sum(H_j-L_j)-sum(r_j)/sum(abs(r_j)),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+range_close_resilience_15m,effort,15,"sum((H_j-L_j)*sign(r_j))/sum(H_j-L_j)-sum(r_j)/sum(abs(r_j)),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+range_path_efficiency_5m,compression,5,"abs(C_t-C_(t-5))/sum(TR_j),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+range_path_efficiency_15m,compression,15,"abs(C_t-C_(t-15))/sum(TR_j),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+rejection_skew_5m,level,5,"sum((min(O_j,C_j)-L_j)-(H_j-max(O_j,C_j)))/sum(H_j-L_j),j in W_5",signal,"[1, 2, 3, 5, 10, 15]",time aggregation of existing wick idea; control
+rejection_skew_15m,level,15,"sum((min(O_j,C_j)-L_j)-(H_j-max(O_j,C_j)))/sum(H_j-L_j),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",time aggregation of existing wick idea; control
+typical_anchor_accept_10m,volume_anchor,10,"d*(C_t-AV_typical(e,t))/ATR_e_prior",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+typical_anchor_accept_30m,volume_anchor,30,"d*(C_t-AV_typical(e,t))/ATR_e_prior",signal,"[3, 5, 10, 15]",new event/composite formula
+typical_volume_balance_15m,volume_anchor,15,"sum(V_j*sign(C_t-P_j))/sum(V_j),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+typical_volume_balance_30m,volume_anchor,30,"sum(V_j*sign(C_t-P_j))/sum(V_j),j in W_30",signal,"[3, 5, 10, 15]",new event/composite formula
+typical_profile_node_distance_15m,volume_anchor,15,(C_t-profile_center_of_largest_volume_bin)/ATR_t_prior,signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+typical_profile_node_distance_30m,volume_anchor,30,(C_t-profile_center_of_largest_volume_bin)/ATR_t_prior,signal,"[3, 5, 10, 15]",new event/composite formula
+typical_profile_concentration_15m,volume_anchor,15,"sum((bin_volume/sum(V_j))^2),five bins over W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+typical_profile_concentration_30m,volume_anchor,30,"sum((bin_volume/sum(V_j))^2),five bins over W_30",signal,"[3, 5, 10, 15]",new event/composite formula
+volume_weighted_slope_gap_15m,volume_anchor,15,"(Slope(ln(C_j),V_j)-Slope(ln(C_j),1))/s_t_prior,j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+volume_weighted_slope_gap_30m,volume_anchor,30,"(Slope(ln(C_j),V_j)-Slope(ln(C_j),1))/s_t_prior,j in W_30",signal,"[3, 5, 10, 15]",new event/composite formula
+low_activity_share_5m,activity,5,"mean(relative_volume_j<0.5),j in W_5",signal,"[1, 2, 3, 5, 10]",new event/composite formula
+low_activity_share_15m,activity,15,"mean(relative_volume_j<0.5),j in W_15",signal,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+stale_close_share_5m,print_control,5,"mean(C_j==C_(j-1)),j in W_5",context,"[1, 2, 3, 5, 10]",new event/composite formula
+stale_close_share_15m,print_control,15,"mean(C_j==C_(j-1)),j in W_15",context,"[1, 2, 3, 5, 10, 15]",new event/composite formula
+roll_bounce_proxy_15m,print_control,15,"2*sqrt(max(-Cov(deltaC_j,deltaC_(j-1)),0))/C_t; require 15 paired differences",context,"[1, 2, 3, 5, 10, 15]",existing legacy concept; executable-noise control
+roll_bounce_proxy_30m,print_control,30,"2*sqrt(max(-Cov(deltaC_j,deltaC_(j-1)),0))/C_t; require 30 paired differences",context,"[3, 5, 10, 15]",existing legacy concept; executable-noise control
+relative_activity_1m,activity,1,"sum(V_j)/sum(prior_same_clock_median_volume_j),j in W_1",context,"[1, 2, 3, 5]",existing volume idea; matched-lookback context
+relative_activity_3m,activity,3,"sum(V_j)/sum(prior_same_clock_median_volume_j),j in W_3",context,"[1, 2, 3, 5]",existing volume idea; matched-lookback context
+relative_activity_5m,activity,5,"sum(V_j)/sum(prior_same_clock_median_volume_j),j in W_5",context,"[1, 2, 3, 5, 10]",existing volume idea; matched-lookback context
+relative_activity_15m,activity,15,"sum(V_j)/sum(prior_same_clock_median_volume_j),j in W_15",context,"[1, 2, 3, 5, 10, 15]",existing volume idea; matched-lookback context
+activity_reentry_3_15m,activity,15,"mean(relative_volume,last3 completed bars)/mean(relative_volume,preceding12 completed bars)-1",signal,"[1, 2, 3, 5, 10, 15]",new activity-transition composite
+variance_transition_5_15m,compression,15,"mean(r_j^2,last5 completed bars)/mean(r_j^2,preceding10 completed bars)-1",signal,"[1, 2, 3, 5, 10, 15]",non-overlapping variance-state comparison; related old prevol controls

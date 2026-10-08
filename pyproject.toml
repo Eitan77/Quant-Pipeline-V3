@@ -23,7 +23,7 @@ quant-v3 = "quant_pipeline.__main__:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.setuptools.package-data]
-"quant_pipeline.hf_intraday" = ["spec.json"]
+"quant_pipeline.features.intraday_expansion" = ["spec.json"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

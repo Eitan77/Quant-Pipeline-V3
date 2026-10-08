@@ -1,0 +1,51 @@
+feature,role,input_window_seconds,target_horizons_seconds,reason
+spread_bps,context,30,5;15;30;60;120;180;300;600;900,Cost/activity context; attached signal governs pair horizon.
+spread_tod_rank,context,30,5;15;30;60;120;180;300;600;900,Cost/activity context; attached signal governs pair horizon.
+touch_depth_tod_rank,context,30,5;15;30;60;120;180;300;600;900,Cost/activity context; attached signal governs pair horizon.
+touch_imbalance_5s,signal,5,5;15;30;60;120;180,"Five-second input; short forecast first, with decay through3m."
+touch_imbalance_30s,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+microprice_displacement,signal,5,5;15;30;60;120;180,Current touch/print or very fast pressure; include5/15/30s decay controls.
+touch_ofi_5s,signal,5,5;15;30;60;120;180,"Five-second input; short forecast first, with decay through3m."
+touch_ofi_30s,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+ofi_acceleration,signal,10,5;15;30;60;120;180,Current touch/print or very fast pressure; include5/15/30s decay controls.
+quote_mid_direction_5s,signal,5,5;15;30;60;120;180,"Five-second input; short forecast first, with decay through3m."
+quote_mid_direction_30s,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+quote_churn,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+spread_change,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+depth_change,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+signed_trade_flow_5s,signal,5,5;15;30;60;120;180,"Five-second input; short forecast first, with decay through3m."
+signed_trade_flow_30s,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+signed_trade_flow_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.
+trade_dollars_tod_rank,context,30,5;15;30;60;120;180;300;600;900,Cost/activity context; attached signal governs pair horizon.
+trade_count_tod_rank,context,30,5;15;30;60;120;180;300;600;900,Cost/activity context; attached signal governs pair horizon.
+mean_trade_size_tod_rank,context,30,5;15;30;60;120;180;300;600;900,Cost/activity context; attached signal governs pair horizon.
+large_trade_share,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+last_trade_mid_dislocation,signal,5,5;15;30;60;120;180,Current touch/print or very fast pressure; include5/15/30s decay controls.
+trade_price_bias_5s,signal,5,5;15;30;60;120;180,"Five-second input; short forecast first, with decay through3m."
+trade_price_bias_30s,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+mid_return_5s,signal,5,5;15;30;60;120;180,"Five-second input; short forecast first, with decay through3m."
+mid_return_30s,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+flow_response_gap,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+ofi_response_gap,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+signed_impact_5s,signal,5,5;15;30;60;120;180,"Five-second input; short forecast first, with decay through3m."
+signed_impact_30s,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+flow_reversal,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+flow_persistence,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+shock_retention,signal,600,15;30;60;120;180;300;600;900,Observed event state; test immediate response plus persistence to15m.
+shock_spread_recovery,signal,600,15;30;60;120;180;300;600;900,Observed event state; test immediate response plus persistence to15m.
+shock_depth_recovery,signal,600,15;30;60;120;180;300;600;900,Observed event state; test immediate response plus persistence to15m.
+shock_counterflow,signal,600,15;30;60;120;180;300;600;900,Observed event state; test immediate response plus persistence to15m.
+level_dwell,signal,600,15;30;60;120;180;300;600;900,Observed event state; test immediate response plus persistence to15m.
+level_reclaim,signal,600,15;30;60;120;180;300;600;900,Observed event state; test immediate response plus persistence to15m.
+breakout_flow_support,signal,600,15;30;60;120;180;300;600;900,Observed event state; test immediate response plus persistence to15m.
+peer_flow_dislocation,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+peer_mid_dislocation,signal,30,15;30;60;120;180;300,"Thirty-second or peer-response state; test15s-5m, not only long holds."
+touch_imbalance_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.
+touch_ofi_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.
+signed_trade_flow_300s,signal,300,60;120;180;300;600;900,Five-minute accumulated flow; test1-15m persistence.
+trade_price_bias_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.
+mid_return_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.
+signed_impact_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.
+flow_response_gap_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.
+ofi_response_gap_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.
+flow_persistence_120s,signal,120,30;60;120;180;300;600;900,Two-minute accumulated state; fast resolution and3-15m continuation/reversal.

@@ -57,7 +57,7 @@ def group_cells(con, *, table, pair_id, target_id, resolution, group_id,
     """Exact stored subgroup lookup; caller supplies coverage if the row is absent."""
     if not re.fullmatch(r"[a-z][a-z0-9_]*", table):
         raise ValueError("Invalid table")
-    if resolution not in (3, 5, 10) or not 1 <= limit <= 1000 or after_cell < -1:
+    if resolution not in (1, 3, 5, 10) or not 1 <= limit <= 1000 or after_cell < -1:
         raise ValueError("Invalid page request")
     parameters = [pair_id, target_id, resolution, group_id]
     where = "pair_id=? AND target_id=? AND resolution=? AND group_id=?"

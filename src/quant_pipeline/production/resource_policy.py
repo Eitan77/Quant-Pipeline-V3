@@ -7,8 +7,9 @@ import psutil
 class ResourcePolicy:
     def __init__(self, machine):
         self.machine = machine
-        self.host_reserve = int(machine.get("host_reserve_gb", 6) * (1 << 30))
-        self.gpu_ceiling = int(machine.get("gpu_working_ceiling_gb", 9.5) * (1 << 30))
+        budget=machine.get('resource_budget',{})
+        self.host_reserve = int(machine.get("host_reserve_gb", budget.get('reserve_ram_gb',6)) * (1 << 30))
+        self.gpu_ceiling = int(machine.get("gpu_working_ceiling_gb", budget.get('vram_soft_limit_gb',9.5)) * (1 << 30))
 
     def state_budget(self, device="cpu"):
         host_free = max(0, psutil.virtual_memory().available - self.host_reserve)
@@ -19,6 +20,11 @@ class ResourcePolicy:
             import torch
             free, _ = torch.cuda.mem_get_info(device)
             budget = min(5 * (1 << 30), host_free, self.gpu_ceiling, int(free * .5))
+        if 'evidence_state_budget_gb' in self.machine:
+            cap=float(self.machine['evidence_state_budget_gb'])
+            if not 0 < cap <= 5:
+                raise ValueError('Evidence accumulator cap must be in (0, 5] GiB')
+            budget=min(budget,int(cap*(1<<30)))
         if budget < 16 * (1 << 20):
             raise MemoryError("Insufficient live host/GPU headroom for a subgroup tile")
         return int(budget)

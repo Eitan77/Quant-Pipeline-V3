@@ -1,0 +1,100 @@
+id,horizon_seconds,type,unit,formula
+fwd_midpoint_5s,5,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_5s,5,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_5s,5,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_5s,5,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_5s,5,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_5s,5,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_5s,5,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_5s,5,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_5s,5,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_5s,5,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_5s,5,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"
+fwd_midpoint_15s,15,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_15s,15,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_15s,15,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_15s,15,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_15s,15,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_15s,15,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_15s,15,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_15s,15,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_15s,15,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_15s,15,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_15s,15,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"
+fwd_midpoint_30s,30,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_30s,30,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_30s,30,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_30s,30,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_30s,30,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_30s,30,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_30s,30,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_30s,30,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_30s,30,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_30s,30,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_30s,30,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"
+fwd_midpoint_60s,60,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_60s,60,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_60s,60,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_60s,60,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_60s,60,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_60s,60,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_60s,60,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_60s,60,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_60s,60,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_60s,60,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_60s,60,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"
+fwd_midpoint_120s,120,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_120s,120,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_120s,120,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_120s,120,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_120s,120,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_120s,120,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_120s,120,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_120s,120,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_120s,120,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_120s,120,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_120s,120,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"
+fwd_midpoint_180s,180,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_180s,180,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_180s,180,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_180s,180,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_180s,180,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_180s,180,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_180s,180,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_180s,180,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_180s,180,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_180s,180,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_180s,180,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"
+fwd_midpoint_300s,300,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_300s,300,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_300s,300,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_300s,300,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_300s,300,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_300s,300,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_300s,300,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_300s,300,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_300s,300,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_300s,300,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_300s,300,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"
+fwd_midpoint_600s,600,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_600s,600,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_600s,600,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_600s,600,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_600s,600,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_600s,600,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_600s,600,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_600s,600,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_600s,600,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_600s,600,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_600s,600,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"
+fwd_midpoint_900s,900,moment,bps,10000*ln(m_(t+h)/m_t)
+fwd_beta_residual_900s,900,moment,bps,mid_return_bps_h - daily_prior_beta_h*benchmark_mid_return_bps_h
+fwd_factor_residual_900s,900,moment,bps,mid_return_bps_h - daily_prior_loadings_h dot factor_return_bps_h
+fwd_touch_long_900s,900,execution_diagnostic,bps,10000*(bid_(t+h+100ms)/ask_(t+100ms)-1)
+fwd_touch_short_900s,900,execution_diagnostic,bps,10000*(1-ask_(t+h+100ms)/bid_(t+100ms))
+long_mid_mfe_bps_900s,900,path_diagnostic,bps,"max(10000*ln(m_u/m_t)),u in[t,t+h]"
+long_mid_mae_bps_900s,900,path_diagnostic,bps,"min(10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mfe_bps_900s,900,path_diagnostic,bps,"max(-10000*ln(m_u/m_t)),u in[t,t+h]"
+short_mid_mae_bps_900s,900,path_diagnostic,bps,"min(-10000*ln(m_u/m_t)),u in[t,t+h]"
+time_to_mid_max_seconds_900s,900,path_diagnostic,seconds,"earliest argmax(m_u)-t,u in[t,t+h]"
+time_to_mid_min_seconds_900s,900,path_diagnostic,seconds,"earliest argmin(m_u)-t,u in[t,t+h]"

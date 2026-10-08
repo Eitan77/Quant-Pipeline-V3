@@ -218,6 +218,14 @@ class EvidenceReader:
             if array.ndim != 2 or not 0 <= ref["column"] < array.shape[1]:
                 raise ValueError("Invalid column mapping")
             values = array[start:stop, ref["column"]]
+            if ref.get('constant_zero'):
+                values = np.where(values == 255, 255, 0).astype(np.uint8)
+            if 'mask' in ref:
+                mask = ref['mask']
+                ranks = self._array(mask)[start:stop, mask['column']]
+                if mask['op'] not in {'le','ge'}: raise ValueError('Unknown state mask')
+                selected = ranks <= mask['threshold'] if mask['op']=='le' else ranks >= mask['threshold']
+                values = np.where(np.isfinite(ranks) & selected, values, 255).astype(np.uint8)
             result.append(values if indices is None else values[indices])
         return np.column_stack(result)
 

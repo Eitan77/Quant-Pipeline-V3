@@ -24,7 +24,7 @@ def preflight_comprehensive(repo_root,machine,scope,research):
     """Record the dense bound; streamed coverage only needs a bounded cache."""
     root=Path(machine["run_root"]); root.mkdir(parents=True,exist_ok=True)
     free=shutil.disk_usage(root).free
-    reserve=max(40*(1<<30),int(free*.25))
+    reserve=int(machine['disk_reserve_gb']*(1<<30)) if 'disk_reserve_gb' in machine else max(40*(1<<30),int(free*.25))
     budget=int(machine.get("evidence_disk_budget_gb",max(0,(free-reserve)*.5)/(1<<30))*(1<<30))
     definitions=research.get("evidence",{}).get("mandatory_groupings",[])
     if ["security"] not in definitions and ("security",) not in definitions:
@@ -50,22 +50,24 @@ def plan_storage(reader_manifest,run_root,machine,resolutions):
     """Budget pinned inputs and a bounded cache; report the dense bound separately."""
     root=Path(run_root)
     free=shutil.disk_usage(root).free
-    reserve=max(40*(1<<30),int(free*.25))
+    reserve=int(machine['disk_reserve_gb']*(1<<30)) if 'disk_reserve_gb' in machine else max(40*(1<<30),int(free*.25))
     derived=max(0,int((free-reserve)*.5))
     budget=int(machine.get("evidence_disk_budget_gb",derived/(1<<30))*(1<<30))
     dense=0; tasks=0
     for grid,record in reader_manifest["grids"].items():
-        plan=np.load(root/"cache"/"pair_plans"/f"{grid}.npz",allow_pickle=False)
-        pairs=len(plan["pair_ids"]); singles=len(record["bins"]); targets=len(record["targets"])
-        for grouping in record["groups"].values():
-            groups=grouping["groups"]
-            for resolution in resolutions:
-                dense+=24*targets*groups*(pairs*resolution**2+singles*resolution)
-                tasks+=pairs*targets*max(groups,1)
-    pinned=sum(Path(root/item["path"]).stat().st_size for record in reader_manifest["grids"].values()
-               for family in ("bins","targets") for item in record[family].values())
-    pinned+=sum(Path(root/group["path"]).stat().st_size for record in reader_manifest["grids"].values()
-                for group in record["groups"].values())
+        for kind,ids,_,requested in _request_batches(root,grid,record,resolutions):
+            for grouping in record['groups'].values():
+                groups=grouping['groups']
+                for resolution in requested:
+                    dense+=24*len(record['targets'])*groups*len(ids)*(resolution if kind=='single' else resolution**2)
+                    tasks+=len(ids)*len(record['targets'])*max(groups,1)
+    pinned_paths=set()
+    for record in reader_manifest['grids'].values():
+        for family in ('bins','targets','groups'):
+            for item in record[family].values():
+                pinned_paths.add(item['path'])
+                if 'mask' in item:pinned_paths.add(item['mask']['path'])
+    pinned=sum((root/path).stat().st_size for path in pinned_paths)
     cache=max(0,min(budget//2,free-reserve))
     return {"dense_upper_bytes":dense,"available_bytes":free,"reserve_bytes":reserve,
             "budget_bytes":budget,"pinned_input_bytes":pinned,"cache_bytes":cache,
@@ -75,6 +77,9 @@ def plan_storage(reader_manifest,run_root,machine,resolutions):
 
 
 def _members(root,grid,reader_grid,state_kind):
+    if 'requests' in reader_grid:
+        definitions={item['pair_id']:tuple(item['features']) for item in reader_grid['requests'] if item['state_kind']==state_kind}
+        return list(definitions),definitions
     if state_kind=="single":
         ids=sorted(reader_grid["bins"])
         return ids,{item:(item,) for item in ids}
@@ -86,6 +91,25 @@ def _members(root,grid,reader_grid,state_kind):
     if any(feature not in reader_grid["bins"] for pair in definitions.values() for feature in pair):
         raise ValueError("Pair plan references unverified feature bins")
     return pair_ids,definitions
+
+
+def _request_batches(root,grid,record,resolutions):
+    if 'requests' not in record:
+        for kind in ('single','dual'):
+            ids,definitions=_members(root,grid,record,kind)
+            yield kind,ids,definitions,resolutions
+        return
+    groups={}
+    seen=set()
+    for item in record['requests']:
+        kind=item['state_kind'];pair=item['pair_id'];axes=tuple(item['features']);rs=tuple(sorted(set(item['resolutions'])))
+        if (kind not in {'single','dual'} or len(axes)!=(1 if kind=='single' else 2)
+                or any(f not in record['bins'] for f in axes) or not rs or set(rs)-{1,3,5,10}
+                or (kind,pair) in seen): raise ValueError('Invalid declared surface request')
+        seen.add((kind,pair))
+        groups.setdefault((kind,rs),{})[pair]=axes
+    for (kind,rs),definitions in groups.items():
+        yield kind,list(definitions),definitions,list(rs)
 
 
 def plan_coverage(root,reader_manifest,resolutions,*,max_state_bytes=512*(1<<20)):
@@ -111,8 +135,7 @@ def plan_coverage(root,reader_manifest,resolutions,*,max_state_bytes=512*(1<<20)
     with temporary.open("w",encoding="utf-8") as stream:
         for grid,record in reader_manifest["grids"].items():
             target_ids=sorted(record["targets"])
-            for state_kind in ("single","dual"):
-                pair_ids,definitions=_members(root,grid,record,state_kind)
+            for state_kind,pair_ids,definitions,requested_resolutions in _request_batches(root,grid,record,resolutions):
                 if not pair_ids: continue
                 for pair_start in range(0,len(pair_ids),pair_cap):
                     subset=pair_ids[pair_start:pair_start+pair_cap]
@@ -126,7 +149,7 @@ def plan_coverage(root,reader_manifest,resolutions,*,max_state_bytes=512*(1<<20)
                                 continue
                             groups_per=min(group_count,group_cap)
                             for group_start in range(0,group_count,groups_per):
-                                for resolution in resolutions:
+                                for resolution in requested_resolutions:
                                     cells=resolution if state_kind=="single" else resolution**2
                                     if 24*len(subset)*len(targets)*groups_per*cells>max_state_bytes:
                                         raise MemoryError("Logical group partition exceeds live resource admission")
@@ -147,7 +170,8 @@ def plan_coverage(root,reader_manifest,resolutions,*,max_state_bytes=512*(1<<20)
     return manifest
 
 
-def sample_storage(root,reader_manifest,plan,storage,*,device,row_chunk,max_state_bytes,cancelled=lambda:False):
+def sample_storage(root,reader_manifest,plan,storage,*,device,row_chunk,max_state_bytes,cancelled=lambda:False,
+                   fused_cuda=False,sample_limit=None,progress=None):
     """Measure actual compressed density on bounded, dispersed core tiles."""
     from .evidence_store import EvidenceReader
     root=Path(root)
@@ -160,14 +184,16 @@ def sample_storage(root,reader_manifest,plan,storage,*,device,row_chunk,max_stat
             score=digest({"task":task["task_id"],"sample_schema":1})
             if key not in selected or score<selected[key][0]:selected[key]=(score,row)
     readers={};samples=[]
-    for _,row in sorted(selected.values()):
+    chosen=sorted(selected.values())
+    if sample_limit is not None:
+        chosen=[chosen[int(i)] for i in np.linspace(0,len(chosen)-1,min(len(chosen),max(1,int(sample_limit))))]
+    for sample_index,(_,row) in enumerate(chosen):
         started=time.perf_counter()
         if cancelled():raise InterruptedError("Storage sampling cancelled")
         grid=row["grid"];task=row["task"]
         reader=readers.setdefault(grid,EvidenceReader(root,"evidence/reader.json",grid))
-        result=execute_segmented_task(root=root,task=task,reader=reader,pair_definitions=row["pairs"],
-            observation_id=reader.grid["observation_id"],row_chunk=row_chunk,
-            max_state_bytes=max_state_bytes,device=device,cancelled=cancelled)
+        result=execute_segmented_batch(root=root,rows=[row],reader=reader,row_chunk=row_chunk,
+            max_state_bytes=max_state_bytes,device=device,cancelled=cancelled,fused_cuda=fused_cuda)[0]
         possible=len(task["pair_ids"])*len(task["target_ids"])*(task["group_stop"]-task["group_start"])
         dense=24*possible*(task["resolution"] if task["state_kind"]=="single" else task["resolution"]**2)
         samples.append({"task_id":task["task_id"],"grid":grid,"grouping":task["grouping_id"],
@@ -176,6 +202,7 @@ def sample_storage(root,reader_manifest,plan,storage,*,device,row_chunk,max_stat
                         "dense_bytes":dense,"compressed_bytes":result["bytes"],
                         "elapsed_seconds":time.perf_counter()-started,
                         "estimated_input_bytes":reader.rows*(len({feature for pair in row["pairs"].values() for feature in pair})+8*len(task["target_ids"])+8)})
+        if progress:progress(sample_index+1,len(chosen))
     storage["representative_tiles"]=samples
     storage["sampled_density"]=sum(x["populated_group_rows"] for x in samples)/max(1,sum(x["possible_group_rows"] for x in samples))
     storage["sampled_compression_ratio"]=sum(x["compressed_bytes"] for x in samples)/max(1,sum(x["dense_bytes"] for x in samples))
@@ -187,7 +214,8 @@ def sample_storage(root,reader_manifest,plan,storage,*,device,row_chunk,max_stat
 
 def execute_coverage(root,reader_manifest,plan,*,device,row_chunk,max_state_bytes,cancelled=lambda:False,
                      cache_bytes=None,compatibility_minimum=20,expected_folds=None,
-                     compatibility_workers=1, fused_cuda=False, resident_inputs=False):
+                     compatibility_workers=1, fused_cuda=False, resident_inputs=False,
+                     consumer=None, progress=None):
     """Resume and stream all declared tasks through a bounded recomputable cache."""
     from .evidence_store import EvidenceReader
     root=Path(root)
@@ -250,19 +278,27 @@ def execute_coverage(root,reader_manifest,plan,*,device,row_chunk,max_state_byte
                             # The fused streaming path preserves bounded operation
                             # on machines whose verified grid cannot fit on device.
                             resident_grid=None
+                        if resident_grid is not None:
+                            reader.arrays.clear()
                         resident_grid_id=grid
                         metrics["resident_input_bytes"]=0 if resident_grid is None else resident_grid.bytes
                         metrics["cuda_backend"]="fused_resident" if resident_grid is not None else "fused_streaming"
                     reduced_in_batch=set()
                     def reduce_task(task,moments,metadata):
+                        if consumer is not None:
+                            # GPU results/column stacks own their buffers. Release
+                            # file mappings before SQL admission rather than
+                            # counting staged input pages as permanent host work.
+                            reader.arrays.clear()
                         if task["task_id"] not in completed_task_ids:
                             consume_block({"journal":root/"evidence"/"sweep_summary.jsonl"},moments,
                                           {"task":task,"rows_evaluated":metadata["rows_evaluated"]})
                         sink.consume(grid,task,moments)
+                        if consumer is not None:consumer.consume(grid,task,moments)
                         reduced_in_batch.add(task["task_id"])
                     results=execute_segmented_batch(root=root,rows=batch,reader=reader,row_chunk=row_chunk,
                           max_state_bytes=max_state_bytes,device=device,cancelled=cancelled,
-                          consume_block=reduce_task,materialize=False,fused_cuda=fused_cuda,
+                          consume_block=reduce_task,materialize=consumer is not None,fused_cuda=fused_cuda,
                           resident_grid=resident_grid)
                     if resident_grid is not None:
                         metrics["joint_bin_codes"]=len(resident_grid.joint_codes)
@@ -274,6 +310,7 @@ def execute_coverage(root,reader_manifest,plan,*,device,row_chunk,max_state_byte
                             consume_block({"journal":root/"evidence"/"sweep_summary.jsonl"},moments,
                                           {"task":task,"rows_evaluated":reader.rows})
                             sink.consume(grid,task,moments)
+                            if consumer is not None:consumer.consume(grid,task,moments)
 
                         if task["task_id"] not in completed_task_ids:
                             cache.record(grid,task,result,reader.rows)
@@ -292,6 +329,13 @@ def execute_coverage(root,reader_manifest,plan,*,device,row_chunk,max_state_byte
                         import torch
                         metrics["peak_cuda_allocated_bytes"]=max(metrics["peak_cuda_allocated_bytes"],torch.cuda.max_memory_allocated(device))
                     batches+=1
+                    if cache.stored_bytes(plan['stage_id'])>budget:
+                        cache.evict_to_budget(budget,reader_manifest['evidence_id'],plan['stage_id'])
+                        if cache.stored_bytes(plan['stage_id'])>budget:
+                            raise RuntimeError('Active query pins prevent bounded coverage cache eviction')
+                    atomic_json(root/'evidence'/'coverage_resource_metrics.json',{**metrics,'elapsed_seconds':time.perf_counter()-started})
+                    atomic_json(root/'evidence'/'coverage_status.json',coverage_status())
+                    if progress is not None:progress(len(completed_task_ids),plan['task_count'])
                     if batches%32==0:
                         cache.evict_to_budget(budget,reader_manifest["evidence_id"],plan["stage_id"])
                         if cache.stored_bytes(plan["stage_id"])>budget:
@@ -312,12 +356,14 @@ def execute_coverage(root,reader_manifest,plan,*,device,row_chunk,max_state_byte
                     if cancelled(): raise InterruptedError("Coverage cancelled")
                     task=row["task"]
                     task_id=task["task_id"]
+                    if task_id in completed_task_ids and consumer is not None and not consumer.complete(grid,task):
+                        completed_task_ids.remove(task_id)
                     if task_id in completed_task_ids:
                         if not sink.has_group(group_key) and task["state_kind"]=="dual" and task["grouping_id"] in {"security","fold"}:
                             replay.append(row)
                         continue
                     cells=task["resolution"] if task["state_kind"]=="single" else task["resolution"]**2
-                    need=16*len(task["pair_ids"])*len(task["target_ids"])*(task["group_stop"]-task["group_start"])*cells
+                    need=(24 if consumer is not None else 16)*len(task["pair_ids"])*len(task["target_ids"])*(task["group_stop"]-task["group_start"])*cells
                     if batch and live_bytes+need>max_state_bytes*9//10:flush()
                     batch.append(row);live_bytes+=need
                 for row in sink.consume_existing(grid,replay):

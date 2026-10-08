@@ -1,0 +1,575 @@
+id,a,b,horizons_minutes,rationale
+1,shock_retention_10m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+2,shock_retention_10m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+3,shock_retention_10m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+4,shock_retention_10m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+5,shock_retention_30m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+6,shock_retention_30m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+7,shock_retention_30m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+8,shock_retention_30m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+9,shock_counterbody_10m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+10,shock_counterbody_10m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+11,shock_counterbody_10m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+12,shock_counterbody_10m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+13,shock_counterbody_30m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+14,shock_counterbody_30m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+15,shock_counterbody_30m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+16,shock_counterbody_30m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+17,shock_vol_contraction_10m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+18,shock_vol_contraction_10m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+19,shock_vol_contraction_10m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+20,shock_vol_contraction_10m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+21,shock_vol_contraction_30m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+22,shock_vol_contraction_30m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+23,shock_vol_contraction_30m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+24,shock_vol_contraction_30m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+25,shock_participation_10m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+26,shock_participation_10m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+27,shock_participation_10m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+28,shock_participation_10m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+29,shock_participation_30m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+30,shock_participation_30m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+31,shock_participation_30m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+32,shock_participation_30m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+33,frozen_break_accept_20m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+34,frozen_break_accept_20m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+35,frozen_break_accept_20m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+36,frozen_break_accept_20m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+37,frozen_break_accept_60m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+38,frozen_break_accept_60m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+39,frozen_break_accept_60m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+40,frozen_break_accept_60m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+41,frozen_break_dwell_20m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+42,frozen_break_dwell_20m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+43,frozen_break_dwell_20m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+44,frozen_break_dwell_20m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+45,frozen_break_dwell_60m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+46,frozen_break_dwell_60m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+47,frozen_break_dwell_60m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+48,frozen_break_dwell_60m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+49,frozen_retest_distance_20m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+50,frozen_retest_distance_20m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+51,frozen_retest_distance_20m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+52,frozen_retest_distance_20m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+53,frozen_retest_distance_60m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+54,frozen_retest_distance_60m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+55,frozen_retest_distance_60m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+56,frozen_retest_distance_60m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+57,frozen_break_reject_20m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+58,frozen_break_reject_20m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+59,frozen_break_reject_20m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+60,frozen_break_reject_20m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+61,frozen_break_reject_60m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+62,frozen_break_reject_60m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+63,frozen_break_reject_60m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+64,frozen_break_reject_60m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+65,frozen_break_participation_20m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+66,frozen_break_participation_20m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+67,frozen_break_participation_20m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+68,frozen_break_participation_20m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+69,frozen_break_participation_60m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+70,frozen_break_participation_60m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+71,frozen_break_participation_60m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+72,frozen_break_participation_60m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+73,impact_asymmetry_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+74,impact_asymmetry_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+75,impact_asymmetry_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+76,impact_asymmetry_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+77,impact_asymmetry_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+78,impact_asymmetry_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+79,impact_asymmetry_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+80,impact_asymmetry_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+81,high_activity_low_progress_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+82,high_activity_low_progress_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+83,high_activity_low_progress_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+84,high_activity_low_progress_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+85,high_activity_low_progress_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+86,high_activity_low_progress_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+87,high_activity_low_progress_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+88,high_activity_low_progress_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+89,range_overlap_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+90,range_overlap_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+91,range_overlap_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+92,range_overlap_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+93,range_overlap_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+94,range_overlap_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+95,range_overlap_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+96,range_overlap_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+97,volume_price_alignment_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+98,volume_price_alignment_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+99,volume_price_alignment_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+100,volume_price_alignment_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+101,volume_price_alignment_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+102,volume_price_alignment_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+103,volume_price_alignment_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+104,volume_price_alignment_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+105,participation_leads_price_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+106,participation_leads_price_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+107,participation_leads_price_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+108,participation_leads_price_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+109,participation_leads_price_30m,relative_activity_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+110,participation_leads_price_30m,relative_activity_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+111,participation_leads_price_30m,roll_bounce_proxy_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+112,participation_leads_price_30m,stale_close_share_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+113,bar_volume_concentration_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+114,bar_volume_concentration_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+115,bar_volume_concentration_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+116,bar_volume_concentration_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+117,bar_volume_concentration_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+118,bar_volume_concentration_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+119,bar_volume_concentration_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+120,bar_volume_concentration_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+121,body_gap_disagreement_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+122,body_gap_disagreement_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+123,body_gap_disagreement_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+124,body_gap_disagreement_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+125,body_gap_disagreement_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+126,body_gap_disagreement_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+127,body_gap_disagreement_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+128,body_gap_disagreement_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+129,range_close_resilience_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+130,range_close_resilience_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+131,range_close_resilience_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+132,range_close_resilience_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+133,range_close_resilience_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+134,range_close_resilience_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+135,range_close_resilience_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+136,range_close_resilience_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+137,range_path_efficiency_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+138,range_path_efficiency_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+139,range_path_efficiency_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+140,range_path_efficiency_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+141,range_path_efficiency_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+142,range_path_efficiency_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+143,range_path_efficiency_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+144,range_path_efficiency_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+145,rejection_skew_5m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+146,rejection_skew_5m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+147,rejection_skew_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+148,rejection_skew_5m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+149,rejection_skew_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+150,rejection_skew_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+151,rejection_skew_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+152,rejection_skew_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+153,typical_anchor_accept_10m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+154,typical_anchor_accept_10m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+155,typical_anchor_accept_10m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+156,typical_anchor_accept_10m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+157,typical_anchor_accept_30m,relative_activity_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+158,typical_anchor_accept_30m,relative_activity_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+159,typical_anchor_accept_30m,roll_bounce_proxy_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+160,typical_anchor_accept_30m,stale_close_share_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+161,typical_volume_balance_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+162,typical_volume_balance_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+163,typical_volume_balance_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+164,typical_volume_balance_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+165,typical_volume_balance_30m,relative_activity_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+166,typical_volume_balance_30m,relative_activity_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+167,typical_volume_balance_30m,roll_bounce_proxy_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+168,typical_volume_balance_30m,stale_close_share_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+169,typical_profile_node_distance_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+170,typical_profile_node_distance_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+171,typical_profile_node_distance_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+172,typical_profile_node_distance_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+173,typical_profile_node_distance_30m,relative_activity_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+174,typical_profile_node_distance_30m,relative_activity_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+175,typical_profile_node_distance_30m,roll_bounce_proxy_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+176,typical_profile_node_distance_30m,stale_close_share_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+177,typical_profile_concentration_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+178,typical_profile_concentration_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+179,typical_profile_concentration_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+180,typical_profile_concentration_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+181,typical_profile_concentration_30m,relative_activity_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+182,typical_profile_concentration_30m,relative_activity_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+183,typical_profile_concentration_30m,roll_bounce_proxy_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+184,typical_profile_concentration_30m,stale_close_share_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+185,volume_weighted_slope_gap_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+186,volume_weighted_slope_gap_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+187,volume_weighted_slope_gap_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+188,volume_weighted_slope_gap_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+189,volume_weighted_slope_gap_30m,relative_activity_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+190,volume_weighted_slope_gap_30m,relative_activity_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+191,volume_weighted_slope_gap_30m,roll_bounce_proxy_15m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+192,volume_weighted_slope_gap_30m,stale_close_share_5m,"[3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+193,low_activity_share_5m,relative_activity_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+194,low_activity_share_5m,relative_activity_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+195,low_activity_share_5m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+196,low_activity_share_5m,stale_close_share_5m,"[1, 2, 3, 5, 10]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+197,low_activity_share_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+198,low_activity_share_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+199,low_activity_share_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+200,low_activity_share_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+201,activity_reentry_3_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+202,activity_reentry_3_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+203,activity_reentry_3_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+204,activity_reentry_3_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+205,variance_transition_5_15m,relative_activity_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+206,variance_transition_5_15m,relative_activity_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+207,variance_transition_5_15m,roll_bounce_proxy_15m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+208,variance_transition_5_15m,stale_close_share_5m,"[1, 2, 3, 5, 10, 15]",Activity/turnover persistence and print-bounce context; weak-single/strong-pair allowed.
+209,shock_retention_10m,shock_retention_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+210,shock_retention_10m,shock_counterbody_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+211,shock_retention_10m,shock_counterbody_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+212,shock_retention_10m,shock_vol_contraction_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+213,shock_retention_10m,shock_vol_contraction_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+214,shock_retention_10m,shock_participation_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+215,shock_retention_10m,shock_participation_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+216,shock_retention_10m,shock_age_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+217,shock_retention_30m,shock_counterbody_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+218,shock_retention_30m,shock_counterbody_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+219,shock_retention_30m,shock_vol_contraction_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+220,shock_retention_30m,shock_vol_contraction_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+221,shock_retention_30m,shock_participation_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+222,shock_retention_30m,shock_participation_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+223,shock_retention_30m,shock_age_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+224,shock_counterbody_10m,shock_counterbody_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+225,shock_counterbody_10m,shock_vol_contraction_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+226,shock_counterbody_10m,shock_vol_contraction_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+227,shock_counterbody_10m,shock_participation_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+228,shock_counterbody_10m,shock_participation_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+229,shock_counterbody_10m,shock_age_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+230,shock_counterbody_30m,shock_vol_contraction_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+231,shock_counterbody_30m,shock_vol_contraction_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+232,shock_counterbody_30m,shock_participation_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+233,shock_counterbody_30m,shock_participation_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+234,shock_counterbody_30m,shock_age_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+235,shock_vol_contraction_10m,shock_vol_contraction_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+236,shock_vol_contraction_10m,shock_participation_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+237,shock_vol_contraction_10m,shock_participation_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+238,shock_vol_contraction_10m,shock_age_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+239,shock_vol_contraction_30m,shock_participation_10m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+240,shock_vol_contraction_30m,shock_participation_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+241,shock_vol_contraction_30m,shock_age_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+242,shock_participation_10m,shock_participation_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+243,shock_participation_10m,shock_age_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+244,shock_participation_30m,shock_age_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within shock mechanism.
+245,frozen_break_accept_20m,frozen_break_accept_60m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+246,frozen_break_accept_20m,frozen_break_dwell_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+247,frozen_break_accept_20m,frozen_break_dwell_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+248,frozen_break_accept_20m,frozen_retest_distance_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+249,frozen_break_accept_20m,frozen_retest_distance_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+250,frozen_break_accept_20m,frozen_break_reject_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+251,frozen_break_accept_20m,frozen_break_reject_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+252,frozen_break_accept_20m,frozen_break_participation_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+253,frozen_break_accept_20m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+254,frozen_break_accept_20m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+255,frozen_break_accept_20m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+256,frozen_break_accept_60m,frozen_break_dwell_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+257,frozen_break_accept_60m,frozen_break_dwell_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+258,frozen_break_accept_60m,frozen_retest_distance_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+259,frozen_break_accept_60m,frozen_retest_distance_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+260,frozen_break_accept_60m,frozen_break_reject_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+261,frozen_break_accept_60m,frozen_break_reject_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+262,frozen_break_accept_60m,frozen_break_participation_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+263,frozen_break_accept_60m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+264,frozen_break_accept_60m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+265,frozen_break_accept_60m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+266,frozen_break_dwell_20m,frozen_break_dwell_60m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+267,frozen_break_dwell_20m,frozen_retest_distance_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+268,frozen_break_dwell_20m,frozen_retest_distance_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+269,frozen_break_dwell_20m,frozen_break_reject_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+270,frozen_break_dwell_20m,frozen_break_reject_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+271,frozen_break_dwell_20m,frozen_break_participation_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+272,frozen_break_dwell_20m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+273,frozen_break_dwell_20m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+274,frozen_break_dwell_20m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+275,frozen_break_dwell_60m,frozen_retest_distance_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+276,frozen_break_dwell_60m,frozen_retest_distance_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+277,frozen_break_dwell_60m,frozen_break_reject_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+278,frozen_break_dwell_60m,frozen_break_reject_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+279,frozen_break_dwell_60m,frozen_break_participation_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+280,frozen_break_dwell_60m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+281,frozen_break_dwell_60m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+282,frozen_break_dwell_60m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+283,frozen_retest_distance_20m,frozen_retest_distance_60m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+284,frozen_retest_distance_20m,frozen_break_reject_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+285,frozen_retest_distance_20m,frozen_break_reject_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+286,frozen_retest_distance_20m,frozen_break_participation_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+287,frozen_retest_distance_20m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+288,frozen_retest_distance_20m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+289,frozen_retest_distance_20m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+290,frozen_retest_distance_60m,frozen_break_reject_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+291,frozen_retest_distance_60m,frozen_break_reject_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+292,frozen_retest_distance_60m,frozen_break_participation_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+293,frozen_retest_distance_60m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+294,frozen_retest_distance_60m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+295,frozen_retest_distance_60m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+296,frozen_break_reject_20m,frozen_break_reject_60m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+297,frozen_break_reject_20m,frozen_break_participation_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+298,frozen_break_reject_20m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+299,frozen_break_reject_20m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+300,frozen_break_reject_20m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+301,frozen_break_reject_60m,frozen_break_participation_20m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+302,frozen_break_reject_60m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+303,frozen_break_reject_60m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+304,frozen_break_reject_60m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+305,frozen_break_participation_20m,frozen_break_participation_60m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+306,frozen_break_participation_20m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+307,frozen_break_participation_20m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+308,frozen_break_participation_60m,rejection_skew_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+309,frozen_break_participation_60m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within level mechanism.
+310,rejection_skew_5m,rejection_skew_15m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+311,impact_asymmetry_5m,impact_asymmetry_15m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+312,impact_asymmetry_5m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+313,impact_asymmetry_5m,high_activity_low_progress_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+314,impact_asymmetry_5m,volume_price_alignment_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+315,impact_asymmetry_5m,volume_price_alignment_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+316,impact_asymmetry_5m,participation_leads_price_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+317,impact_asymmetry_5m,participation_leads_price_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+318,impact_asymmetry_5m,bar_volume_concentration_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+319,impact_asymmetry_5m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+320,impact_asymmetry_5m,range_close_resilience_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+321,impact_asymmetry_5m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+322,impact_asymmetry_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+323,impact_asymmetry_15m,high_activity_low_progress_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+324,impact_asymmetry_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+325,impact_asymmetry_15m,volume_price_alignment_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+326,impact_asymmetry_15m,participation_leads_price_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+327,impact_asymmetry_15m,participation_leads_price_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+328,impact_asymmetry_15m,bar_volume_concentration_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+329,impact_asymmetry_15m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+330,impact_asymmetry_15m,range_close_resilience_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+331,impact_asymmetry_15m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+332,high_activity_low_progress_5m,high_activity_low_progress_15m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+333,high_activity_low_progress_5m,volume_price_alignment_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+334,high_activity_low_progress_5m,volume_price_alignment_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+335,high_activity_low_progress_5m,participation_leads_price_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+336,high_activity_low_progress_5m,participation_leads_price_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+337,high_activity_low_progress_5m,bar_volume_concentration_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+338,high_activity_low_progress_5m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+339,high_activity_low_progress_5m,range_close_resilience_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+340,high_activity_low_progress_5m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+341,high_activity_low_progress_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+342,high_activity_low_progress_15m,volume_price_alignment_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+343,high_activity_low_progress_15m,participation_leads_price_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+344,high_activity_low_progress_15m,participation_leads_price_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+345,high_activity_low_progress_15m,bar_volume_concentration_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+346,high_activity_low_progress_15m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+347,high_activity_low_progress_15m,range_close_resilience_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+348,high_activity_low_progress_15m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+349,volume_price_alignment_5m,volume_price_alignment_15m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+350,volume_price_alignment_5m,participation_leads_price_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+351,volume_price_alignment_5m,participation_leads_price_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+352,volume_price_alignment_5m,bar_volume_concentration_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+353,volume_price_alignment_5m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+354,volume_price_alignment_5m,range_close_resilience_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+355,volume_price_alignment_5m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+356,volume_price_alignment_15m,participation_leads_price_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+357,volume_price_alignment_15m,participation_leads_price_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+358,volume_price_alignment_15m,bar_volume_concentration_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+359,volume_price_alignment_15m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+360,volume_price_alignment_15m,range_close_resilience_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+361,volume_price_alignment_15m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+362,participation_leads_price_15m,participation_leads_price_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+363,participation_leads_price_15m,bar_volume_concentration_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+364,participation_leads_price_15m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+365,participation_leads_price_15m,range_close_resilience_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+366,participation_leads_price_15m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+367,participation_leads_price_30m,bar_volume_concentration_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+368,participation_leads_price_30m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+369,participation_leads_price_30m,range_close_resilience_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+370,participation_leads_price_30m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+371,bar_volume_concentration_5m,bar_volume_concentration_15m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+372,bar_volume_concentration_5m,range_close_resilience_5m,"[1, 2, 3, 5, 10]",Joint observed state within effort mechanism.
+373,bar_volume_concentration_5m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+374,bar_volume_concentration_15m,range_close_resilience_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+375,bar_volume_concentration_15m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within effort mechanism.
+376,range_close_resilience_5m,range_close_resilience_15m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+377,range_overlap_5m,range_overlap_15m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+378,range_overlap_5m,range_path_efficiency_5m,"[1, 2, 3, 5, 10]",Joint observed state within compression mechanism.
+379,range_overlap_5m,range_path_efficiency_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within compression mechanism.
+380,range_overlap_5m,variance_transition_5_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within compression mechanism.
+381,range_overlap_15m,range_path_efficiency_5m,"[1, 2, 3, 5, 10, 15]",Joint observed state within compression mechanism.
+382,range_overlap_15m,range_path_efficiency_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within compression mechanism.
+383,range_overlap_15m,variance_transition_5_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within compression mechanism.
+384,range_path_efficiency_5m,range_path_efficiency_15m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+385,range_path_efficiency_5m,variance_transition_5_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within compression mechanism.
+386,range_path_efficiency_15m,variance_transition_5_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within compression mechanism.
+387,typical_anchor_accept_10m,typical_anchor_accept_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+388,typical_anchor_accept_10m,typical_volume_balance_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+389,typical_anchor_accept_10m,typical_volume_balance_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+390,typical_anchor_accept_10m,typical_profile_node_distance_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+391,typical_anchor_accept_10m,typical_profile_node_distance_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+392,typical_anchor_accept_10m,typical_profile_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+393,typical_anchor_accept_10m,typical_profile_concentration_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+394,typical_anchor_accept_10m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+395,typical_anchor_accept_10m,volume_weighted_slope_gap_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+396,typical_anchor_accept_30m,typical_volume_balance_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+397,typical_anchor_accept_30m,typical_volume_balance_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+398,typical_anchor_accept_30m,typical_profile_node_distance_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+399,typical_anchor_accept_30m,typical_profile_node_distance_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+400,typical_anchor_accept_30m,typical_profile_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+401,typical_anchor_accept_30m,typical_profile_concentration_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+402,typical_anchor_accept_30m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+403,typical_anchor_accept_30m,volume_weighted_slope_gap_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+404,typical_volume_balance_15m,typical_volume_balance_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+405,typical_volume_balance_15m,typical_profile_node_distance_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+406,typical_volume_balance_15m,typical_profile_node_distance_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+407,typical_volume_balance_15m,typical_profile_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+408,typical_volume_balance_15m,typical_profile_concentration_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+409,typical_volume_balance_15m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+410,typical_volume_balance_15m,volume_weighted_slope_gap_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+411,typical_volume_balance_30m,typical_profile_node_distance_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+412,typical_volume_balance_30m,typical_profile_node_distance_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+413,typical_volume_balance_30m,typical_profile_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+414,typical_volume_balance_30m,typical_profile_concentration_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+415,typical_volume_balance_30m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+416,typical_volume_balance_30m,volume_weighted_slope_gap_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+417,typical_profile_node_distance_15m,typical_profile_node_distance_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+418,typical_profile_node_distance_15m,typical_profile_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+419,typical_profile_node_distance_15m,typical_profile_concentration_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+420,typical_profile_node_distance_15m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+421,typical_profile_node_distance_15m,volume_weighted_slope_gap_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+422,typical_profile_node_distance_30m,typical_profile_concentration_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+423,typical_profile_node_distance_30m,typical_profile_concentration_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+424,typical_profile_node_distance_30m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+425,typical_profile_node_distance_30m,volume_weighted_slope_gap_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+426,typical_profile_concentration_15m,typical_profile_concentration_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+427,typical_profile_concentration_15m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+428,typical_profile_concentration_15m,volume_weighted_slope_gap_30m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+429,typical_profile_concentration_30m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+430,typical_profile_concentration_30m,volume_weighted_slope_gap_30m,"[3, 5, 10, 15]",Joint observed state within volume_anchor mechanism.
+431,volume_weighted_slope_gap_15m,volume_weighted_slope_gap_30m,"[1, 2, 3, 5, 10, 15]",Scale stability and fast-versus-slow mechanism.
+432,shock_retention_10m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+433,shock_retention_10m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+434,shock_retention_10m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+435,shock_retention_10m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+436,shock_retention_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+437,shock_retention_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+438,shock_retention_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+439,shock_retention_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+440,shock_counterbody_10m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+441,shock_counterbody_10m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+442,shock_counterbody_10m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+443,shock_counterbody_10m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+444,shock_counterbody_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+445,shock_counterbody_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+446,shock_counterbody_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+447,shock_counterbody_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+448,shock_vol_contraction_10m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+449,shock_vol_contraction_10m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+450,shock_vol_contraction_10m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+451,shock_vol_contraction_10m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+452,shock_vol_contraction_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+453,shock_vol_contraction_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+454,shock_vol_contraction_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+455,shock_vol_contraction_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+456,shock_participation_10m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+457,shock_participation_10m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+458,shock_participation_10m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+459,shock_participation_10m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+460,shock_participation_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+461,shock_participation_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+462,shock_participation_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+463,shock_participation_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+464,frozen_break_accept_20m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+465,frozen_break_accept_20m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+466,frozen_break_accept_20m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+467,frozen_break_accept_20m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+468,frozen_break_accept_60m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+469,frozen_break_accept_60m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+470,frozen_break_accept_60m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+471,frozen_break_accept_60m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+472,frozen_break_dwell_20m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+473,frozen_break_dwell_20m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+474,frozen_break_dwell_20m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+475,frozen_break_dwell_20m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+476,frozen_break_dwell_60m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+477,frozen_break_dwell_60m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+478,frozen_break_dwell_60m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+479,frozen_break_dwell_60m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+480,frozen_retest_distance_20m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+481,frozen_retest_distance_20m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+482,frozen_retest_distance_20m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+483,frozen_retest_distance_20m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+484,frozen_retest_distance_60m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+485,frozen_retest_distance_60m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+486,frozen_retest_distance_60m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+487,frozen_retest_distance_60m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+488,frozen_break_reject_20m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+489,frozen_break_reject_20m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+490,frozen_break_reject_20m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+491,frozen_break_reject_20m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+492,frozen_break_reject_60m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+493,frozen_break_reject_60m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+494,frozen_break_reject_60m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+495,frozen_break_reject_60m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+496,frozen_break_participation_20m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+497,frozen_break_participation_20m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+498,frozen_break_participation_20m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+499,frozen_break_participation_20m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+500,frozen_break_participation_60m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+501,frozen_break_participation_60m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+502,frozen_break_participation_60m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+503,frozen_break_participation_60m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+504,range_overlap_5m,impact_asymmetry_5m,"[1, 2, 3, 5, 10]",Acceptance/absorption or compression conditioned on effort and participation transition.
+505,range_overlap_5m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10]",Acceptance/absorption or compression conditioned on effort and participation transition.
+506,range_overlap_5m,volume_price_alignment_5m,"[1, 2, 3, 5, 10]",Acceptance/absorption or compression conditioned on effort and participation transition.
+507,range_overlap_5m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+508,range_overlap_15m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+509,range_overlap_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+510,range_overlap_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+511,range_overlap_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+512,range_path_efficiency_5m,impact_asymmetry_5m,"[1, 2, 3, 5, 10]",Acceptance/absorption or compression conditioned on effort and participation transition.
+513,range_path_efficiency_5m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10]",Acceptance/absorption or compression conditioned on effort and participation transition.
+514,range_path_efficiency_5m,volume_price_alignment_5m,"[1, 2, 3, 5, 10]",Acceptance/absorption or compression conditioned on effort and participation transition.
+515,range_path_efficiency_5m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+516,range_path_efficiency_15m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+517,range_path_efficiency_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+518,range_path_efficiency_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+519,range_path_efficiency_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+520,rejection_skew_5m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+521,rejection_skew_5m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+522,rejection_skew_5m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+523,rejection_skew_5m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+524,rejection_skew_15m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+525,rejection_skew_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+526,rejection_skew_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+527,rejection_skew_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+528,typical_anchor_accept_10m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+529,typical_anchor_accept_10m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+530,typical_anchor_accept_10m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+531,typical_anchor_accept_10m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+532,typical_anchor_accept_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+533,typical_anchor_accept_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+534,typical_anchor_accept_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+535,typical_anchor_accept_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+536,typical_volume_balance_15m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+537,typical_volume_balance_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+538,typical_volume_balance_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+539,typical_volume_balance_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+540,typical_volume_balance_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+541,typical_volume_balance_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+542,typical_volume_balance_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+543,typical_volume_balance_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+544,typical_profile_node_distance_15m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+545,typical_profile_node_distance_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+546,typical_profile_node_distance_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+547,typical_profile_node_distance_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+548,typical_profile_node_distance_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+549,typical_profile_node_distance_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+550,typical_profile_node_distance_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+551,typical_profile_node_distance_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+552,typical_profile_concentration_15m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+553,typical_profile_concentration_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+554,typical_profile_concentration_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+555,typical_profile_concentration_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+556,typical_profile_concentration_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+557,typical_profile_concentration_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+558,typical_profile_concentration_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+559,typical_profile_concentration_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+560,volume_weighted_slope_gap_15m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+561,volume_weighted_slope_gap_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+562,volume_weighted_slope_gap_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+563,volume_weighted_slope_gap_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+564,volume_weighted_slope_gap_30m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+565,volume_weighted_slope_gap_30m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+566,volume_weighted_slope_gap_30m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+567,volume_weighted_slope_gap_30m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+568,variance_transition_5_15m,impact_asymmetry_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+569,variance_transition_5_15m,high_activity_low_progress_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+570,variance_transition_5_15m,volume_price_alignment_5m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+571,variance_transition_5_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Acceptance/absorption or compression conditioned on effort and participation transition.
+572,body_gap_disagreement_5m,range_close_resilience_5m,"[1, 2, 3, 5, 10]",Mechanism control and transition test.
+573,body_gap_disagreement_15m,volume_weighted_slope_gap_15m,"[1, 2, 3, 5, 10, 15]",Mechanism control and transition test.
+574,low_activity_share_15m,activity_reentry_3_15m,"[1, 2, 3, 5, 10, 15]",Mechanism control and transition test.

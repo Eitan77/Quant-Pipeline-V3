@@ -1,0 +1,3718 @@
+{
+  "features": [
+    {
+      "id": "shock_retention_10m",
+      "definition": "d*ln(C_t/C_(e-1))/abs(r_e)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "shock_retention_30m",
+      "definition": "d*ln(C_t/C_(e-1))/abs(r_e)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "shock_counterbody_10m",
+      "definition": "-d*sum(V_j*ln(C_j/O_j),j=e+1..t)/sum(V_j*abs(ln(C_j/O_j)),j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "shock_counterbody_30m",
+      "definition": "-d*sum(V_j*ln(C_j/O_j),j=e+1..t)/sum(V_j*abs(ln(C_j/O_j)),j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "shock_vol_contraction_10m",
+      "definition": "sqrt(mean(r_j^2,j=e+1..t))/s_e",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "shock_vol_contraction_30m",
+      "definition": "sqrt(mean(r_j^2,j=e+1..t))/s_e",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "shock_participation_10m",
+      "definition": "mean(relative_volume_j,j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "shock_participation_30m",
+      "definition": "mean(relative_volume_j,j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "shock_age_30m",
+      "definition": "t-e",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_break_accept_20m",
+      "definition": "d*(C_t-B_e)/ATR_e_prior",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_break_accept_60m",
+      "definition": "d*(C_t-B_e)/ATR_e_prior",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_break_dwell_20m",
+      "definition": "mean(I(d*(C_j-B_e)>0),j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_break_dwell_60m",
+      "definition": "mean(I(d*(C_j-B_e)>0),j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_retest_distance_20m",
+      "definition": "min(distance(B_e,[L_j,H_j]),j=e+1..t)/ATR_e_prior",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_retest_distance_60m",
+      "definition": "min(distance(B_e,[L_j,H_j]),j=e+1..t)/ATR_e_prior",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_break_reject_20m",
+      "definition": "mean(I(d*(C_j-B_e)<0 AND ((d==1 AND H_j>B_e) OR (d==-1 AND L_j<B_e))),j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_break_reject_60m",
+      "definition": "mean(I(d*(C_j-B_e)<0 AND ((d==1 AND H_j>B_e) OR (d==-1 AND L_j<B_e))),j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_break_participation_20m",
+      "definition": "mean(relative_volume_j,j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "frozen_break_participation_60m",
+      "definition": "mean(relative_volume_j,j=e+1..t)",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "impact_asymmetry_5m",
+      "definition": "ln((sum(max(r_j,0))/sum(D_j*I(r_j>0)))/(sum(max(-r_j,0))/sum(D_j*I(r_j<0)))),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "impact_asymmetry_15m",
+      "definition": "ln((sum(max(r_j,0))/sum(D_j*I(r_j>0)))/(sum(max(-r_j,0))/sum(D_j*I(r_j<0)))),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "high_activity_low_progress_5m",
+      "definition": "sum(V_j*I(relative_volume_j>prior_q90_relative_volume_j AND abs(r_j)<prior_q25_abs_return_j))/sum(V_j),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "high_activity_low_progress_15m",
+      "definition": "sum(V_j*I(relative_volume_j>prior_q90_relative_volume_j AND abs(r_j)<prior_q25_abs_return_j))/sum(V_j),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "range_overlap_5m",
+      "definition": "mean(max(0,min(H_j,H_(j-1))-max(L_j,L_(j-1)))/(max(H_j,H_(j-1))-min(L_j,L_(j-1)))),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "range_overlap_15m",
+      "definition": "mean(max(0,min(H_j,H_(j-1))-max(L_j,L_(j-1)))/(max(H_j,H_(j-1))-min(L_j,L_(j-1)))),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "volume_price_alignment_5m",
+      "definition": "sum(r_j)/sum(abs(r_j))-sum(V_j*sign(r_j))/sum(V_j),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "volume_price_alignment_15m",
+      "definition": "sum(r_j)/sum(abs(r_j))-sum(V_j*sign(r_j))/sum(V_j),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "participation_leads_price_15m",
+      "definition": "Corr(r_j,ln(relative_volume_(j-1))),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "participation_leads_price_30m",
+      "definition": "Corr(r_j,ln(relative_volume_(j-1))),j in W_30",
+      "horizons_minutes": [
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "bar_volume_concentration_5m",
+      "definition": "sum((V_j/sum(V_j))^2),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "bar_volume_concentration_15m",
+      "definition": "sum((V_j/sum(V_j))^2),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "body_gap_disagreement_5m",
+      "definition": "sum(ln(C_j/O_j))-sum(ln(O_j/C_(j-1))),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "body_gap_disagreement_15m",
+      "definition": "sum(ln(C_j/O_j))-sum(ln(O_j/C_(j-1))),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "range_close_resilience_5m",
+      "definition": "sum((H_j-L_j)*sign(r_j))/sum(H_j-L_j)-sum(r_j)/sum(abs(r_j)),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "range_close_resilience_15m",
+      "definition": "sum((H_j-L_j)*sign(r_j))/sum(H_j-L_j)-sum(r_j)/sum(abs(r_j)),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "range_path_efficiency_5m",
+      "definition": "abs(C_t-C_(t-5))/sum(TR_j),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "range_path_efficiency_15m",
+      "definition": "abs(C_t-C_(t-15))/sum(TR_j),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "rejection_skew_5m",
+      "definition": "sum((min(O_j,C_j)-L_j)-(H_j-max(O_j,C_j)))/sum(H_j-L_j),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "rejection_skew_15m",
+      "definition": "sum((min(O_j,C_j)-L_j)-(H_j-max(O_j,C_j)))/sum(H_j-L_j),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "typical_anchor_accept_10m",
+      "definition": "d*(C_t-AV_typical(e,t))/ATR_e_prior",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "typical_anchor_accept_30m",
+      "definition": "d*(C_t-AV_typical(e,t))/ATR_e_prior",
+      "horizons_minutes": [
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "typical_volume_balance_15m",
+      "definition": "sum(V_j*sign(C_t-P_j))/sum(V_j),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "typical_volume_balance_30m",
+      "definition": "sum(V_j*sign(C_t-P_j))/sum(V_j),j in W_30",
+      "horizons_minutes": [
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "typical_profile_node_distance_15m",
+      "definition": "(C_t-profile_center_of_largest_volume_bin)/ATR_t_prior",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "typical_profile_node_distance_30m",
+      "definition": "(C_t-profile_center_of_largest_volume_bin)/ATR_t_prior",
+      "horizons_minutes": [
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "typical_profile_concentration_15m",
+      "definition": "sum((bin_volume/sum(V_j))^2),five bins over W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "typical_profile_concentration_30m",
+      "definition": "sum((bin_volume/sum(V_j))^2),five bins over W_30",
+      "horizons_minutes": [
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "volume_weighted_slope_gap_15m",
+      "definition": "(Slope(ln(C_j),V_j)-Slope(ln(C_j),1))/s_t_prior,j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "volume_weighted_slope_gap_30m",
+      "definition": "(Slope(ln(C_j),V_j)-Slope(ln(C_j),1))/s_t_prior,j in W_30",
+      "horizons_minutes": [
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "low_activity_share_5m",
+      "definition": "mean(relative_volume_j<0.5),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "low_activity_share_15m",
+      "definition": "mean(relative_volume_j<0.5),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "stale_close_share_5m",
+      "definition": "mean(C_j==C_(j-1)),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "stale_close_share_15m",
+      "definition": "mean(C_j==C_(j-1)),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "roll_bounce_proxy_15m",
+      "definition": "2*sqrt(max(-Cov(deltaC_j,deltaC_(j-1)),0))/C_t; require 15 paired differences",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "roll_bounce_proxy_30m",
+      "definition": "2*sqrt(max(-Cov(deltaC_j,deltaC_(j-1)),0))/C_t; require 30 paired differences",
+      "horizons_minutes": [
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "relative_activity_1m",
+      "definition": "sum(V_j)/sum(prior_same_clock_median_volume_j),j in W_1",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "relative_activity_3m",
+      "definition": "sum(V_j)/sum(prior_same_clock_median_volume_j),j in W_3",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "relative_activity_5m",
+      "definition": "sum(V_j)/sum(prior_same_clock_median_volume_j),j in W_5",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "relative_activity_15m",
+      "definition": "sum(V_j)/sum(prior_same_clock_median_volume_j),j in W_15",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "activity_reentry_3_15m",
+      "definition": "mean(relative_volume,last3 completed bars)/mean(relative_volume,preceding12 completed bars)-1",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "variance_transition_5_15m",
+      "definition": "mean(r_j^2,last5 completed bars)/mean(r_j^2,preceding10 completed bars)-1",
+      "horizons_minutes": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "fwd_raw_1m",
+      "basis": "raw",
+      "definition": "C_(t+h)/C_t-1",
+      "horizon_minutes": 1
+    },
+    {
+      "id": "fwd_benchmark_excess_1m",
+      "basis": "benchmark_excess",
+      "definition": "raw_stock_return - matching_SPY_return",
+      "horizon_minutes": 1
+    },
+    {
+      "id": "fwd_raw_2m",
+      "basis": "raw",
+      "definition": "C_(t+h)/C_t-1",
+      "horizon_minutes": 2
+    },
+    {
+      "id": "fwd_benchmark_excess_2m",
+      "basis": "benchmark_excess",
+      "definition": "raw_stock_return - matching_SPY_return",
+      "horizon_minutes": 2
+    },
+    {
+      "id": "fwd_raw_3m",
+      "basis": "raw",
+      "definition": "C_(t+h)/C_t-1",
+      "horizon_minutes": 3
+    },
+    {
+      "id": "fwd_benchmark_excess_3m",
+      "basis": "benchmark_excess",
+      "definition": "raw_stock_return - matching_SPY_return",
+      "horizon_minutes": 3
+    },
+    {
+      "id": "fwd_raw_5m",
+      "basis": "raw",
+      "definition": "C_(t+h)/C_t-1",
+      "horizon_minutes": 5
+    },
+    {
+      "id": "fwd_benchmark_excess_5m",
+      "basis": "benchmark_excess",
+      "definition": "raw_stock_return - matching_SPY_return",
+      "horizon_minutes": 5
+    },
+    {
+      "id": "fwd_raw_10m",
+      "basis": "raw",
+      "definition": "C_(t+h)/C_t-1",
+      "horizon_minutes": 10
+    },
+    {
+      "id": "fwd_benchmark_excess_10m",
+      "basis": "benchmark_excess",
+      "definition": "raw_stock_return - matching_SPY_return",
+      "horizon_minutes": 10
+    },
+    {
+      "id": "fwd_raw_15m",
+      "basis": "raw",
+      "definition": "C_(t+h)/C_t-1",
+      "horizon_minutes": 15
+    },
+    {
+      "id": "fwd_benchmark_excess_15m",
+      "basis": "benchmark_excess",
+      "definition": "raw_stock_return - matching_SPY_return",
+      "horizon_minutes": 15
+    }
+  ],
+  "pairs": [
+    {
+      "id": 1,
+      "a": "shock_retention_10m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 2,
+      "a": "shock_retention_10m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 3,
+      "a": "shock_retention_10m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 4,
+      "a": "shock_retention_10m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 5,
+      "a": "shock_retention_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 6,
+      "a": "shock_retention_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 7,
+      "a": "shock_retention_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 8,
+      "a": "shock_retention_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 9,
+      "a": "shock_counterbody_10m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 10,
+      "a": "shock_counterbody_10m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 11,
+      "a": "shock_counterbody_10m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 12,
+      "a": "shock_counterbody_10m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 13,
+      "a": "shock_counterbody_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 14,
+      "a": "shock_counterbody_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 15,
+      "a": "shock_counterbody_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 16,
+      "a": "shock_counterbody_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 17,
+      "a": "shock_vol_contraction_10m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 18,
+      "a": "shock_vol_contraction_10m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 19,
+      "a": "shock_vol_contraction_10m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 20,
+      "a": "shock_vol_contraction_10m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 21,
+      "a": "shock_vol_contraction_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 22,
+      "a": "shock_vol_contraction_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 23,
+      "a": "shock_vol_contraction_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 24,
+      "a": "shock_vol_contraction_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 25,
+      "a": "shock_participation_10m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 26,
+      "a": "shock_participation_10m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 27,
+      "a": "shock_participation_10m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 28,
+      "a": "shock_participation_10m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 29,
+      "a": "shock_participation_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 30,
+      "a": "shock_participation_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 31,
+      "a": "shock_participation_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 32,
+      "a": "shock_participation_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 33,
+      "a": "frozen_break_accept_20m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 34,
+      "a": "frozen_break_accept_20m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 35,
+      "a": "frozen_break_accept_20m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 36,
+      "a": "frozen_break_accept_20m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 37,
+      "a": "frozen_break_accept_60m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 38,
+      "a": "frozen_break_accept_60m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 39,
+      "a": "frozen_break_accept_60m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 40,
+      "a": "frozen_break_accept_60m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 41,
+      "a": "frozen_break_dwell_20m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 42,
+      "a": "frozen_break_dwell_20m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 43,
+      "a": "frozen_break_dwell_20m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 44,
+      "a": "frozen_break_dwell_20m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 45,
+      "a": "frozen_break_dwell_60m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 46,
+      "a": "frozen_break_dwell_60m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 47,
+      "a": "frozen_break_dwell_60m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 48,
+      "a": "frozen_break_dwell_60m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 49,
+      "a": "frozen_retest_distance_20m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 50,
+      "a": "frozen_retest_distance_20m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 51,
+      "a": "frozen_retest_distance_20m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 52,
+      "a": "frozen_retest_distance_20m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 53,
+      "a": "frozen_retest_distance_60m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 54,
+      "a": "frozen_retest_distance_60m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 55,
+      "a": "frozen_retest_distance_60m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 56,
+      "a": "frozen_retest_distance_60m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 57,
+      "a": "frozen_break_reject_20m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 58,
+      "a": "frozen_break_reject_20m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 59,
+      "a": "frozen_break_reject_20m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 60,
+      "a": "frozen_break_reject_20m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 61,
+      "a": "frozen_break_reject_60m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 62,
+      "a": "frozen_break_reject_60m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 63,
+      "a": "frozen_break_reject_60m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 64,
+      "a": "frozen_break_reject_60m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 65,
+      "a": "frozen_break_participation_20m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 66,
+      "a": "frozen_break_participation_20m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 67,
+      "a": "frozen_break_participation_20m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 68,
+      "a": "frozen_break_participation_20m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 69,
+      "a": "frozen_break_participation_60m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 70,
+      "a": "frozen_break_participation_60m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 71,
+      "a": "frozen_break_participation_60m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 72,
+      "a": "frozen_break_participation_60m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 73,
+      "a": "impact_asymmetry_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 74,
+      "a": "impact_asymmetry_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 75,
+      "a": "impact_asymmetry_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 76,
+      "a": "impact_asymmetry_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 77,
+      "a": "impact_asymmetry_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 78,
+      "a": "impact_asymmetry_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 79,
+      "a": "impact_asymmetry_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 80,
+      "a": "impact_asymmetry_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 81,
+      "a": "high_activity_low_progress_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 82,
+      "a": "high_activity_low_progress_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 83,
+      "a": "high_activity_low_progress_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 84,
+      "a": "high_activity_low_progress_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 85,
+      "a": "high_activity_low_progress_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 86,
+      "a": "high_activity_low_progress_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 87,
+      "a": "high_activity_low_progress_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 88,
+      "a": "high_activity_low_progress_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 89,
+      "a": "range_overlap_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 90,
+      "a": "range_overlap_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 91,
+      "a": "range_overlap_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 92,
+      "a": "range_overlap_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 93,
+      "a": "range_overlap_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 94,
+      "a": "range_overlap_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 95,
+      "a": "range_overlap_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 96,
+      "a": "range_overlap_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 97,
+      "a": "volume_price_alignment_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 98,
+      "a": "volume_price_alignment_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 99,
+      "a": "volume_price_alignment_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 100,
+      "a": "volume_price_alignment_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 101,
+      "a": "volume_price_alignment_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 102,
+      "a": "volume_price_alignment_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 103,
+      "a": "volume_price_alignment_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 104,
+      "a": "volume_price_alignment_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 105,
+      "a": "participation_leads_price_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 106,
+      "a": "participation_leads_price_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 107,
+      "a": "participation_leads_price_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 108,
+      "a": "participation_leads_price_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 109,
+      "a": "participation_leads_price_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 110,
+      "a": "participation_leads_price_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 111,
+      "a": "participation_leads_price_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 112,
+      "a": "participation_leads_price_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 113,
+      "a": "bar_volume_concentration_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 114,
+      "a": "bar_volume_concentration_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 115,
+      "a": "bar_volume_concentration_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 116,
+      "a": "bar_volume_concentration_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 117,
+      "a": "bar_volume_concentration_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 118,
+      "a": "bar_volume_concentration_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 119,
+      "a": "bar_volume_concentration_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 120,
+      "a": "bar_volume_concentration_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 121,
+      "a": "body_gap_disagreement_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 122,
+      "a": "body_gap_disagreement_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 123,
+      "a": "body_gap_disagreement_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 124,
+      "a": "body_gap_disagreement_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 125,
+      "a": "body_gap_disagreement_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 126,
+      "a": "body_gap_disagreement_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 127,
+      "a": "body_gap_disagreement_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 128,
+      "a": "body_gap_disagreement_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 129,
+      "a": "range_close_resilience_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 130,
+      "a": "range_close_resilience_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 131,
+      "a": "range_close_resilience_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 132,
+      "a": "range_close_resilience_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 133,
+      "a": "range_close_resilience_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 134,
+      "a": "range_close_resilience_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 135,
+      "a": "range_close_resilience_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 136,
+      "a": "range_close_resilience_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 137,
+      "a": "range_path_efficiency_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 138,
+      "a": "range_path_efficiency_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 139,
+      "a": "range_path_efficiency_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 140,
+      "a": "range_path_efficiency_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 141,
+      "a": "range_path_efficiency_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 142,
+      "a": "range_path_efficiency_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 143,
+      "a": "range_path_efficiency_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 144,
+      "a": "range_path_efficiency_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 145,
+      "a": "rejection_skew_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 146,
+      "a": "rejection_skew_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 147,
+      "a": "rejection_skew_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 148,
+      "a": "rejection_skew_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 149,
+      "a": "rejection_skew_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 150,
+      "a": "rejection_skew_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 151,
+      "a": "rejection_skew_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 152,
+      "a": "rejection_skew_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 153,
+      "a": "typical_anchor_accept_10m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 154,
+      "a": "typical_anchor_accept_10m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 155,
+      "a": "typical_anchor_accept_10m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 156,
+      "a": "typical_anchor_accept_10m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 157,
+      "a": "typical_anchor_accept_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 158,
+      "a": "typical_anchor_accept_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 159,
+      "a": "typical_anchor_accept_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 160,
+      "a": "typical_anchor_accept_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 161,
+      "a": "typical_volume_balance_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 162,
+      "a": "typical_volume_balance_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 163,
+      "a": "typical_volume_balance_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 164,
+      "a": "typical_volume_balance_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 165,
+      "a": "typical_volume_balance_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 166,
+      "a": "typical_volume_balance_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 167,
+      "a": "typical_volume_balance_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 168,
+      "a": "typical_volume_balance_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 169,
+      "a": "typical_profile_node_distance_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 170,
+      "a": "typical_profile_node_distance_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 171,
+      "a": "typical_profile_node_distance_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 172,
+      "a": "typical_profile_node_distance_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 173,
+      "a": "typical_profile_node_distance_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 174,
+      "a": "typical_profile_node_distance_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 175,
+      "a": "typical_profile_node_distance_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 176,
+      "a": "typical_profile_node_distance_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 177,
+      "a": "typical_profile_concentration_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 178,
+      "a": "typical_profile_concentration_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 179,
+      "a": "typical_profile_concentration_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 180,
+      "a": "typical_profile_concentration_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 181,
+      "a": "typical_profile_concentration_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 182,
+      "a": "typical_profile_concentration_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 183,
+      "a": "typical_profile_concentration_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 184,
+      "a": "typical_profile_concentration_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 185,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 186,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 187,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 188,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 189,
+      "a": "volume_weighted_slope_gap_30m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 190,
+      "a": "volume_weighted_slope_gap_30m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 191,
+      "a": "volume_weighted_slope_gap_30m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 192,
+      "a": "volume_weighted_slope_gap_30m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 193,
+      "a": "low_activity_share_5m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 194,
+      "a": "low_activity_share_5m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 195,
+      "a": "low_activity_share_5m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 196,
+      "a": "low_activity_share_5m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 197,
+      "a": "low_activity_share_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 198,
+      "a": "low_activity_share_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 199,
+      "a": "low_activity_share_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 200,
+      "a": "low_activity_share_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 201,
+      "a": "activity_reentry_3_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 202,
+      "a": "activity_reentry_3_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 203,
+      "a": "activity_reentry_3_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 204,
+      "a": "activity_reentry_3_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 205,
+      "a": "variance_transition_5_15m",
+      "b": "relative_activity_5m"
+    },
+    {
+      "id": 206,
+      "a": "variance_transition_5_15m",
+      "b": "relative_activity_15m"
+    },
+    {
+      "id": 207,
+      "a": "variance_transition_5_15m",
+      "b": "roll_bounce_proxy_15m"
+    },
+    {
+      "id": 208,
+      "a": "variance_transition_5_15m",
+      "b": "stale_close_share_5m"
+    },
+    {
+      "id": 209,
+      "a": "shock_retention_10m",
+      "b": "shock_retention_30m"
+    },
+    {
+      "id": 210,
+      "a": "shock_retention_10m",
+      "b": "shock_counterbody_10m"
+    },
+    {
+      "id": 211,
+      "a": "shock_retention_10m",
+      "b": "shock_counterbody_30m"
+    },
+    {
+      "id": 212,
+      "a": "shock_retention_10m",
+      "b": "shock_vol_contraction_10m"
+    },
+    {
+      "id": 213,
+      "a": "shock_retention_10m",
+      "b": "shock_vol_contraction_30m"
+    },
+    {
+      "id": 214,
+      "a": "shock_retention_10m",
+      "b": "shock_participation_10m"
+    },
+    {
+      "id": 215,
+      "a": "shock_retention_10m",
+      "b": "shock_participation_30m"
+    },
+    {
+      "id": 216,
+      "a": "shock_retention_10m",
+      "b": "shock_age_30m"
+    },
+    {
+      "id": 217,
+      "a": "shock_retention_30m",
+      "b": "shock_counterbody_10m"
+    },
+    {
+      "id": 218,
+      "a": "shock_retention_30m",
+      "b": "shock_counterbody_30m"
+    },
+    {
+      "id": 219,
+      "a": "shock_retention_30m",
+      "b": "shock_vol_contraction_10m"
+    },
+    {
+      "id": 220,
+      "a": "shock_retention_30m",
+      "b": "shock_vol_contraction_30m"
+    },
+    {
+      "id": 221,
+      "a": "shock_retention_30m",
+      "b": "shock_participation_10m"
+    },
+    {
+      "id": 222,
+      "a": "shock_retention_30m",
+      "b": "shock_participation_30m"
+    },
+    {
+      "id": 223,
+      "a": "shock_retention_30m",
+      "b": "shock_age_30m"
+    },
+    {
+      "id": 224,
+      "a": "shock_counterbody_10m",
+      "b": "shock_counterbody_30m"
+    },
+    {
+      "id": 225,
+      "a": "shock_counterbody_10m",
+      "b": "shock_vol_contraction_10m"
+    },
+    {
+      "id": 226,
+      "a": "shock_counterbody_10m",
+      "b": "shock_vol_contraction_30m"
+    },
+    {
+      "id": 227,
+      "a": "shock_counterbody_10m",
+      "b": "shock_participation_10m"
+    },
+    {
+      "id": 228,
+      "a": "shock_counterbody_10m",
+      "b": "shock_participation_30m"
+    },
+    {
+      "id": 229,
+      "a": "shock_counterbody_10m",
+      "b": "shock_age_30m"
+    },
+    {
+      "id": 230,
+      "a": "shock_counterbody_30m",
+      "b": "shock_vol_contraction_10m"
+    },
+    {
+      "id": 231,
+      "a": "shock_counterbody_30m",
+      "b": "shock_vol_contraction_30m"
+    },
+    {
+      "id": 232,
+      "a": "shock_counterbody_30m",
+      "b": "shock_participation_10m"
+    },
+    {
+      "id": 233,
+      "a": "shock_counterbody_30m",
+      "b": "shock_participation_30m"
+    },
+    {
+      "id": 234,
+      "a": "shock_counterbody_30m",
+      "b": "shock_age_30m"
+    },
+    {
+      "id": 235,
+      "a": "shock_vol_contraction_10m",
+      "b": "shock_vol_contraction_30m"
+    },
+    {
+      "id": 236,
+      "a": "shock_vol_contraction_10m",
+      "b": "shock_participation_10m"
+    },
+    {
+      "id": 237,
+      "a": "shock_vol_contraction_10m",
+      "b": "shock_participation_30m"
+    },
+    {
+      "id": 238,
+      "a": "shock_vol_contraction_10m",
+      "b": "shock_age_30m"
+    },
+    {
+      "id": 239,
+      "a": "shock_vol_contraction_30m",
+      "b": "shock_participation_10m"
+    },
+    {
+      "id": 240,
+      "a": "shock_vol_contraction_30m",
+      "b": "shock_participation_30m"
+    },
+    {
+      "id": 241,
+      "a": "shock_vol_contraction_30m",
+      "b": "shock_age_30m"
+    },
+    {
+      "id": 242,
+      "a": "shock_participation_10m",
+      "b": "shock_participation_30m"
+    },
+    {
+      "id": 243,
+      "a": "shock_participation_10m",
+      "b": "shock_age_30m"
+    },
+    {
+      "id": 244,
+      "a": "shock_participation_30m",
+      "b": "shock_age_30m"
+    },
+    {
+      "id": 245,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_break_accept_60m"
+    },
+    {
+      "id": 246,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_break_dwell_20m"
+    },
+    {
+      "id": 247,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_break_dwell_60m"
+    },
+    {
+      "id": 248,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_retest_distance_20m"
+    },
+    {
+      "id": 249,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_retest_distance_60m"
+    },
+    {
+      "id": 250,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_break_reject_20m"
+    },
+    {
+      "id": 251,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_break_reject_60m"
+    },
+    {
+      "id": 252,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_break_participation_20m"
+    },
+    {
+      "id": 253,
+      "a": "frozen_break_accept_20m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 254,
+      "a": "frozen_break_accept_20m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 255,
+      "a": "frozen_break_accept_20m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 256,
+      "a": "frozen_break_accept_60m",
+      "b": "frozen_break_dwell_20m"
+    },
+    {
+      "id": 257,
+      "a": "frozen_break_accept_60m",
+      "b": "frozen_break_dwell_60m"
+    },
+    {
+      "id": 258,
+      "a": "frozen_break_accept_60m",
+      "b": "frozen_retest_distance_20m"
+    },
+    {
+      "id": 259,
+      "a": "frozen_break_accept_60m",
+      "b": "frozen_retest_distance_60m"
+    },
+    {
+      "id": 260,
+      "a": "frozen_break_accept_60m",
+      "b": "frozen_break_reject_20m"
+    },
+    {
+      "id": 261,
+      "a": "frozen_break_accept_60m",
+      "b": "frozen_break_reject_60m"
+    },
+    {
+      "id": 262,
+      "a": "frozen_break_accept_60m",
+      "b": "frozen_break_participation_20m"
+    },
+    {
+      "id": 263,
+      "a": "frozen_break_accept_60m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 264,
+      "a": "frozen_break_accept_60m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 265,
+      "a": "frozen_break_accept_60m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 266,
+      "a": "frozen_break_dwell_20m",
+      "b": "frozen_break_dwell_60m"
+    },
+    {
+      "id": 267,
+      "a": "frozen_break_dwell_20m",
+      "b": "frozen_retest_distance_20m"
+    },
+    {
+      "id": 268,
+      "a": "frozen_break_dwell_20m",
+      "b": "frozen_retest_distance_60m"
+    },
+    {
+      "id": 269,
+      "a": "frozen_break_dwell_20m",
+      "b": "frozen_break_reject_20m"
+    },
+    {
+      "id": 270,
+      "a": "frozen_break_dwell_20m",
+      "b": "frozen_break_reject_60m"
+    },
+    {
+      "id": 271,
+      "a": "frozen_break_dwell_20m",
+      "b": "frozen_break_participation_20m"
+    },
+    {
+      "id": 272,
+      "a": "frozen_break_dwell_20m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 273,
+      "a": "frozen_break_dwell_20m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 274,
+      "a": "frozen_break_dwell_20m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 275,
+      "a": "frozen_break_dwell_60m",
+      "b": "frozen_retest_distance_20m"
+    },
+    {
+      "id": 276,
+      "a": "frozen_break_dwell_60m",
+      "b": "frozen_retest_distance_60m"
+    },
+    {
+      "id": 277,
+      "a": "frozen_break_dwell_60m",
+      "b": "frozen_break_reject_20m"
+    },
+    {
+      "id": 278,
+      "a": "frozen_break_dwell_60m",
+      "b": "frozen_break_reject_60m"
+    },
+    {
+      "id": 279,
+      "a": "frozen_break_dwell_60m",
+      "b": "frozen_break_participation_20m"
+    },
+    {
+      "id": 280,
+      "a": "frozen_break_dwell_60m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 281,
+      "a": "frozen_break_dwell_60m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 282,
+      "a": "frozen_break_dwell_60m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 283,
+      "a": "frozen_retest_distance_20m",
+      "b": "frozen_retest_distance_60m"
+    },
+    {
+      "id": 284,
+      "a": "frozen_retest_distance_20m",
+      "b": "frozen_break_reject_20m"
+    },
+    {
+      "id": 285,
+      "a": "frozen_retest_distance_20m",
+      "b": "frozen_break_reject_60m"
+    },
+    {
+      "id": 286,
+      "a": "frozen_retest_distance_20m",
+      "b": "frozen_break_participation_20m"
+    },
+    {
+      "id": 287,
+      "a": "frozen_retest_distance_20m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 288,
+      "a": "frozen_retest_distance_20m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 289,
+      "a": "frozen_retest_distance_20m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 290,
+      "a": "frozen_retest_distance_60m",
+      "b": "frozen_break_reject_20m"
+    },
+    {
+      "id": 291,
+      "a": "frozen_retest_distance_60m",
+      "b": "frozen_break_reject_60m"
+    },
+    {
+      "id": 292,
+      "a": "frozen_retest_distance_60m",
+      "b": "frozen_break_participation_20m"
+    },
+    {
+      "id": 293,
+      "a": "frozen_retest_distance_60m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 294,
+      "a": "frozen_retest_distance_60m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 295,
+      "a": "frozen_retest_distance_60m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 296,
+      "a": "frozen_break_reject_20m",
+      "b": "frozen_break_reject_60m"
+    },
+    {
+      "id": 297,
+      "a": "frozen_break_reject_20m",
+      "b": "frozen_break_participation_20m"
+    },
+    {
+      "id": 298,
+      "a": "frozen_break_reject_20m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 299,
+      "a": "frozen_break_reject_20m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 300,
+      "a": "frozen_break_reject_20m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 301,
+      "a": "frozen_break_reject_60m",
+      "b": "frozen_break_participation_20m"
+    },
+    {
+      "id": 302,
+      "a": "frozen_break_reject_60m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 303,
+      "a": "frozen_break_reject_60m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 304,
+      "a": "frozen_break_reject_60m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 305,
+      "a": "frozen_break_participation_20m",
+      "b": "frozen_break_participation_60m"
+    },
+    {
+      "id": 306,
+      "a": "frozen_break_participation_20m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 307,
+      "a": "frozen_break_participation_20m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 308,
+      "a": "frozen_break_participation_60m",
+      "b": "rejection_skew_5m"
+    },
+    {
+      "id": 309,
+      "a": "frozen_break_participation_60m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 310,
+      "a": "rejection_skew_5m",
+      "b": "rejection_skew_15m"
+    },
+    {
+      "id": 311,
+      "a": "impact_asymmetry_5m",
+      "b": "impact_asymmetry_15m"
+    },
+    {
+      "id": 312,
+      "a": "impact_asymmetry_5m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 313,
+      "a": "impact_asymmetry_5m",
+      "b": "high_activity_low_progress_15m"
+    },
+    {
+      "id": 314,
+      "a": "impact_asymmetry_5m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 315,
+      "a": "impact_asymmetry_5m",
+      "b": "volume_price_alignment_15m"
+    },
+    {
+      "id": 316,
+      "a": "impact_asymmetry_5m",
+      "b": "participation_leads_price_15m"
+    },
+    {
+      "id": 317,
+      "a": "impact_asymmetry_5m",
+      "b": "participation_leads_price_30m"
+    },
+    {
+      "id": 318,
+      "a": "impact_asymmetry_5m",
+      "b": "bar_volume_concentration_5m"
+    },
+    {
+      "id": 319,
+      "a": "impact_asymmetry_5m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 320,
+      "a": "impact_asymmetry_5m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 321,
+      "a": "impact_asymmetry_5m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 322,
+      "a": "impact_asymmetry_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 323,
+      "a": "impact_asymmetry_15m",
+      "b": "high_activity_low_progress_15m"
+    },
+    {
+      "id": 324,
+      "a": "impact_asymmetry_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 325,
+      "a": "impact_asymmetry_15m",
+      "b": "volume_price_alignment_15m"
+    },
+    {
+      "id": 326,
+      "a": "impact_asymmetry_15m",
+      "b": "participation_leads_price_15m"
+    },
+    {
+      "id": 327,
+      "a": "impact_asymmetry_15m",
+      "b": "participation_leads_price_30m"
+    },
+    {
+      "id": 328,
+      "a": "impact_asymmetry_15m",
+      "b": "bar_volume_concentration_5m"
+    },
+    {
+      "id": 329,
+      "a": "impact_asymmetry_15m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 330,
+      "a": "impact_asymmetry_15m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 331,
+      "a": "impact_asymmetry_15m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 332,
+      "a": "high_activity_low_progress_5m",
+      "b": "high_activity_low_progress_15m"
+    },
+    {
+      "id": 333,
+      "a": "high_activity_low_progress_5m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 334,
+      "a": "high_activity_low_progress_5m",
+      "b": "volume_price_alignment_15m"
+    },
+    {
+      "id": 335,
+      "a": "high_activity_low_progress_5m",
+      "b": "participation_leads_price_15m"
+    },
+    {
+      "id": 336,
+      "a": "high_activity_low_progress_5m",
+      "b": "participation_leads_price_30m"
+    },
+    {
+      "id": 337,
+      "a": "high_activity_low_progress_5m",
+      "b": "bar_volume_concentration_5m"
+    },
+    {
+      "id": 338,
+      "a": "high_activity_low_progress_5m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 339,
+      "a": "high_activity_low_progress_5m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 340,
+      "a": "high_activity_low_progress_5m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 341,
+      "a": "high_activity_low_progress_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 342,
+      "a": "high_activity_low_progress_15m",
+      "b": "volume_price_alignment_15m"
+    },
+    {
+      "id": 343,
+      "a": "high_activity_low_progress_15m",
+      "b": "participation_leads_price_15m"
+    },
+    {
+      "id": 344,
+      "a": "high_activity_low_progress_15m",
+      "b": "participation_leads_price_30m"
+    },
+    {
+      "id": 345,
+      "a": "high_activity_low_progress_15m",
+      "b": "bar_volume_concentration_5m"
+    },
+    {
+      "id": 346,
+      "a": "high_activity_low_progress_15m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 347,
+      "a": "high_activity_low_progress_15m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 348,
+      "a": "high_activity_low_progress_15m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 349,
+      "a": "volume_price_alignment_5m",
+      "b": "volume_price_alignment_15m"
+    },
+    {
+      "id": 350,
+      "a": "volume_price_alignment_5m",
+      "b": "participation_leads_price_15m"
+    },
+    {
+      "id": 351,
+      "a": "volume_price_alignment_5m",
+      "b": "participation_leads_price_30m"
+    },
+    {
+      "id": 352,
+      "a": "volume_price_alignment_5m",
+      "b": "bar_volume_concentration_5m"
+    },
+    {
+      "id": 353,
+      "a": "volume_price_alignment_5m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 354,
+      "a": "volume_price_alignment_5m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 355,
+      "a": "volume_price_alignment_5m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 356,
+      "a": "volume_price_alignment_15m",
+      "b": "participation_leads_price_15m"
+    },
+    {
+      "id": 357,
+      "a": "volume_price_alignment_15m",
+      "b": "participation_leads_price_30m"
+    },
+    {
+      "id": 358,
+      "a": "volume_price_alignment_15m",
+      "b": "bar_volume_concentration_5m"
+    },
+    {
+      "id": 359,
+      "a": "volume_price_alignment_15m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 360,
+      "a": "volume_price_alignment_15m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 361,
+      "a": "volume_price_alignment_15m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 362,
+      "a": "participation_leads_price_15m",
+      "b": "participation_leads_price_30m"
+    },
+    {
+      "id": 363,
+      "a": "participation_leads_price_15m",
+      "b": "bar_volume_concentration_5m"
+    },
+    {
+      "id": 364,
+      "a": "participation_leads_price_15m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 365,
+      "a": "participation_leads_price_15m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 366,
+      "a": "participation_leads_price_15m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 367,
+      "a": "participation_leads_price_30m",
+      "b": "bar_volume_concentration_5m"
+    },
+    {
+      "id": 368,
+      "a": "participation_leads_price_30m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 369,
+      "a": "participation_leads_price_30m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 370,
+      "a": "participation_leads_price_30m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 371,
+      "a": "bar_volume_concentration_5m",
+      "b": "bar_volume_concentration_15m"
+    },
+    {
+      "id": 372,
+      "a": "bar_volume_concentration_5m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 373,
+      "a": "bar_volume_concentration_5m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 374,
+      "a": "bar_volume_concentration_15m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 375,
+      "a": "bar_volume_concentration_15m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 376,
+      "a": "range_close_resilience_5m",
+      "b": "range_close_resilience_15m"
+    },
+    {
+      "id": 377,
+      "a": "range_overlap_5m",
+      "b": "range_overlap_15m"
+    },
+    {
+      "id": 378,
+      "a": "range_overlap_5m",
+      "b": "range_path_efficiency_5m"
+    },
+    {
+      "id": 379,
+      "a": "range_overlap_5m",
+      "b": "range_path_efficiency_15m"
+    },
+    {
+      "id": 380,
+      "a": "range_overlap_5m",
+      "b": "variance_transition_5_15m"
+    },
+    {
+      "id": 381,
+      "a": "range_overlap_15m",
+      "b": "range_path_efficiency_5m"
+    },
+    {
+      "id": 382,
+      "a": "range_overlap_15m",
+      "b": "range_path_efficiency_15m"
+    },
+    {
+      "id": 383,
+      "a": "range_overlap_15m",
+      "b": "variance_transition_5_15m"
+    },
+    {
+      "id": 384,
+      "a": "range_path_efficiency_5m",
+      "b": "range_path_efficiency_15m"
+    },
+    {
+      "id": 385,
+      "a": "range_path_efficiency_5m",
+      "b": "variance_transition_5_15m"
+    },
+    {
+      "id": 386,
+      "a": "range_path_efficiency_15m",
+      "b": "variance_transition_5_15m"
+    },
+    {
+      "id": 387,
+      "a": "typical_anchor_accept_10m",
+      "b": "typical_anchor_accept_30m"
+    },
+    {
+      "id": 388,
+      "a": "typical_anchor_accept_10m",
+      "b": "typical_volume_balance_15m"
+    },
+    {
+      "id": 389,
+      "a": "typical_anchor_accept_10m",
+      "b": "typical_volume_balance_30m"
+    },
+    {
+      "id": 390,
+      "a": "typical_anchor_accept_10m",
+      "b": "typical_profile_node_distance_15m"
+    },
+    {
+      "id": 391,
+      "a": "typical_anchor_accept_10m",
+      "b": "typical_profile_node_distance_30m"
+    },
+    {
+      "id": 392,
+      "a": "typical_anchor_accept_10m",
+      "b": "typical_profile_concentration_15m"
+    },
+    {
+      "id": 393,
+      "a": "typical_anchor_accept_10m",
+      "b": "typical_profile_concentration_30m"
+    },
+    {
+      "id": 394,
+      "a": "typical_anchor_accept_10m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 395,
+      "a": "typical_anchor_accept_10m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 396,
+      "a": "typical_anchor_accept_30m",
+      "b": "typical_volume_balance_15m"
+    },
+    {
+      "id": 397,
+      "a": "typical_anchor_accept_30m",
+      "b": "typical_volume_balance_30m"
+    },
+    {
+      "id": 398,
+      "a": "typical_anchor_accept_30m",
+      "b": "typical_profile_node_distance_15m"
+    },
+    {
+      "id": 399,
+      "a": "typical_anchor_accept_30m",
+      "b": "typical_profile_node_distance_30m"
+    },
+    {
+      "id": 400,
+      "a": "typical_anchor_accept_30m",
+      "b": "typical_profile_concentration_15m"
+    },
+    {
+      "id": 401,
+      "a": "typical_anchor_accept_30m",
+      "b": "typical_profile_concentration_30m"
+    },
+    {
+      "id": 402,
+      "a": "typical_anchor_accept_30m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 403,
+      "a": "typical_anchor_accept_30m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 404,
+      "a": "typical_volume_balance_15m",
+      "b": "typical_volume_balance_30m"
+    },
+    {
+      "id": 405,
+      "a": "typical_volume_balance_15m",
+      "b": "typical_profile_node_distance_15m"
+    },
+    {
+      "id": 406,
+      "a": "typical_volume_balance_15m",
+      "b": "typical_profile_node_distance_30m"
+    },
+    {
+      "id": 407,
+      "a": "typical_volume_balance_15m",
+      "b": "typical_profile_concentration_15m"
+    },
+    {
+      "id": 408,
+      "a": "typical_volume_balance_15m",
+      "b": "typical_profile_concentration_30m"
+    },
+    {
+      "id": 409,
+      "a": "typical_volume_balance_15m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 410,
+      "a": "typical_volume_balance_15m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 411,
+      "a": "typical_volume_balance_30m",
+      "b": "typical_profile_node_distance_15m"
+    },
+    {
+      "id": 412,
+      "a": "typical_volume_balance_30m",
+      "b": "typical_profile_node_distance_30m"
+    },
+    {
+      "id": 413,
+      "a": "typical_volume_balance_30m",
+      "b": "typical_profile_concentration_15m"
+    },
+    {
+      "id": 414,
+      "a": "typical_volume_balance_30m",
+      "b": "typical_profile_concentration_30m"
+    },
+    {
+      "id": 415,
+      "a": "typical_volume_balance_30m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 416,
+      "a": "typical_volume_balance_30m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 417,
+      "a": "typical_profile_node_distance_15m",
+      "b": "typical_profile_node_distance_30m"
+    },
+    {
+      "id": 418,
+      "a": "typical_profile_node_distance_15m",
+      "b": "typical_profile_concentration_15m"
+    },
+    {
+      "id": 419,
+      "a": "typical_profile_node_distance_15m",
+      "b": "typical_profile_concentration_30m"
+    },
+    {
+      "id": 420,
+      "a": "typical_profile_node_distance_15m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 421,
+      "a": "typical_profile_node_distance_15m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 422,
+      "a": "typical_profile_node_distance_30m",
+      "b": "typical_profile_concentration_15m"
+    },
+    {
+      "id": 423,
+      "a": "typical_profile_node_distance_30m",
+      "b": "typical_profile_concentration_30m"
+    },
+    {
+      "id": 424,
+      "a": "typical_profile_node_distance_30m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 425,
+      "a": "typical_profile_node_distance_30m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 426,
+      "a": "typical_profile_concentration_15m",
+      "b": "typical_profile_concentration_30m"
+    },
+    {
+      "id": 427,
+      "a": "typical_profile_concentration_15m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 428,
+      "a": "typical_profile_concentration_15m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 429,
+      "a": "typical_profile_concentration_30m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 430,
+      "a": "typical_profile_concentration_30m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 431,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "volume_weighted_slope_gap_30m"
+    },
+    {
+      "id": 432,
+      "a": "shock_retention_10m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 433,
+      "a": "shock_retention_10m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 434,
+      "a": "shock_retention_10m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 435,
+      "a": "shock_retention_10m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 436,
+      "a": "shock_retention_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 437,
+      "a": "shock_retention_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 438,
+      "a": "shock_retention_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 439,
+      "a": "shock_retention_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 440,
+      "a": "shock_counterbody_10m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 441,
+      "a": "shock_counterbody_10m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 442,
+      "a": "shock_counterbody_10m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 443,
+      "a": "shock_counterbody_10m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 444,
+      "a": "shock_counterbody_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 445,
+      "a": "shock_counterbody_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 446,
+      "a": "shock_counterbody_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 447,
+      "a": "shock_counterbody_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 448,
+      "a": "shock_vol_contraction_10m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 449,
+      "a": "shock_vol_contraction_10m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 450,
+      "a": "shock_vol_contraction_10m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 451,
+      "a": "shock_vol_contraction_10m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 452,
+      "a": "shock_vol_contraction_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 453,
+      "a": "shock_vol_contraction_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 454,
+      "a": "shock_vol_contraction_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 455,
+      "a": "shock_vol_contraction_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 456,
+      "a": "shock_participation_10m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 457,
+      "a": "shock_participation_10m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 458,
+      "a": "shock_participation_10m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 459,
+      "a": "shock_participation_10m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 460,
+      "a": "shock_participation_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 461,
+      "a": "shock_participation_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 462,
+      "a": "shock_participation_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 463,
+      "a": "shock_participation_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 464,
+      "a": "frozen_break_accept_20m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 465,
+      "a": "frozen_break_accept_20m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 466,
+      "a": "frozen_break_accept_20m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 467,
+      "a": "frozen_break_accept_20m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 468,
+      "a": "frozen_break_accept_60m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 469,
+      "a": "frozen_break_accept_60m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 470,
+      "a": "frozen_break_accept_60m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 471,
+      "a": "frozen_break_accept_60m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 472,
+      "a": "frozen_break_dwell_20m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 473,
+      "a": "frozen_break_dwell_20m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 474,
+      "a": "frozen_break_dwell_20m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 475,
+      "a": "frozen_break_dwell_20m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 476,
+      "a": "frozen_break_dwell_60m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 477,
+      "a": "frozen_break_dwell_60m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 478,
+      "a": "frozen_break_dwell_60m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 479,
+      "a": "frozen_break_dwell_60m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 480,
+      "a": "frozen_retest_distance_20m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 481,
+      "a": "frozen_retest_distance_20m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 482,
+      "a": "frozen_retest_distance_20m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 483,
+      "a": "frozen_retest_distance_20m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 484,
+      "a": "frozen_retest_distance_60m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 485,
+      "a": "frozen_retest_distance_60m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 486,
+      "a": "frozen_retest_distance_60m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 487,
+      "a": "frozen_retest_distance_60m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 488,
+      "a": "frozen_break_reject_20m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 489,
+      "a": "frozen_break_reject_20m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 490,
+      "a": "frozen_break_reject_20m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 491,
+      "a": "frozen_break_reject_20m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 492,
+      "a": "frozen_break_reject_60m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 493,
+      "a": "frozen_break_reject_60m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 494,
+      "a": "frozen_break_reject_60m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 495,
+      "a": "frozen_break_reject_60m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 496,
+      "a": "frozen_break_participation_20m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 497,
+      "a": "frozen_break_participation_20m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 498,
+      "a": "frozen_break_participation_20m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 499,
+      "a": "frozen_break_participation_20m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 500,
+      "a": "frozen_break_participation_60m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 501,
+      "a": "frozen_break_participation_60m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 502,
+      "a": "frozen_break_participation_60m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 503,
+      "a": "frozen_break_participation_60m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 504,
+      "a": "range_overlap_5m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 505,
+      "a": "range_overlap_5m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 506,
+      "a": "range_overlap_5m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 507,
+      "a": "range_overlap_5m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 508,
+      "a": "range_overlap_15m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 509,
+      "a": "range_overlap_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 510,
+      "a": "range_overlap_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 511,
+      "a": "range_overlap_15m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 512,
+      "a": "range_path_efficiency_5m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 513,
+      "a": "range_path_efficiency_5m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 514,
+      "a": "range_path_efficiency_5m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 515,
+      "a": "range_path_efficiency_5m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 516,
+      "a": "range_path_efficiency_15m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 517,
+      "a": "range_path_efficiency_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 518,
+      "a": "range_path_efficiency_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 519,
+      "a": "range_path_efficiency_15m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 520,
+      "a": "rejection_skew_5m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 521,
+      "a": "rejection_skew_5m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 522,
+      "a": "rejection_skew_5m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 523,
+      "a": "rejection_skew_5m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 524,
+      "a": "rejection_skew_15m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 525,
+      "a": "rejection_skew_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 526,
+      "a": "rejection_skew_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 527,
+      "a": "rejection_skew_15m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 528,
+      "a": "typical_anchor_accept_10m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 529,
+      "a": "typical_anchor_accept_10m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 530,
+      "a": "typical_anchor_accept_10m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 531,
+      "a": "typical_anchor_accept_10m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 532,
+      "a": "typical_anchor_accept_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 533,
+      "a": "typical_anchor_accept_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 534,
+      "a": "typical_anchor_accept_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 535,
+      "a": "typical_anchor_accept_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 536,
+      "a": "typical_volume_balance_15m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 537,
+      "a": "typical_volume_balance_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 538,
+      "a": "typical_volume_balance_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 539,
+      "a": "typical_volume_balance_15m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 540,
+      "a": "typical_volume_balance_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 541,
+      "a": "typical_volume_balance_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 542,
+      "a": "typical_volume_balance_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 543,
+      "a": "typical_volume_balance_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 544,
+      "a": "typical_profile_node_distance_15m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 545,
+      "a": "typical_profile_node_distance_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 546,
+      "a": "typical_profile_node_distance_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 547,
+      "a": "typical_profile_node_distance_15m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 548,
+      "a": "typical_profile_node_distance_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 549,
+      "a": "typical_profile_node_distance_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 550,
+      "a": "typical_profile_node_distance_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 551,
+      "a": "typical_profile_node_distance_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 552,
+      "a": "typical_profile_concentration_15m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 553,
+      "a": "typical_profile_concentration_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 554,
+      "a": "typical_profile_concentration_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 555,
+      "a": "typical_profile_concentration_15m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 556,
+      "a": "typical_profile_concentration_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 557,
+      "a": "typical_profile_concentration_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 558,
+      "a": "typical_profile_concentration_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 559,
+      "a": "typical_profile_concentration_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 560,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 561,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 562,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 563,
+      "a": "volume_weighted_slope_gap_15m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 564,
+      "a": "volume_weighted_slope_gap_30m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 565,
+      "a": "volume_weighted_slope_gap_30m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 566,
+      "a": "volume_weighted_slope_gap_30m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 567,
+      "a": "volume_weighted_slope_gap_30m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 568,
+      "a": "variance_transition_5_15m",
+      "b": "impact_asymmetry_5m"
+    },
+    {
+      "id": 569,
+      "a": "variance_transition_5_15m",
+      "b": "high_activity_low_progress_5m"
+    },
+    {
+      "id": 570,
+      "a": "variance_transition_5_15m",
+      "b": "volume_price_alignment_5m"
+    },
+    {
+      "id": 571,
+      "a": "variance_transition_5_15m",
+      "b": "activity_reentry_3_15m"
+    },
+    {
+      "id": 572,
+      "a": "body_gap_disagreement_5m",
+      "b": "range_close_resilience_5m"
+    },
+    {
+      "id": 573,
+      "a": "body_gap_disagreement_15m",
+      "b": "volume_weighted_slope_gap_15m"
+    },
+    {
+      "id": 574,
+      "a": "low_activity_share_15m",
+      "b": "activity_reentry_3_15m"
+    }
+  ],
+  "tail_features": [
+    "shock_retention_10m",
+    "shock_retention_30m",
+    "shock_counterbody_10m",
+    "shock_counterbody_30m",
+    "shock_vol_contraction_10m",
+    "shock_vol_contraction_30m",
+    "shock_participation_10m",
+    "shock_participation_30m",
+    "frozen_break_accept_20m",
+    "frozen_break_accept_60m",
+    "frozen_break_dwell_20m",
+    "frozen_break_dwell_60m",
+    "frozen_retest_distance_20m",
+    "frozen_retest_distance_60m",
+    "frozen_break_reject_20m",
+    "frozen_break_reject_60m",
+    "frozen_break_participation_20m",
+    "frozen_break_participation_60m",
+    "impact_asymmetry_5m",
+    "impact_asymmetry_15m",
+    "high_activity_low_progress_5m",
+    "high_activity_low_progress_15m",
+    "range_overlap_5m",
+    "range_overlap_15m",
+    "volume_price_alignment_5m",
+    "volume_price_alignment_15m",
+    "participation_leads_price_15m",
+    "participation_leads_price_30m",
+    "bar_volume_concentration_5m",
+    "bar_volume_concentration_15m",
+    "body_gap_disagreement_5m",
+    "body_gap_disagreement_15m",
+    "range_close_resilience_5m",
+    "range_close_resilience_15m",
+    "range_path_efficiency_5m",
+    "range_path_efficiency_15m",
+    "rejection_skew_5m",
+    "rejection_skew_15m",
+    "typical_anchor_accept_10m",
+    "typical_anchor_accept_30m",
+    "typical_volume_balance_15m",
+    "typical_volume_balance_30m",
+    "typical_profile_node_distance_15m",
+    "typical_profile_node_distance_30m",
+    "typical_profile_concentration_15m",
+    "typical_profile_concentration_30m",
+    "volume_weighted_slope_gap_15m",
+    "volume_weighted_slope_gap_30m",
+    "low_activity_share_5m",
+    "low_activity_share_15m",
+    "activity_reentry_3_15m",
+    "variance_transition_5_15m"
+  ],
+  "tail_fractions": [
+    0.1
+  ],
+  "tail_bins": [
+    5
+  ],
+  "design_sha256": "cdb085554cae8713b92e1036b9775c92250321ecb3815c102b2ec01ad61a9dbd",
+  "target_policy": "All12 targets scanned on all surfaces: declared horizons plus diagnostic neighbors. Standard planner unchanged.",
+  "volume_basis": "Raw share weights within a session; V*split_factor for historical same-clock volume comparability; typical raw dollar estimate P*V*split_factor.",
+  "rank_policy": "Eligible same-clock cross-sectional midrank per declared feature, without future labels. Prior20 historical same-clock baselines for relative activity, minimum15.",
+  "tail_policy": "Preserved shared listed-first-leg contract: top/bottom deciles on each signal and each pair with that signal as listed A. No duplicate reversed ordinary pairs."
+}

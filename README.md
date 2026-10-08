@@ -4,10 +4,10 @@ Clean-room quantitative discovery and evidence pipeline with point-in-time input
 
 ## Current feature-pack scan
 
-Run `hf_intraday_run_all_20261001_targetedfix` repairs only failed PCA/peer columns and recovery bins, retaining the valid columns from all 251 built sessions and completed warmup work. It scans the same 117 features, 305 exact pairs and 31 targets using the production fused CUDA kernel. See [HF run instructions](docs/HF_INTRADAY_RUN_ALL.md).
+Run `intraday_expansion_shared_20261002` feeds the intraday expansion pack into the original production coverage executor and fused CUDA kernels. It reuses the verified 251-session build and compatible completed distributions from the previous run. Features, targets, singles, pairs and tails are request data. See [intraday expansion operations](docs/INTRADAY_EXPANSION.md).
 
 ```powershell
-.\.venv\Scripts\python -m quant_pipeline resume --run-id hf_intraday_run_all_20261001_targetedfix --machine configs\machines\hf_local.yaml
+.\.venv\Scripts\python -m quant_pipeline resume --run-id intraday_expansion_shared_20261002 --machine configs\machines\intraday_local.yaml
 ```
 
 ## Completed canonical run

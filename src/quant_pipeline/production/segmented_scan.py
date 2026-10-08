@@ -25,10 +25,11 @@ class SegmentedMoments:
 
     def __init__(self, *, pairs, targets, groups, resolution, singles=False,
                  device="cpu", max_state_bytes, track_sumsq=True):
-        if resolution not in (3, 5, 10) or min(pairs, targets, groups) < 1:
+        if resolution not in (1, 3, 5, 10) or min(pairs, targets, groups) < 1:
             raise ValueError("Invalid tile axes")
         self.resolution, self.singles = resolution, singles
         self.cells = resolution if singles else resolution * resolution
+        if self.cells<1:raise ValueError('Invalid cell count')
         self.shape = (targets, pairs, groups, self.cells)
         if (24 if track_sumsq else 16) * targets * pairs * groups * self.cells > max_state_bytes:
             raise MemoryError("Split logical work into smaller accumulator tiles")
@@ -96,7 +97,7 @@ class SegmentedMoments:
         if self.torch is None:
             pa = packed[:, left]
             pb = None if self.singles else packed[:, right]
-            decode = lambda x: x % 3 if r == 3 else (x // 3) % 5 if r == 5 else x // 15
+            decode = lambda x: x * 0 if r == 1 else x % 3 if r == 3 else (x // 3) % 5 if r == 5 else x // 15
             valid = pa != 255
             cell = decode(pa).astype(np.int64)
             if pb is not None:
@@ -117,7 +118,7 @@ class SegmentedMoments:
             raw = packed
             pa = raw.index_select(1, t.as_tensor(left, device=self.device)).to(t.int64)
             pb = None if self.singles else raw.index_select(1, t.as_tensor(right, device=self.device)).to(t.int64)
-            decode = lambda x: x.remainder(3) if r == 3 else x.div(3, rounding_mode="floor").remainder(5) if r == 5 else x.div(15, rounding_mode="floor")
+            decode = lambda x: x * 0 if r == 1 else x.remainder(3) if r == 3 else x.div(3, rounding_mode="floor").remainder(5) if r == 5 else x.div(15, rounding_mode="floor")
             cell, valid = decode(pa), pa != 255
             if pb is not None:
                 cell = cell * r + decode(pb)

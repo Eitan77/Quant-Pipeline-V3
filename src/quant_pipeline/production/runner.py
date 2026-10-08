@@ -83,7 +83,96 @@ class V3ProductionRunner:
             dual_count=int(con.execute("SELECT count(*) FROM read_parquet(?)",[str(resolution_path)]).fetchone()[0])
         if dual_count!=expected_surfaces or specialist_count!=expected_surfaces or temporal_count!=expected_surfaces:
             raise RuntimeError(f"Evidence count mismatch: expected {expected_surfaces}, dual={dual_count}, specialist={specialist_count}, temporal={temporal_count}")
+    def _scan_evidence(self,root,reader_manifest,folds=5,consumer=None):
+        mandatory={}
+        previous_plan_path=root/"evidence"/"coverage_plan.json"
+        previous_storage_path=root/"evidence"/"storage_plan.json"
+        previous_plan=json.loads(previous_plan_path.read_text(encoding="utf-8")) if previous_plan_path.exists() else None
+        previous_storage=json.loads(previous_storage_path.read_text(encoding="utf-8")) if previous_storage_path.exists() else None
+        storage=plan_storage(reader_manifest,root,self.machine,self.research["resolutions"])
+        self._write_json(root/"evidence"/"storage_plan.json",storage)
+        if storage["status"]=="admitted_streaming":
+            device=self.machine.get("gpu_device","cuda:0")
+            try:
+                import torch
+                if not torch.cuda.is_available(): device="cpu"
+            except ImportError: device="cpu"
+            max_state_bytes=ResourcePolicy(self.machine).state_budget(device)
+            plan=plan_coverage(root,reader_manifest,self.research["resolutions"],max_state_bytes=max_state_bytes)
+            if (previous_plan and previous_plan.get("stage_id")==plan["stage_id"]
+                    and previous_storage and previous_storage.get("representative_tiles")):
+                for key in ("representative_tiles","sampled_density","sampled_compression_ratio",
+                            "sampled_input_bytes_per_second","temporary_bytes_required"):
+                    storage[key]=previous_storage[key]
+                self._write_json(root/"evidence"/"storage_plan.json",storage)
+            else:
+                storage=sample_storage(root,reader_manifest,plan,storage,device=device,
+                    row_chunk=int(self.research.get("cell_evidence",{}).get("observation_chunk",250000)),
+                      max_state_bytes=max_state_bytes,
+                      fused_cuda=bool(self.machine.get('evidence_fused_cuda',False)),
+                      sample_limit=self.machine.get('evidence_storage_samples'),
+                      progress=(lambda done,total:self.telemetry.progress('storage-sampling',done,total)) if self.telemetry else None)
+            mandatory=execute_coverage(root,reader_manifest,plan,device=device,
+                                      row_chunk=int(self.research.get("cell_evidence",{}).get("observation_chunk",250000)),
+                                      max_state_bytes=max_state_bytes,cache_bytes=storage["cache_bytes"],
+                                      compatibility_minimum=int(self.research.get("specialist",{}).get("min_local_n",20)),
+                                      expected_folds=int(folds),
+                                      compatibility_workers=ResourcePolicy(self.machine).compatibility_workers(),
+                                      fused_cuda=bool(self.machine.get("evidence_fused_cuda",False)),
+                                      resident_inputs=bool(self.machine.get("evidence_resident_inputs",False)),
+                                      consumer=consumer,
+                                      progress=(lambda done,total:self.telemetry.progress("coverage",done,total)) if self.telemetry else None)
+        else:
+            mandatory.update(status="blocked_storage",storage_plan=storage)
+            self._write_json(root/"evidence"/"coverage_status.json",mandatory)
+        return mandatory
+
+    def _run_pack(self):
+        from quant_pipeline.config import DISCOVERY_ENVELOPE
+        from .state_helpers import validate_discovery_subrange
+        from quant_pipeline.features.packs import resolve_pack,preflight
+        from .session_build import build_pack
+        from .pack_inputs import publish_pack_inputs
+        from .distribution_metrics import DistributionConsumer
+        validate_discovery_subrange(self.research['periods']['discovery'],DISCOVERY_ENVELOPE)
+        if self.research.get('allow_replication_access') or self.research.get('allow_final_holdout_access'):
+            raise PermissionError('Discovery cannot access sealed periods')
+        root=Path(self.machine['run_root'])/self.research['run_name']
+        if (root/'hf_identity.json').exists():
+            raise ValueError('Retired HF run layout; use a new run name for shared production execution')
+        pack=resolve_pack(self.research,self.repo_root)
+        implementation={name:sha256((Path(__file__).parent/name).read_bytes()).hexdigest() for name in
+            ('runner.py','coverage.py','segmented_task.py','segmented_scan.py','segmented_cuda.py',
+             'pack_inputs.py','distribution_metrics.py','distribution_inputs.py','resource_policy.py','evidence_store.py','evidence_artifacts.py','evidence_reducer.py')}
+        pipeline_identity=digest(dict(request=self.research,pack=pack.definition_hash,implementation=implementation))
+        identity_path=root/'production_identity.json'
+        if identity_path.exists() and json.loads(identity_path.read_text())['identity']!=pipeline_identity:
+            raise ValueError('Production definitions changed; use a new run name')
+        self._write_json(identity_path,dict(identity=pipeline_identity))
+        source=build_production_source_manifest(data_root=Path(self.machine['data_root']),repo_root=self.repo_root)
+        source_path=root/'source_manifest.json'
+        if source_path.exists() and json.loads(source_path.read_text())['source_manifest_hash']!=source['source_manifest_hash']:
+            raise ValueError('Source identity changed; use a new run name')
+        self._write_json(source_path,source)
+        built=build_pack(root,self.research,self.machine,self.repo_root,self.telemetry,pack,source)
+        reader=publish_pack_inputs(root,self.research,pack,self.machine,telemetry=self.telemetry)
+        consumer=DistributionConsumer(root,reader,self.machine)
+        try:
+            coverage=self._scan_evidence(root,reader,consumer=consumer)
+        finally:
+            consumer.close()
+        complete=bool(coverage.get('mandatory_coverage_complete'))
+        manifest=preflight(self.research,self.repo_root)|dict(status='complete' if complete else 'partial',
+            source_manifest_hash=source['source_manifest_hash'],evidence_id=reader['evidence_id'],coverage=coverage,
+            observations=built['observations'],replication_accessed=False,final_holdout_accessed=False,
+            execution_model=False,execution_backend='production_coverage',
+            distribution_path='evidence/distributions',production_launched=True)
+        self._write_json(root/'EVIDENCE_COMPLETE.json',manifest)
+        return dict(evidence_complete=complete,mandatory_coverage_complete=complete,coverage=coverage)
+
     def run(self):
+        if "feature_pack" in self.research:
+            return self._run_pack()
         if self.research["periods"]["discovery"]["end"]>="2026-05-01": raise PermissionError("Discovery mode cannot request sealed replication rows")
         if self.research.get("evidence",{}).get("profile","legacy")=="comprehensive":
             preflight_adapter=LegacyCoreAdapter(self.research,self.machine,self.repo_root,"preflight",self.telemetry)
@@ -122,43 +211,8 @@ class V3ProductionRunner:
                 self._write_json(root/"evidence"/"coverage_status.json",mandatory)
             else:
                 reader_manifest=json.loads(reader_path.read_text(encoding="utf-8"))
-                previous_plan_path=root/"evidence"/"coverage_plan.json"
-                previous_storage_path=root/"evidence"/"storage_plan.json"
-                previous_plan=json.loads(previous_plan_path.read_text(encoding="utf-8")) if previous_plan_path.exists() else None
-                previous_storage=json.loads(previous_storage_path.read_text(encoding="utf-8")) if previous_storage_path.exists() else None
-                storage=plan_storage(reader_manifest,root,self.machine,self.research["resolutions"])
-                self._write_json(root/"evidence"/"storage_plan.json",storage)
-                if storage["status"]=="admitted_streaming":
-                    device=self.machine.get("gpu_device","cuda:0")
-                    try:
-                        import torch
-                        if not torch.cuda.is_available(): device="cpu"
-                    except ImportError: device="cpu"
-                    max_state_bytes=ResourcePolicy(self.machine).state_budget(device)
-                    plan=plan_coverage(root,reader_manifest,self.research["resolutions"],max_state_bytes=max_state_bytes)
-                    if (previous_plan and previous_plan.get("stage_id")==plan["stage_id"]
-                            and previous_storage and previous_storage.get("representative_tiles")):
-                        for key in ("representative_tiles","sampled_density","sampled_compression_ratio",
-                                    "sampled_input_bytes_per_second","temporary_bytes_required"):
-                            storage[key]=previous_storage[key]
-                        self._write_json(root/"evidence"/"storage_plan.json",storage)
-                    else:
-                        storage=sample_storage(root,reader_manifest,plan,storage,device=device,
-                            row_chunk=int(self.research.get("cell_evidence",{}).get("observation_chunk",250000)),
-                            max_state_bytes=max_state_bytes)
-                    mandatory=execute_coverage(root,reader_manifest,plan,device=device,
-                                              row_chunk=int(self.research.get("cell_evidence",{}).get("observation_chunk",250000)),
-                                              max_state_bytes=max_state_bytes,cache_bytes=storage["cache_bytes"],
-                                              compatibility_minimum=int(self.research.get("specialist",{}).get("min_local_n",20)),
-                                              expected_folds=int(legacy_run.config.stability["chronological_folds"]),
-                                              compatibility_workers=ResourcePolicy(self.machine).compatibility_workers(),
-                                              fused_cuda=bool(self.machine.get("evidence_fused_cuda",False)),
-                                              resident_inputs=bool(self.machine.get("evidence_resident_inputs",False)))
-                    if mandatory["mandatory_coverage_complete"]:
-                        moment_derived=True
-                else:
-                    mandatory.update(status="blocked_storage",storage_plan=storage)
-                    self._write_json(root/"evidence"/"coverage_status.json",mandatory)
+                mandatory=self._scan_evidence(root,reader_manifest,int(legacy_run.config.stability["chronological_folds"]))
+                moment_derived=bool(mandatory.get("mandatory_coverage_complete"))
             if not mandatory.get("mandatory_coverage_complete"):
                 self._write_json(root/"EVIDENCE_COMPLETE.json",{
                     "status":"partial","source_manifest_hash":source_hash,

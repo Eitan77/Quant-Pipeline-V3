@@ -2,11 +2,10 @@
 
 ## Active run
 
-The active feature-pack scan is `hf_intraday_run_all_20261001_coveragefix`; use
-`configs/machines/hf_local.yaml` and the commands in
-[HF_INTRADAY_RUN_ALL.md](HF_INTRADAY_RUN_ALL.md). It resumes completed feature
-builds and scans exactly the requested pairs through shared production CUDA.
-Do not add features, targets, pairs, or another engine during scan recovery.
+The feature-pack run is `intraday_expansion_shared_20261002`; use
+`configs/machines/intraday_local.yaml` and [INTRADAY_EXPANSION.md](INTRADAY_EXPANSION.md).
+The original production coverage executor owns scheduling and CUDA scans.
+Change selections in a new request, never numerical code during an active run.
 
 The completed canonical run is `v3_comprehensive_20260923` under `D:\AlgoResearch\Quant-Pipeline-V3\runs`. Its governed request is `configs\research\v3_comprehensive_20260923.yaml` and its machine profile is `configs\machines\local.yaml`.
 

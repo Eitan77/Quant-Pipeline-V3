@@ -36,6 +36,14 @@ def test_throughput_regression_backs_off():
     assert event["reason"]=="throughput_regressed" and controller.current==6
 
 
+def test_hf_probes_above_initial_ram_admission_and_backs_off():
+    controller=_controller(initial=5,maximum=7,default_worker_memory_bytes=2125779510)
+    event=_epoch(controller,10,10,available=17<<30)
+    assert event['action']=='increase' and controller.current==7
+    event=_epoch(controller,8,20,available=14<<30)
+    assert event['reason']=='throughput_regressed' and controller.current==5
+
+
 def test_memory_pressure_cooldown_and_minimum():
     controller=_controller(tuning_window_seconds=1,cooldown_seconds=5)
     event=controller.evaluate(available_bytes=6<<30,reserve_bytes=6<<30,now=.1)
