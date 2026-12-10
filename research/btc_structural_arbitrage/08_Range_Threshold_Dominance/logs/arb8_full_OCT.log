@@ -1,0 +1,93 @@
+indexed 1024 Counter({'OCT': 724, 'SEP': 225, 'NOV': 75})
+processed 5 / 724 26OCT0108
+processed 10 / 724 26OCT0113
+processed 15 / 724 26OCT0118
+processed 20 / 724 26OCT0123
+processed 25 / 724 26OCT0204
+processed 30 / 724 26OCT0209
+processed 35 / 724 26OCT0214
+Traceback (most recent call last):
+  File "/mnt/data/arb8_full.py", line 189, in <module>
+    for count,r in enumerate(pool.map(run_event,((e,dict(ev[e])) for e in order),chunksize=1),1):
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+indexed 1024 Counter({'OCT': 724, 'SEP': 225, 'NOV': 75})
+resume 37 remaining 687
+processed 42 / 724 26OCT0222
+processed 47 / 724 26OCT0303
+processed 52 / 724 26OCT0308
+processed 57 / 724 26OCT0313
+processed 62 / 724 26OCT0319
+processed 67 / 724 26OCT0323
+processed 72 / 724 26OCT0404
+processed 77 / 724 26OCT0409
+processed 82 / 724 26OCT0414
+processed 87 / 724 26OCT0417
+processed 92 / 724 26OCT0500
+processed 97 / 724 26OCT0505
+processed 102 / 724 26OCT0510
+processed 107 / 724 26OCT0515
+processed 112 / 724 26OCT0521
+processed 117 / 724 26OCT0602
+processed 122 / 724 26OCT0605
+processed 127 / 724 26OCT0610
+processed 132 / 724 26OCT0615
+processed 137 / 724 26OCT0621
+processed 142 / 724 26OCT0701
+processed 147 / 724 26OCT0707
+processed 152 / 724 26OCT0711
+processed 157 / 724 26OCT0716
+processed 162 / 724 26OCT0722
+processed 167 / 724 26OCT0807
+processed 172 / 724 26OCT0812
+processed 177 / 724 26OCT0815
+processed 182 / 724 26OCT0822
+processed 187 / 724 26OCT0903
+processed 192 / 724 26OCT0908
+processed 197 / 724 26OCT0912
+processed 202 / 724 26OCT0918
+processed 207 / 724 26OCT0923
+processed 212 / 724 26OCT1004
+processed 217 / 724 26OCT1009
+processed 222 / 724 26OCT1014
+processed 227 / 724 26OCT1020
+processed 232 / 724 26OCT1100
+processed 237 / 724 26OCT1105
+processed 242 / 724 26OCT1110
+processed 247 / 724 26OCT1115
+processed 252 / 724 26OCT1121
+processed 257 / 724 26OCT1201
+processed 262 / 724 26OCT1206
+processed 267 / 724 26OCT1210
+processed 272 / 724 26OCT1215
+processed 277 / 724 26OCT1221
+processed 282 / 724 26OCT1303
+processed 287 / 724 26OCT1306
+processed 292 / 724 26OCT1311
+processed 297 / 724 26OCT1315
+processed 302 / 724 26OCT1322
+processed 307 / 724 26OCT1403
+processed 312 / 724 26OCT1408
+processed 317 / 724 26OCT1412
+processed 322 / 724 26OCT1418
+processed 327 / 724 26OCT1423
+processed 332 / 724 26OCT1508
+processed 337 / 724 26OCT1512
+processed 342 / 724 26OCT1518
+processed 347 / 724 26OCT1523
+processed 352 / 724 26OCT1604
+processed 357 / 724 26OCT1609

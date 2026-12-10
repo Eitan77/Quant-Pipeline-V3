@@ -1,5 +1,0 @@
-# Reproducing and archive status
-
-The original source archives are not committed. The uncapped scanner expects /mnt/data/*snapshots*.zip and arb8_tape_corrected.jsonl. The latter is a tape result; only expiry and inferred_width_dollars are needed by the uncapped scanner. The helper below reconstructs the inferred width values for September–November regular hourly candidates (all $250 and $500 exceptions; $100 otherwise). Width inference is not verification of settlement terms.
-
-Run the uncapped scanner and then arb8_uncapped_aggregate.py. Install numpy, numba and orjson first. The aggregate expects all 1024 overlapping expiry outputs. The tape and capped L2 scanners are previous research versions. The full raw signal and attempt CSVs and event-level outputs are not yet in this repository; do not mistake summary CSVs for full ledgers. The complete locally generated archive is strategy08_complete_research.zip. Immediate liquidation of every unmatched quantity has not yet been simulated across the full data.

@@ -1,0 +1,108 @@
+{
+  "raw_member": "Quant-Pipeline-V3/live/kalshi_btc_1h/20261210T014704Z_29a89679/20261210T20_raw.jsonl.gz",
+  "first": 1796932800141075600,
+  "last": 1796936399997440600,
+  "seed_line": 1,
+  "counters": {
+    "seeded": 1,
+    "records": 3774798,
+    "threshold_updates": 2313808,
+    "range_updates": 517502,
+    "raw_signals": 149
+  },
+  "stats": {
+    "0": {
+      "attempts": 20,
+      "requested": 1070,
+      "full": 20,
+      "matched": 1070,
+      "unmatched": 0,
+      "floor_units": 53400,
+      "cost_units": 10646600,
+      "conditional_units": 53400
+    },
+    "10": {
+      "attempts": 19,
+      "requested": 750,
+      "full": 4,
+      "matched": 329,
+      "unmatched": 421,
+      "floor_units": -356000,
+      "cost_units": 3646000,
+      "conditional_units": 18700,
+      "partial": 15
+    },
+    "25": {
+      "attempts": 17,
+      "requested": 498,
+      "full": 2,
+      "matched": 214,
+      "unmatched": 278,
+      "floor_units": -154700,
+      "cost_units": 2294700,
+      "conditional_units": 13000,
+      "partial": 14,
+      "none": 1
+    },
+    "50": {
+      "attempts": 17,
+      "requested": 498,
+      "full": 2,
+      "matched": 212,
+      "unmatched": 251,
+      "floor_units": -116800,
+      "cost_units": 2236800,
+      "conditional_units": 13000,
+      "partial": 13,
+      "none": 2
+    },
+    "100": {
+      "attempts": 16,
+      "requested": 470,
+      "full": 1,
+      "matched": 40,
+      "unmatched": 300,
+      "floor_units": -129300,
+      "cost_units": 529300,
+      "conditional_units": 2500,
+      "partial": 12,
+      "none": 3
+    },
+    "250": {
+      "attempts": 15,
+      "requested": 310,
+      "partial": 10,
+      "matched": 0,
+      "unmatched": 188,
+      "floor_units": -90900,
+      "cost_units": 90900,
+      "none": 5
+    },
+    "500": {
+      "attempts": 15,
+      "requested": 310,
+      "partial": 13,
+      "matched": 0,
+      "unmatched": 231,
+      "floor_units": -712600,
+      "cost_units": 712600,
+      "none": 2
+    },
+    "1000": {
+      "attempts": 15,
+      "requested": 310,
+      "none": 6,
+      "matched": 0,
+      "unmatched": 157,
+      "floor_units": -327500,
+      "cost_units": 327500,
+      "partial": 9
+    }
+  },
+  "overlap_expiries": [
+    "26DEC1016",
+    "26DEC1017"
+  ],
+  "lag_ms_median": 869.6357421875,
+  "limited": false
+}
