@@ -1,0 +1,43 @@
+archives 59 paired events 1023 remaining 42
+1 / 42 26NOV0117 1496167 5 7.06
+2 / 42 26NOV0217 1946946 18 13.52
+3 / 42 26NOV0317 1880394 8 7.68
+4 / 42 26OCT0117 1788518 28 14.6
+5 / 42 26OCT0317 491181 14 4.84
+6 / 42 26OCT0417 497931 21 3.97
+7 / 42 26OCT0517 1377579 13 9.01
+8 / 42 26OCT0617 1043190 10 5.26
+ERROR 26OCT0217 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT0717 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT0817 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT0917 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1017 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1117 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1217 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1317 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1417 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1517 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1617 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1717 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1817 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT1917 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2017 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2117 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2217 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2317 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2417 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2517 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2617 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2717 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT2917 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT3017 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26OCT3117 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP0117 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP0217 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP0317 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP0517 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP0617 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP0717 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP0817 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP0917 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
+ERROR 26SEP1017 BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')
