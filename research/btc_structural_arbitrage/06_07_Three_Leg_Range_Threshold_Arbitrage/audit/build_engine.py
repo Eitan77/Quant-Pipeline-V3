@@ -128,14 +128,69 @@ cout<<"],\\\"audit\\\":[";''')
     return code
 
 
+def publication_source():
+    code = source(True)
+    # All scenarios in a feed column share the same market data.
+    start = code.index("constexpr int N=99;")
+    end = code.index("struct Book", start)
+    delays = (1, 3, 5, 8, 10, 12, 15)
+    budgets = (50, 100, 250, 500, 1000, 2500, 5000, 10000, 15000, 20000, 0)
+    config = ",".join(f'{{"proportional",{delay}000000LL,3,50,3,0,3,0,5}}'
+                      for delay in delays for _ in budgets)
+    budgets_cpp = ",".join(str(b * 10000) for _ in delays for b in budgets)
+    header = code[start:end]
+    import re
+    header = header.replace("N=99", "N=77")
+    header = re.sub(r"Config cfg\[N\]=.*?;", "Config cfg[N]={" + config + "};", header)
+    header = re.sub(r"ll budget\[N\]=\{[^}]*\}", "ll budget[N]={" + budgets_cpp + "}", header)
+    code = code[:start] + header + code[end:]
+    begin = code.index("FILE* f=fopen(argv[6]")
+    stop = code.index("for(int v=0;v<N;v++){release_until(v,last)", begin)
+    code = code[:begin] + """
+struct Timed{ll time;Event event;};
+static_assert(sizeof(Timed)==32);
+string stem=argv[6];stem.resize(stem.size()-4);
+FILE *ex=fopen((stem+".exchange").c_str(),"rb"),*bt=fopen((stem+".bot").c_str(),"rb");
+if(!ex||!bt||argc<8)return 3;
+setvbuf(ex,nullptr,_IOFBF,1<<20);setvbuf(bt,nullptr,_IOFBF,1<<20);
+ll feed=stoll(argv[7])*1000000LL;
+Timed ex_row,bt_row;
+bool ex_ok=fread(&ex_row,sizeof(ex_row),1,ex),bt_ok=fread(&bt_row,sizeof(bt_row),1,bt);
+while(ex_ok||bt_ok){
+    bool exchange=ex_ok&&(!bt_ok||ex_row.time<=bt_row.time+feed);
+    ll time=exchange?ex_row.time:bt_row.time+feed;
+    if(time!=last){flushgroup();advance(time);last=time;}
+    const auto &e=exchange?ex_row.event:bt_row.event;
+    switch(e.type){
+    case 1:setlevel(books[e.i],e.a/100,e.a%100,e.b);break;
+    case 2:touch(e.i,time);break;
+    case 6:books[e.i].valid=e.a;break;
+    case 8:setlevel(exchange_books[e.i],e.a/100,e.a%100,e.b);break;
+    case 9:exchange_books[e.i].valid=e.a;break;
+    case 10:books[e.i].valid=false;break;
+    case 11:exchange_books[e.i].valid=false;break;
+    default:abort();
+    }
+    if(exchange)ex_ok=fread(&ex_row,sizeof(ex_row),1,ex);
+    else bt_ok=fread(&bt_row,sizeof(bt_row),1,bt);
+}
+flushgroup();
+advance(last+1);
+cancelpending();
+fclose(ex);fclose(bt);
+""" + code[stop:]
+    return code
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--dual", action="store_true")
+    parser.add_argument("--publication", action="store_true")
     parser.add_argument("--cxx", nargs="+", default=["g++"])
     args = parser.parse_args()
     cpp = args.output.with_suffix(".cpp")
-    cpp.write_text(source(args.dual), encoding="utf-8")
+    cpp.write_text(publication_source() if args.publication else source(args.dual), encoding="utf-8")
     subprocess.run([*args.cxx, "-O3", "-std=c++17", str(cpp), "-o", str(args.output)], check=True)
 
 

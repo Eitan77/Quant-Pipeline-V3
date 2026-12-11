@@ -165,7 +165,6 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
     execution = Timeline(prefix.parent, "exchange-")
     checkpoint_count = checkpoint_compared = checkpoint_bad = gaps = missing = reversals = line_count = 0
     dirty = set()
-    source_errors = {}
     warm_until = {}
     last_event = {}
     last_raw_event = {}
@@ -176,6 +175,8 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
                 checkpoints[item, cursor] = (int(cp["created_ns"]),
                                              {ticker: state for ticker, state in cp["books"].items() if ticker in ids})
     first = last = last_sequence = 0
+    publication = clock_model == "publication"
+    last_send = missing_publication = 0
     offsets = {}
     adjusted_receipts = 0
     conn = None
@@ -209,7 +210,15 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
             connection = record["connection_id"]
             # A receipt precedes transmission only when the wall clocks differ.
             # Use the minimum nonnegative offset implied by packets seen so far.
-            if clock_model == "envelope":
+            if publication:
+                if not send:
+                    missing_publication += 1
+                    # Ignore this update until a new snapshot or checkpoint can restore the book.
+                last_send = max(last_send, send * MS)
+                if not last_send:
+                    continue
+                offset = 0
+            elif clock_model == "envelope":
                 # Optimistic sensitivity: the fastest packet observed so far anchors
                 # the clock difference with zero transit after server publication.
                 offset = offsets.get(connection, send * MS - raw_recv if send else 0)
@@ -220,7 +229,7 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
             if send:
                 offsets[connection] = offset
             adjusted_receipts += offset != 0
-            recv = max(raw_recv + offset, last - feed_ms * MS)
+            recv = last_send if publication else max(raw_recv + offset, last - feed_ms * MS)
             bot = recv + feed_ms * MS
             first, last = first or bot, max(last, bot)
             sequence = message.get("seq")
@@ -236,13 +245,13 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
             msg = message.get("msg", {})
             index = ids.get(msg.get("market_ticker")) if isinstance(msg, dict) else None
             kind = message["type"]
-            if index is not None:
+            if index is not None and not publication:
                 eligible = metadata_received[msg["market_ticker"]] + offset + feed_ms * MS
                 bot = max(bot, eligible, warm_until.get(index, 0))
             if index is not None and kind == "orderbook_snapshot":
                 new = snapshot(msg.get("yes_dollars_fp"), msg.get("no_dollars_fp"))
                 old = books.get(index, {})
-                event = max(handoff, send * MS or recv)
+                event = recv if publication else max(handoff, send * MS or recv)
                 # Snapshot publication bounds when its book can safely initialize execution.
                 add(visibility, bot, index, new, old, False)
                 add(execution, event, index, new, old, True)
@@ -256,7 +265,7 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
                 old = books[index].get(key, 0)
                 new = old + cents(msg["delta_fp"])
                 event = (event_ms or 0) * MS
-                if new < 0 or not event or event > recv:
+                if new < 0 or not event or (publication and not send) or event > recv:
                     missing += 1
                     visibility.append((bot, (10, index, 0, 0)))
                     execution.append((min(recv, send * MS or recv), (11, index, 0, 0)))
@@ -276,7 +285,7 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
             checkpoint = checkpoints.get((item, cursor))
             if checkpoint is not None:
                 checkpoint_count += 1
-                when = max(recv, checkpoint[0] + offset)
+                when = recv if publication else max(recv, checkpoint[0] + offset)
                 for ticker, state in checkpoint[1].items():
                     index = ids.get(ticker)
                     if index is None:
@@ -290,7 +299,7 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
                         # Quarantine suspect history after the mismatch and restore from this receipt.
                         dirty.add(index)
                     if index not in books or index in dirty:
-                        available = max(when, metadata_received[ticker] + offset) + feed_ms * MS
+                        available = (when if publication else max(when, metadata_received[ticker] + offset)) + feed_ms * MS
                         add(visibility, available, index, new, old, False)
                         add(execution, when, index, new, old, True)
                         books[index] = new
@@ -299,11 +308,18 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
                         last_event[index] = when
                         warm_until[index] = available
 
+    if publication:
+        for ext, timeline in ((".exchange", execution), (".bot", visibility)):
+            with prefix.with_suffix(ext).open("wb", buffering=1024**2) as stream:
+                for time, event in timeline.sorted():
+                    stream.write(TIMED.pack(time, *event))
+        combined = ()
+    else:
+        combined = heapq.merge(execution.sorted(), visibility.sorted(), key=lambda row: row[0])
     with prefix.with_suffix(".bin").open("wb") as out:
         def emit(*event):
             out.write(RECORD.pack(*event))
 
-        combined = heapq.merge(execution.sorted(), visibility.sorted(), key=lambda row: row[0])
         current = None
         for time, event in combined:
             if time != current:
@@ -324,7 +340,7 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
                    gaps=gaps, missing_or_invalid=missing, same_market_reversals=reversals,
                    extra_feed_ms=feed_ms, removal_lead_ms=early_ms,
                    source_files=list(map(str, sources)), source_errors=source_errors,
-                   max_receive_clock_offset_ns=max(offsets.values(), default=0), adjusted_receipts=adjusted_receipts, clock_model=clock_model)
+                   max_receive_clock_offset_ns=max(offsets.values(), default=0), adjusted_receipts=adjusted_receipts, clock_model=clock_model, messages_missing_publication=missing_publication)
     prefix.with_suffix(".json").write_text(json.dumps(receipt, indent=2))
     return receipt
 
