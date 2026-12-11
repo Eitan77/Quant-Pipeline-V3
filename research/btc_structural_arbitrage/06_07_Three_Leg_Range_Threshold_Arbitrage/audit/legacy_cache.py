@@ -1,6 +1,7 @@
 """Rebuild the legacy sending-clock cache from combined gzip files."""
 import gzip
 import json
+import zlib
 from itertools import islice
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -9,7 +10,14 @@ from clock_inventory import CLOCK, CONNECTION, EVENT, RECV, SENT, SEQ, TICKER, n
 from dual_cache import RECORD, cents, read_checkpoints, triples
 
 
-def legacy_cache(raw, prefix):
+def raw_lines(stream, warnings):
+    try:
+        yield from stream
+    except (OSError, EOFError, zlib.error) as exc:
+        warnings.append(str(exc))
+
+
+def legacy_cache(raw, prefix, original_lines=None):
     hour = datetime.strptime(raw.name[:11], "%Y%m%dT%H").replace(tzinfo=timezone.utc)
     close = int(hour.timestamp()) + 3600
     triangles = list(triples(raw.with_name(raw.name.replace("_raw.", "_events.")), close))
@@ -22,6 +30,7 @@ def legacy_cache(raw, prefix):
     conn = None
     skip = 0
     changed = False
+    warnings = []
     first = last = send_max = gaps = negatives = invalid = lines = 0
 
     with prefix.with_suffix(".bin").open("wb") as out, gzip.open(raw, "rb") as stream:
@@ -52,7 +61,10 @@ def legacy_cache(raw, prefix):
                 if index is not None:
                     load(index, state["bid"], state["ask"], True)
 
-        for lines, line in enumerate(stream, 1):
+        source = raw_lines(stream, warnings)
+        if original_lines is not None:
+            source = islice(source, original_lines)
+        for lines, line in enumerate(source, 1):
             if lines <= skip or not line.endswith(b"\n"):
                 continue
             sent = number(SENT, line) or number(EVENT, line)
@@ -115,4 +127,4 @@ def legacy_cache(raw, prefix):
         emit(4,a=last)
         emit(7)
     return dict(lines=lines, first=first, last=last, close=close, triangles=len(triangles),
-                gaps=gaps, invalid=invalid, negatives=negatives)
+                gaps=gaps, invalid=invalid, negatives=negatives, source_errors=warnings)

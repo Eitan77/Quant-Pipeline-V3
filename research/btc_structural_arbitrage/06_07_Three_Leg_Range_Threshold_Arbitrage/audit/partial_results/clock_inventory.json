@@ -1,0 +1,20 @@
+{
+  "files": 126,
+  "messages": 576021997,
+  "btc_deltas": 437620637,
+  "cross_market_equal_clock": 4597518,
+  "publication_lag_gt_8ms": 5531549,
+  "recv_before_event": 15203401,
+  "sequence_breaks": 0,
+  "same_market_event_reversals": 0,
+  "errors": [
+    {
+      "file": "20261207T050803Z_afa1e26c\\20261207T18_raw.jsonl.gz",
+      "error": "Compressed file ended before the end-of-stream marker was reached"
+    },
+    {
+      "file": "20261207T185556Z_4bb45e6c\\20261210T01_raw.jsonl.gz",
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    }
+  ]
+}

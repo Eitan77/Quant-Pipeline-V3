@@ -18,11 +18,11 @@ NS = 1_000_000_000
 
 
 def prepare(task):
-    raw, folder, feed, lead, legacy = task
+    raw, folder, feed, lead, legacy, original_lines, clock_model = task
     key = raw[0].name[:11] + ("_" + raw[0].parent.name if legacy else "")
     target = folder / key
     try:
-        return target, legacy_cache(raw[0], target) if legacy else cache(raw, target, feed, lead)
+        return target, legacy_cache(raw[0], target, original_lines) if legacy else cache(raw, target, feed, lead, clock_model)
     except (OSError, ValueError, EOFError, StopIteration, zlib.error) as exc:
         return target, {"error": str(exc), "raw": str(raw)}
 
@@ -137,6 +137,7 @@ def main():
     parser.add_argument("--removal-lead-ms", type=int, default=0)
     parser.add_argument("--legacy", action="store_true")
     parser.add_argument("--original-manifest", action="store_true")
+    parser.add_argument("--clock-model", choices=("recorded_bound", "envelope"), default="recorded_bound")
     parser.add_argument("--resume", action="store_true", help="Continue a stopped run with the same inputs and clocks")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=args.resume)
@@ -173,6 +174,7 @@ def main():
             receipt = receipts[hour]
             assert receipt.get("extra_feed_ms", 0) == args.extra_feed_ms
             assert receipt.get("removal_lead_ms", 0) == args.removal_lead_ms
+            assert receipt.get("clock_model", "recorded_bound") == args.clock_model
             for queue in pending:
                 while queue and queue[0][0] <= receipt["first"]:
                     queue.pop(0)
@@ -187,7 +189,9 @@ def main():
             by_hour = [hour for hour in by_hour if hour not in existing]
             for start in range(0, len(by_hour), args.workers):
                 batch = by_hour[start:start + args.workers]
-                tasks = [(available[h], args.output, args.extra_feed_ms, args.removal_lead_ms, args.legacy)
+                tasks = [(available[h], args.output, args.extra_feed_ms, args.removal_lead_ms, args.legacy,
+                          expected[available[h][0].parent.name, h[:11].replace("T", "")]["lines"] if expected else None,
+                          args.clock_model)
                          for h in batch if not args.legacy or len(available[h]) == 1]
                 prepared = iter(pool.map(prepare, tasks))
                 for hour in batch:
