@@ -1,0 +1,14 @@
+#include <bits/stdc++.h>
+#include <json-c/json.h>
+using namespace std; using ll=long long;
+#pragma pack(push,1)
+struct E{ll event,send;int id,kind,side,p;double q;};
+#pragma pack(pop)
+string strval(const string&s,const string&key){auto p=s.find(key);if(p==string::npos)return "";p+=key.size();auto e=s.find('"',p);return s.substr(p,e-p);}
+ll num(const string&s,const string&key){auto p=s.find(key);return p==string::npos?0:atoll(s.c_str()+p+key.size());}
+json_object* get(json_object*j,const char*k){json_object*x=nullptr;json_object_object_get_ex(j,k,&x);return x;}
+int main(int argc,char**argv){ios::sync_with_stdio(false);cin.tie(nullptr);ifstream f(argv[1]);string line,k;unordered_map<string,int>ids;int id=0;while(getline(f,line)){k=line.substr(0,line.find('\t'));ids[k]=id++;}string prev;ll seq=0,lastsend=0,lastevent=0,count=0,gaps=0,kept=0,clamps=0;auto emit=[&](ll t,ll s,int id,int type,int side,int p,double q){E e{t,s,id,type,side,p,q};cout.write((char*)&e,sizeof e);kept++;};
+while(getline(cin,line)){count++;ll send=num(line,"\\\"sending_ts_ms\\\":");if(!send)continue;ll t=num(line,"\\\"ts_ms\\\":");if(!t)t=send;if(t<lastevent){t=lastevent;clamps++;}if(send<lastsend)send=lastsend;lastevent=t;lastsend=send;string conn=strval(line,"\"connection_id\":\"");if(conn!=prev){emit(t,send,-1,0,0,0,0);prev=conn;seq=0;gaps++;}if(num(line,"\\\"sid\\\":")!=1)continue;ll sq=num(line,"\\\"seq\\\":");if(sq){if(seq&&sq!=seq+1){emit(t,send,-1,0,0,0,0);gaps++;}seq=sq;}
+if(line.find("\\\"type\\\":\\\"orderbook_")==string::npos)continue;auto p=line.find("\\\"market_ticker\\\":\\\"");if(p==string::npos)continue;p+=strlen("\\\"market_ticker\\\":\\\"");auto end=line.find('\\',p);k=line.substr(p,end-p);auto it=ids.find(k);if(it==ids.end())continue;int idx=it->second;
+json_object*outer=json_tokener_parse(line.c_str());if(!outer)continue;json_object*r=get(outer,"raw");json_object*inner=r?json_tokener_parse(json_object_get_string(r)):nullptr;if(inner){auto msg=get(inner,"msg");string ty=json_object_get_string(get(inner,"type"));if(ty=="orderbook_snapshot"){emit(t,send,idx,1,0,0,0);for(int s=0;s<2;s++){auto a=get(msg,s?"no_dollars_fp":"yes_dollars_fp");if(!a)continue;for(int i=0;i<json_object_array_length(a);i++){auto v=json_object_array_get_idx(a,i);int px=llround(json_object_get_double(json_object_array_get_idx(v,0))*10000);double q=json_object_get_double(json_object_array_get_idx(v,1));emit(t,send,idx,2,s,px,q);}}emit(t,send,idx,4,0,0,0);}else if(ty=="orderbook_delta"){auto side=get(msg,"side");auto px=get(msg,"price_dollars");auto q=get(msg,"delta_fp");if(side&&px&&q)emit(t,send,idx,3,string(json_object_get_string(side))=="no",llround(json_object_get_double(px)*10000),json_object_get_double(q));}json_object_put(inner);}json_object_put(outer);}
+cerr<<argv[2]<<" raw="<<count<<" records="<<kept<<" resets="<<gaps<<" clamps="<<clamps<<endl;}
