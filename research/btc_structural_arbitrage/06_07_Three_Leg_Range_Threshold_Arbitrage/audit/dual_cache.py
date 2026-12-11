@@ -11,6 +11,8 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
+from shared_decode import decoded_rows
+
 RECORD = struct.Struct("<iiqq")
 MS = 1_000_000
 TIMED = struct.Struct("<qiiqq")
@@ -145,7 +147,7 @@ def captured_rows(sources, errors):
             errors[str(item)] = str(exc)
 
 
-def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound"):
+def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_root=None):
     sources = raw if isinstance(raw, list) else [raw]
     raw = sources[0]
     hour = datetime.strptime(raw.name[:11], "%Y%m%dT%H").replace(tzinfo=timezone.utc)
@@ -199,10 +201,10 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound"):
             timeline.append((time, (2, index, time, 0)))
 
     if triangles:
-        for item, cursor, record, handoff in captured_rows(sources, source_errors):
+        for item, cursor, record, handoff in decoded_rows(sources, source_errors, decoded_root, captured_rows):
             line_count += 1
             raw_recv = int(record["recv_ns"])
-            message = json.loads(record["raw"])
+            message = record["message"]
             send = message.get("sending_ts_ms", 0)
             connection = record["connection_id"]
             # A receipt precedes transmission only when the wall clocks differ.

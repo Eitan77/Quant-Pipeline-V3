@@ -71,3 +71,7 @@ The comparison in `aligned_partial` covers 19 common UTC hours on December 7, th
 The 25 common hours in the updated aligned snapshot have complete finalized settlement coverage for the $10,000 / 8 ms scenario. The original and dual-clock fills settled at +$115.29 and +$217.12, respectively. The dual-clock result becomes -$195.35 without its best hour and -$126.50 without its best UTC day. Its hourly realized-settlement drawdown was $278.51. Its worst-case settlement floor was -$3,482.88, and initial full fills were 1.35% compared with 22.82% on the sending clock.
 
 The valuation uses finalized KXBTC and KXBTCD settlement catalogs for December 2026. It reapplies the payouts to the fixed executed positions and verifies that each valuation falls inside the replay's payoff range. The funded simulation still releases the original conservative floor at the original time. The actual payouts do not change account sizing or subsequent trades.
+
+## Shared input decoding
+
+Pass the same scratch directory as `--decoded-root` to the aligned, stress and clock-envelope replays. They reuse compressed normalized records keyed by the source paths, sizes and modification times. Book availability, event ordering and execution remain separate in each replay. The reuse test checks identical normalized records, preserved source-error receipts and absence of a second raw decode.

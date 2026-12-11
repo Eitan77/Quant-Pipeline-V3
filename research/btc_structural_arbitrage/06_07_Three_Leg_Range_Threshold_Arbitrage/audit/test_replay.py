@@ -7,6 +7,7 @@ from pathlib import Path
 
 from dual_cache import RECORD
 from run_dual import CONFIG
+from shared_decode import decoded_rows
 
 MS = 1_000_000
 CLOSE = 1_800_003_600
@@ -43,7 +44,32 @@ def fixture(engine, withdrawal_ms):
         ))["scenarios"][SCENARIO][4]
 
 
+def shared_decode_fixture():
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        source = directory / "20261207T05_raw.jsonl.gz"
+        source.touch()
+
+        def rows(_, errors):
+            errors[str(source)] = "fixture trailer"
+            update = {"type": "orderbook_delta", "seq": 1, "sid": 1, "sending_ts_ms": 123,
+                      "msg": {"market_ticker": "KXBTC-H-R", "side": "yes", "ts_ms": 121,
+                              "price_dollars": "0.25", "delta_fp": "-1.5"}}
+            yield source, 1, {"recv_ns": 124 * MS, "connection_id": "test", "raw": json.dumps(update)}, 0
+
+        def must_not_read_raw(*_):
+            raise AssertionError("Repeat reader decompressed raw input")
+
+        expected = list(decoded_rows([source], {}, None, rows))
+        shared = directory / "shared"
+        assert list(decoded_rows([source], {}, shared, rows)) == expected
+        errors = {}
+        assert list(decoded_rows([source], errors, shared, must_not_read_raw)) == expected
+        assert errors == {str(source): "fixture trailer"}
+
+
 if __name__ == "__main__":
+    shared_decode_fixture()
     executable = str(Path(sys.argv[1]).resolve())
     before = fixture(executable, 7)
     equal = fixture(executable, 8)

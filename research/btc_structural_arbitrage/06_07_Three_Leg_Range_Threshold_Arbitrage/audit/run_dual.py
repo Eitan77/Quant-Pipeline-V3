@@ -18,11 +18,11 @@ NS = 1_000_000_000
 
 
 def prepare(task):
-    raw, folder, feed, lead, legacy, original_lines, clock_model = task
+    raw, folder, feed, lead, legacy, original_lines, clock_model, decoded_root = task
     key = raw[0].name[:11] + ("_" + raw[0].parent.name if legacy else "")
     target = folder / key
     try:
-        return target, legacy_cache(raw[0], target, original_lines) if legacy else cache(raw, target, feed, lead, clock_model)
+        return target, legacy_cache(raw[0], target, original_lines) if legacy else cache(raw, target, feed, lead, clock_model, decoded_root)
     except (OSError, ValueError, EOFError, StopIteration, zlib.error) as exc:
         return target, {"error": str(exc), "raw": str(raw)}
 
@@ -139,6 +139,7 @@ def main():
     parser.add_argument("--original-manifest", action="store_true")
     parser.add_argument("--clock-model", choices=("recorded_bound", "envelope"), default="recorded_bound")
     parser.add_argument("--resume", action="store_true", help="Continue a stopped run with the same inputs and clocks")
+    parser.add_argument("--decoded-root", type=Path, help="Share the hourly raw decode across clock variants")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=args.resume)
     available = defaultdict(list)
@@ -191,7 +192,7 @@ def main():
                 batch = by_hour[start:start + args.workers]
                 tasks = [(available[h], args.output, args.extra_feed_ms, args.removal_lead_ms, args.legacy,
                           expected[available[h][0].parent.name, h[:11].replace("T", "")]["lines"] if expected else None,
-                          args.clock_model)
+                          args.clock_model, args.decoded_root)
                          for h in batch if not args.legacy or len(available[h]) == 1]
                 prepared = iter(pool.map(prepare, tasks))
                 for hour in batch:
