@@ -81,3 +81,9 @@ The next aligned snapshot covers 43 common hours with finalized payouts. At $10,
 ## Exact original reproduction
 
 The original control in `results/original` matches all 89 session-hour manifest keys, raw line counts and first and last publication times. All 99 archived capital-by-order-latency settlement-floor P&L cells reproduce exactly. At $10,000 and 8 ms the reproduced value is +$1,451.4465. Both original segments are preserved in the two UTC hours with two archived recorder sessions.
+
+## Complete comparison on the original UTC-hour scope
+
+The `results/matched` comparison covers all 87 UTC hours represented by the original 89 segments. At $10,000 and 8 ms, the original floor was +$1,451.45 and the aligned dual-clock floor was -$9,999.38. Initial three-leg fills fell from 29.41% to 0.70%. The aligned run logged 417 stale submissions, 34,093 unresolved legs, $304.10 in fees and -$917.25 in local floor change attributable to rescue. The original logged 4,481 unresolved legs and $1,631.36 in fees.
+
+Finalized local payouts cover both replay paths for 76 of these hours at $10,000 and 8 ms. The fixed fills revalue to +$752.04 on the sending clock and +$419.62 on the dual clock. Removing the dual-clock best hour leaves +$7.14. Removing its best UTC day leaves +$76.00. Its realized-settlement hourly drawdown on those common hours was $362.91. The missing-settlement columns identify the contracts outside that revaluation.

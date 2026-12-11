@@ -47,19 +47,21 @@ if __name__ == "__main__":
     parser.add_argument("legacy", type=Path)
     parser.add_argument("dual", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--expected-common", type=int)
     args = parser.parse_args()
     baseline = read_run(args.legacy)
     dual = read_run(args.dual)
     shared = sorted(baseline.keys() & dual.keys())
+    complete = args.expected_common is not None and len(shared) == args.expected_common
     if not shared:
         parser.error("No completed common hours")
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "scope.json").open("w") as file:
-        json.dump({"comparison_hours_utc": shared, "status": "partial",
+        json.dump({"comparison_hours_utc": shared, "status": "recorded_common_scope_complete" if complete else "partial",
                    "units": "USD; combined strategy settlement-floor P&L"}, file, indent=2)
     for name, results in (("legacy", baseline), ("dual", dual)):
         location = args.output / name
         location.mkdir(exist_ok=True)
         summarize(location, [(hour, results[hour]) for hour in shared])
         render(location / "summary.csv", location / "pnl.svg",
-               f"Partial {name} replay · {len(shared)} common UTC hour(s)")
+               f"{'Matched' if complete else 'Partial'} {name} replay · {len(shared)} common UTC hour(s)")
