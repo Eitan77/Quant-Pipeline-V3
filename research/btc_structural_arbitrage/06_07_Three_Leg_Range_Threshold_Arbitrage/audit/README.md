@@ -65,3 +65,9 @@ The optimistic clock-envelope sensitivity uses the fastest receipt-to-publicatio
 ## Aligned replay checkpoint
 
 The comparison in `aligned_partial` covers 19 common UTC hours on December 7, through 23:59 UTC. At $10,000 and 8 ms, sending-clock settlement-floor P&L was -$49.39 and clock-aligned dual-clock settlement-floor P&L was -$3,355.38. Initial full-basket fills fell from 20.25% to 1.27%. Unresolved legs rose from 963 to 9,863. The aligned replay counted 147 signals whose edge had already disappeared at detection. Rescue changed the local minimum-settlement value by -$551.48 in aggregate. The legacy source has two recorder segments in the 18:00 UTC hour. The report adds their original segment floors for the hourly comparison. The dual-clock run uses a single expiry-hour portfolio and processed both readable source spans, recording the truncated first gzip and the checkpoint handoff.
+
+## Finalized-payout comparison on the fixed replay fills
+
+The 25 common hours in the updated aligned snapshot have complete finalized settlement coverage for the $10,000 / 8 ms scenario. The original and dual-clock fills settled at +$115.29 and +$217.12, respectively. The dual-clock result becomes -$195.35 without its best hour and -$126.50 without its best UTC day. Its hourly realized-settlement drawdown was $278.51. Its worst-case settlement floor was -$3,482.88, and initial full fills were 1.35% compared with 22.82% on the sending clock.
+
+The valuation uses finalized KXBTC and KXBTCD settlement catalogs for December 2026. It reapplies the payouts to the fixed executed positions and verifies that each valuation falls inside the replay's payoff range. The funded simulation still releases the original conservative floor at the original time. The actual payouts do not change account sizing or subsequent trades.
