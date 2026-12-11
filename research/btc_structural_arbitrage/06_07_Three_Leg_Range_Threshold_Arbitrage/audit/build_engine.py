@@ -1,0 +1,122 @@
+"""Build the original replay or the dual-clock implementation, preserving the strategy."""
+import argparse
+import re
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ORIGINAL = HERE.parent / "research/proportional_full_latency/fee.cpp"
+
+
+def source(dual):
+    code = ORIGINAL.read_text()
+    # The fee engine never uses zlib or the leftover JSON/parser helpers.
+    code = code.replace("#include <bits/stdc++.h>", """#include <algorithm>
+#include <array>
+#include <cassert>
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <queue>
+#include <string>
+#include <string_view>
+#include <tuple>
+#include <unordered_map>
+#include <utility>
+#include <vector>""").replace("#include <zlib.h>\n", "").replace("#include <json-c/json.h>\n", "")
+    code = re.sub(r"(?m)^(json_object\* get|.*? js\(|void loadside).*\n", "", code)
+    if not dual:
+        return code
+
+    code = code.replace("struct Order{", """struct Debit { int market, side, price; ll quantity; };
+struct Order{ll unsettled_cash=0; vector<Debit> debits; """)
+    code = code.replace("ll cash_live[N]", "vector<Book> exchange_books; Order* executing=nullptr;\nll cash_live[N]")
+    code = code.replace("if(commit)consume(x,v,sd,bid,100*q);", """if(commit){
+    consume(x,v,sd,bid,100*q);
+    executing->debits.push_back({b,sd,bid,100*q});
+}""")
+    code = code.replace("cash_live[v]+=f.cash;", "executing->unsettled_cash+=f.cash;truth_cash[v]+=f.cash;").replace("max(peak_debit[v],-cash_live[v])", "max(peak_debit[v],-truth_cash[v])").replace("ll wf=cash_live[v]+", "ll wf=truth_cash[v]+")
+    code = code.replace("void spend(Order &o,const Fill&f){", "void spend(Order &o,const Fill&f){\n#if 0\n")
+    code = code.replace("auditcash(o.v);}\nvoid record", "auditcash(o.v);\n#endif\n}\nvoid record")
+    code = code.replace("if(o.stage==2){plan(move(o));return;}", """if(o.stage==2||o.stage==5){
+    for(auto d:o.debits){
+        auto &b=books[d.market];
+        ll q=min(d.quantity,remaining(b,v,d.side,d.price));
+        if(b.valid&&q>0)consume(b,v,d.side,d.price,q);
+    }
+    o.debits.clear();
+    ll paid=max(0LL,-o.unsettled_cash);
+    cash_live[v]+=o.unsettled_cash;
+    if(budget[v]){
+        assert(paid<=o.reserve);
+        o.reserve-=paid;
+        reserved[v]-=paid;
+    }
+    o.unsettled_cash=0;
+    auditcash(v);
+
+    if(o.stage==2)plan(move(o));else finish(o);
+    return;
+}""")
+    code = code.replace("void execute(Order o){", "void execute(Order o){executing=&o;")
+    code = code.replace("if(sum==3*mn||c.mode==5)finish(o);", "if(sum==3*mn||c.mode==5)schedule(o,o.due+c.delay,5);")
+    code = code.replace("else finish(o);return;}\nif(o.stage==0)", "else schedule(o,o.due+c.delay,5);return;}\nif(o.stage==0)")
+    code = code.replace("if(due>=close_ns){finish(o);return;}", """if(due>=close_ns&&(stage==0||stage==3)){finish(o);return;}""")
+    code = code.replace("void advance(ll t){", """void advance(ll t){""").replace("pending.pop();execute(move(o));", """pending.pop();
+        bool exchange=o.stage==0||o.stage==3;
+        if(exchange)books.swap(exchange_books);
+        execute(move(o));
+        if(exchange)books.swap(exchange_books);""")
+    code = code.replace('ll clamps=0,max_clamp=0,missing_ts=0;FILE*', 'exchange_books=books;\nll clamps=0,max_clamp=0,missing_ts=0;FILE*')
+    code = code.replace("case 7:cancelpending();break;", """case 7:cancelpending();break;
+    case 8:setlevel(exchange_books[e.i],e.a/100,e.a%100,e.b);break;
+    case 9:exchange_books[e.i].valid=e.a;break;
+    case 10:books[e.i].valid=false;break;
+    case 11:exchange_books[e.i].valid=false;break;""")
+    code = code.replace("ll cash_live[N]", "ll confirmation_extra=0, stale_signals[N]{}, unknown_signals[N]{}, rescue_floor_change[N]{}, truth_cash[N]{};\nll cash_live[N]")
+    code = code.replace("close_ns=stoll(argv[1]);", "close_ns=stoll(argv[1]);if(auto p=getenv(\"CONFIRM_EXTRA_MS\"))confirmation_extra=stoll(p)*1000000LL;")
+    code = code.replace("o.due+c.delay,2", "o.due+c.delay+confirmation_extra,2").replace("o.due+c.delay,5", "o.due+c.delay+confirmation_extra,5")
+    code = code.replace("if(o.stage==3){r.rescues++;", """if(o.stage==3){
+ll before=o.unsettled_cash+10000*(tr.typ ?
+    o.pos[0]+o.pos[1]+o.pos[2]-*max_element(o.pos.begin(),o.pos.end()) :
+    *min_element(o.pos.begin(),o.pos.end()));
+r.rescues++;""")
+    code = code.replace("o.tries++;ll mn=", """rescue_floor_change[v]+=o.unsettled_cash+10000*(tr.typ ?
+    o.pos[0]+o.pos[1]+o.pos[2]-*max_element(o.pos.begin(),o.pos.end()) :
+    *min_element(o.pos.begin(),o.pos.end()))-before;
+o.tries++;ll mn=""")
+    code = code.replace("routes[v][hard>=0]++;", """routes[v][hard>=0]++;
+int event_sum=0;ll event_fee=0;bool event_known=true;
+int legs[]={tr.a,tr.b,tr.c};
+for(int j=0;j<3;j++){
+    auto &book=exchange_books[legs[j]];
+    int p=100-book.obest[ss[j]];
+    if(!valid(book)||p==100)event_known=false;
+    event_sum+=p;event_fee+=7*p*(100-p);
+}
+if(!event_known)unknown_signals[v]++;
+else if((target-event_sum-c.edge)*10000LL<=event_fee)stale_signals[v]++;
+""")
+    code = code.replace('cout<<"],\\\"audit\\\":[";', '''cout<<"],\\\"clock_signals\\\":[";
+for(int v=0;v<N;v++){if(v)cout<<",";cout<<"["<<stale_signals[v]<<","<<unknown_signals[v]<<","<<rescue_floor_change[v]<<"]";}
+cout<<"],\\\"audit\\\":[";''')
+    return code
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--dual", action="store_true")
+    parser.add_argument("--cxx", nargs="+", default=["g++"])
+    args = parser.parse_args()
+    cpp = args.output.with_suffix(".cpp")
+    cpp.write_text(source(args.dual), encoding="utf-8")
+    subprocess.run([*args.cxx, "-O3", "-std=c++17", str(cpp), "-o", str(args.output)], check=True)
+
+
+if __name__ == "__main__":
+    main()

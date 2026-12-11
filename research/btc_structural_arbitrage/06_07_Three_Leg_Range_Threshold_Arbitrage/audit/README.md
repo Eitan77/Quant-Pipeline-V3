@@ -1,0 +1,53 @@
+# BTC #6 and #7 clock audit
+
+## Coverage and inputs
+
+The combined local hourly recorder at `D:/AlgoResearch/Quant-Pipeline-V3/live/kalshi_btc_1h` contains 126 session-hour raw files spanning 123 UTC hours, from December 6 at 18:00 through December 11 at 20:00, 2026. The last hour may be partial. The overlapping UTC hour keys are December 7 at 05:00 and 18:00 and December 10 at 01:00. Both local series-split export trees have eight session-hour keys and those keys also exist in the combined recorder. The combined originals contain the range and threshold updates together under the recorder session, connection and subscription sequence. The candidate input is the combined source, with no second application of the split files. Split content identity and mounted Drive archive completeness still require independent confirmation.
+
+The published historical grid in `../results/proportional_full_latency_summary.csv` covers 89 original matched segments and 87 UTC hours. The original engine and parameters are in `../research/proportional_full_latency`. The historical grid is an archived control. Independently reproducing it requires matching the original segment manifest and rerunning the original parser and fee engine. The broader corrected grid must use the full local combined scope.
+
+## Causality findings
+
+- The original parser advances one timeline with the running maximum of sending time, falling back to event time where the sending time is missing. Later-published data can therefore influence a decision modeled before actual receipt. Publication time can also leave previously withdrawn liquidity in the execution book.
+- The original parser groups contiguous updates by the numeric `clock` alone and evaluates after the group. That number cannot establish simultaneity across markets. The test fixture reproduces a false fill whenever a book withdrawal has occurred at the exchange but has not yet reached the bot.
+- Corrected signals and rescue planning read receipt-time books. Arrivals read a distinct event-time book. Book data at the same timestamp as arrival takes priority. The fixture checks a withdrawal before, at and after an 8 ms order arrival.
+- Delta timestamps use exchange `ts_ms`; snapshots use publication timestamps as a bound. The replay preserves sequence within each market when event timestamps reverse. It uses recorded `recv_ns` for observed availability and clamps receive reversals within the combined recorder. Extra feed delay changes receipt availability only. The one-way order delay does not include receipt lag. Fill confirmation defaults to the same one-way latency and is independently stressable.
+- For a repeated UTC hour the corrected loader cuts the earlier session at the next session's first receipt and waits for initialization on the new connection. It reports the source files and compares already initialized markets to available raw-cursor checkpoints. This conservative policy may exclude liquidity around a handoff.
+- The supplemental `clock_signals` statistic counts submitted signals whose exchange top-of-book edge already fails the original fee-adjusted 3-cent screen at detection, plus unknown exchange books. This is a timestamp attribution check. Negative deltas alone cannot distinguish other participants' fills from cancellations, and the current replay has no validated trade-to-delta join.
+
+## Reproduce
+
+From the strategy directory with Python 3.10+ and a C++17 toolchain, using a fresh scratch output per run:
+
+```powershell
+python audit/build_engine.py D:/scratch/legacy.exe
+python audit/build_engine.py D:/scratch/dual.exe --dual
+python audit/test_replay.py D:/scratch/dual.exe
+
+$root = 'D:/AlgoResearch/Quant-Pipeline-V3/live/kalshi_btc_1h'
+python audit/clock_inventory.py $root D:/scratch/clocks.csv --workers 8
+python audit/run_dual.py $root D:/scratch/legacy.exe D:/scratch/baseline --legacy --original-manifest
+python audit/run_dual.py $root D:/scratch/dual.exe D:/scratch/dual
+
+$env:CONFIRM_EXTRA_MS = '10'
+python audit/run_dual.py $root D:/scratch/dual.exe D:/scratch/stress --extra-feed-ms 10 --removal-lead-ms 1
+Remove-Item Env:CONFIRM_EXTRA_MS
+
+python audit/heatmap.py D:/scratch/dual/summary.csv D:/scratch/dual.svg 'Dual-clock replay'
+```
+
+On Windows the build was also exercised with `--cxx path/to/zig.exe c++`. The portable legacy parser is a control port. For literal original reproduction use the original `parser.cpp`, `fee.cpp`, `fee_parse.py` and `run_fee.py` with the archived ZIP layout and their documented GNU dependencies. Keep output with an incomplete hours manifest labeled partial.
+
+## Limitations
+
+Inferred L2 depth is counterfactual. The replay cannot model exchange responses to its own fills, unknown within-millisecond ordering, exact clock synchronization, matching-engine queue priority, broker processing delay or real API leg submission skew. The withdrawal-lead stress shifts removals earlier and additions later, subject to same-market sequencing. Drawdown in the summaries is cumulative hourly settlement-floor drawdown. It differs from mark-to-market drawdown. Fees and position values use the original settlement-floor model, with a shared cash ledger for both strategy directions. Initial fill and unmatched exposure counts come from modeled IOC fills. Full separate rescue loss and final price-based settlement have not been established.
+
+
+
+## Provisional result
+
+The checked-in partial comparison covers the seven common UTC hours on December 7, 05:00–11:59 UTC. It is an interim diagnostic. The first hour includes the combined feed handoff in the dual-clock run. The sending-clock input for these hours matches the archived line count and first and last send timestamps.
+
+At $10,000 and 8 ms the sending-clock replay produced -$13.15, with 3 full fills in 26 modeled attempts and 160 unresolved legs. The dual-clock replay produced -$300.79, with no full fills in 25 attempts and 991 unresolved legs. All 25 dual-clock submissions had already lost the fee-adjusted edge on the reconstructed exchange book when the recorded feed triggered them. This supports asynchronous quote staleness in these hours. The originating market activity for the withdrawals remains unverified.
+
+The supplied 14-hour reference used a separate implementation and its data keys were not supplied. No calibration to its figures was performed.

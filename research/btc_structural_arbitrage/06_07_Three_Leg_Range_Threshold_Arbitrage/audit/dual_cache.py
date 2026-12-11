@@ -1,0 +1,283 @@
+"""Compile recorded combined BTC L2 into deterministic dual-clock cache events."""
+import argparse
+import gzip
+import heapq
+import json
+import struct
+import tempfile
+from collections import defaultdict
+from datetime import datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+
+RECORD = struct.Struct("<iiqq")
+MS = 1_000_000
+TIMED = struct.Struct("<qiiqq")
+
+
+class Timeline:
+    """Stable external sort with bounded in-memory runs."""
+    def __init__(self, parent, name):
+        self.directory = tempfile.TemporaryDirectory(prefix=name, dir=parent)
+        self.paths = []
+        self.buffer = []
+
+    def append(self, event):
+        self.buffer.append(event)
+        if len(self.buffer) >= 150_000:
+            self.flush()
+
+    def extend(self, events):
+        for event in events:
+            self.append(event)
+
+    def flush(self):
+        if not self.buffer:
+            return
+        self.buffer.sort(key=lambda row: row[0])
+        path = Path(self.directory.name) / str(len(self.paths))
+        with path.open("wb") as file:
+            file.writelines(TIMED.pack(time, *event) for time, event in self.buffer)
+        self.paths.append(path)
+        self.buffer.clear()
+
+    @staticmethod
+    def read(path):
+        with path.open("rb") as file:
+            while block := file.read(TIMED.size * 4096):
+                for time, kind, index, a, b in TIMED.iter_unpack(block):
+                    yield time, (kind, index, a, b)
+
+    def sorted(self):
+        self.flush()
+        return heapq.merge(*(self.read(path) for path in self.paths), key=lambda row: row[0])
+
+
+def cents(value):
+    amount = Decimal(str(value)) * 100
+    if int(amount) != amount:
+        raise ValueError(f"Non-cent increment {value}")
+    return int(amount)
+
+
+def triples(events, close):
+    markets = {}
+    with gzip.open(events, "rb") as stream:
+        for line in stream:
+            if b'"metadata"' not in line:
+                continue
+            record = json.loads(line)
+            if record.get("event") == "metadata":
+                markets.update((m["ticker"], m) for m in record["markets"])
+    valid = {
+        ticker: m for ticker, m in markets.items()
+        if m.get("custom_strike", {}).get("round_digits") == "2"
+        and m.get("price_level_structure") == "linear_cent"
+        and "Bitcoin Real-Time Index (BRTI)" in m.get("rules_primary", "")
+        and m.get("close_time")
+        and int(datetime.fromisoformat(m["close_time"]).timestamp()) == close
+        and m.get("floor_strike") is not None
+    }
+    thresholds = {cents(m["floor_strike"]): (ticker, m)
+                  for ticker, m in valid.items()
+                  if ticker.startswith("KXBTCD-") and m.get("strike_type") == "greater"}
+    for ticker, m in sorted(valid.items()):
+        if not ticker.startswith("KXBTC-") or m.get("strike_type") != "between":
+            continue
+        low = thresholds.get(cents(m["floor_strike"]) - 1)
+        high = thresholds.get(cents(m["cap_strike"]))
+        if low and high and m["rules_secondary"] == low[1]["rules_secondary"] == high[1]["rules_secondary"]:
+            yield ticker, low[0], high[0]
+
+
+def read_checkpoints(raw):
+    for path in sorted((raw.parent / "checkpoints").glob("*.json.gz")):
+        # File timestamps and cursor need to match the active file.
+        hour = datetime.strptime(raw.name[:11], "%Y%m%dT%H").replace(tzinfo=timezone.utc)
+        if not hour.timestamp() * 10**9 <= int(path.name.split(".")[0]) < (hour.timestamp() + 3600) * 10**9:
+            continue
+        with gzip.open(path, "rb") as file:
+            checkpoint = json.load(file)
+        cursor = checkpoint["raw_cursor"]
+        if cursor["file"] == raw.name:
+            yield cursor["line"], checkpoint
+
+
+def captured_rows(sources):
+    starts = []
+    for item in sources:
+        with gzip.open(item, "rb") as stream:
+            starts.append((json.loads(next(stream))["recv_ns"], item))
+    starts.sort()
+    for segment, (begin, item) in enumerate(starts):
+        end = starts[segment + 1][0] if segment + 1 < len(starts) else None
+        with gzip.open(item, "rb") as stream:
+            for cursor, line in enumerate(stream, 1):
+                row = json.loads(line)
+                if end is not None and row["recv_ns"] >= end:
+                    break
+                yield item, cursor, row, begin if segment else 0
+
+
+def cache(raw, prefix, feed_ms, early_ms):
+    sources = raw if isinstance(raw, list) else [raw]
+    raw = sources[0]
+    hour = datetime.strptime(raw.name[:11], "%Y%m%dT%H").replace(tzinfo=timezone.utc)
+    close = int(hour.timestamp()) + 3600
+    triangles = sorted({triangle for item in sources
+                        for triangle in triples(item.with_name(item.name.replace("_raw.", "_events.")), close)})
+    prefix.with_suffix(".meta").write_text("".join(" ".join(t) + "\n" for t in triangles))
+    ids = dict.fromkeys(t for tri in triangles for t in tri)
+    ids = {ticker: index for index, ticker in enumerate(ids)}
+    books = {}
+    visibility = Timeline(prefix.parent, "bot-")
+    execution = Timeline(prefix.parent, "exchange-")
+    checkpoint_count = checkpoint_compared = checkpoint_bad = gaps = missing = reversals = line_count = 0
+    dirty = set()
+    last_event = {}
+    checkpoints = {}
+    if triangles:
+        for item in sources:
+            for cursor, cp in read_checkpoints(item):
+                checkpoints[item, cursor] = (int(cp["created_ns"]),
+                                             {ticker: state for ticker, state in cp["books"].items() if ticker in ids})
+    first = last = last_sequence = 0
+    conn = None
+
+    def snapshot(bids, asks, inverted=False):
+        book = {}
+        for side, levels in enumerate((bids, asks)):
+            for price, quantity in levels or ():
+                p = cents(price)
+                if side and inverted:
+                    p = 100 - p
+                if 0 < p < 100 and cents(quantity):
+                    book[side * 100 + p] = cents(quantity)
+        return book
+
+    def add(timeline, time, index, book, old, exchange):
+        for key in old.keys() | book.keys():
+            before, after = old.get(key, 0), book.get(key, 0)
+            if before != after:
+                timeline.append((time, (8 if exchange else 1, index, key, after)))
+        timeline.append((time, (9 if exchange else 6, index, 1, 0)))
+        if not exchange:
+            timeline.append((time, (2, index, time, 0)))
+
+    if triangles:
+        for item, cursor, record, handoff in captured_rows(sources):
+            line_count += 1
+            recv = max(int(record["recv_ns"]), last - feed_ms * MS)
+            bot = recv + feed_ms * MS
+            first, last = first or bot, max(last, bot)
+            message = json.loads(record["raw"])
+            send = message.get("sending_ts_ms", 0)
+            sequence = message.get("seq")
+            if message.get("sid") == 1 and sequence is not None:
+                changed_connection = record["connection_id"] != conn
+                if (conn is not None and changed_connection) or (not changed_connection and sequence != last_sequence + 1):
+                    gaps += 1
+                    for index in books:
+                        visibility.append((bot, (10, index, 0, 0)))
+                        execution.append((min(recv, send * MS or recv), (11, index, 0, 0)))
+                    dirty.update(books)
+                conn, last_sequence = record["connection_id"], sequence
+            msg = message.get("msg", {})
+            index = ids.get(msg.get("market_ticker")) if isinstance(msg, dict) else None
+            kind = message["type"]
+            if index is not None and kind == "orderbook_snapshot":
+                new = snapshot(msg.get("yes_dollars_fp"), msg.get("no_dollars_fp"))
+                old = books.get(index, {})
+                event = max(handoff, send * MS or recv)
+                # Snapshot publication bounds when its book can safely initialize execution.
+                add(visibility, bot, index, new, old, False)
+                add(execution, event, index, new, old, True)
+                books[index] = new
+                last_event[index] = event
+                dirty.discard(index)
+            elif index is not None and kind == "orderbook_delta" and index in books and index not in dirty:
+                event_ms = msg.get("ts_ms")
+                key = (0 if msg["side"] == "yes" else 100) + cents(msg["price_dollars"])
+                old = books[index].get(key, 0)
+                new = old + cents(msg["delta_fp"])
+                event = (event_ms or 0) * MS
+                if new < 0 or not event or event > recv:
+                    missing += 1
+                    visibility.append((bot, (10, index, 0, 0)))
+                    execution.append((min(recv, send * MS or recv), (11, index, 0, 0)))
+                    dirty.add(index)
+                else:
+                    if event < last_event[index]:
+                        reversals += 1
+                    # Preserve the authoritative same-market sequence. Never transfer this
+                    # local correction to timestamps of updates in another market.
+                    event = max(event + (-early_ms if new < old else early_ms) * MS, last_event[index])
+                    last_event[index] = event
+                    books[index][key] = new
+                    visibility.extend(((bot, (1, index, key, new)), (bot, (2, index, bot, 0))))
+                    execution.append((event, (8, index, key, new)))
+
+            checkpoint = checkpoints.get((item, cursor))
+            if checkpoint is not None:
+                checkpoint_count += 1
+                when = max(recv, checkpoint[0])
+                for ticker, state in checkpoint[1].items():
+                    index = ids.get(ticker)
+                    if index is None:
+                        continue
+                    new = snapshot(state["bid"], state["ask"], True)
+                    old = books.get(index, {})
+                    if index in books and index not in dirty:
+                        checkpoint_compared += 1
+                    if index in books and index not in dirty and {k:v for k,v in old.items() if v} != new:
+                        checkpoint_bad += 1
+                        # Quarantine suspect history after the mismatch and restore from this receipt.
+                        dirty.add(index)
+                    if index not in books or index in dirty:
+                        add(visibility, when + feed_ms * MS, index, new, old, False)
+                        add(execution, when, index, new, old, True)
+                        books[index] = new
+                        dirty.discard(index)
+                        last_event[index] = when
+
+    with prefix.with_suffix(".bin").open("wb") as out:
+        def emit(*event):
+            out.write(RECORD.pack(*event))
+
+        combined = heapq.merge(execution.sorted(), visibility.sorted(), key=lambda row: row[0])
+        current = None
+        for time, event in combined:
+            if time != current:
+                if current is not None:
+                    emit(3, 0, 0, 0)
+                emit(4, 0, time, 0)
+                current = time
+            emit(*event)
+        if current is not None:
+            emit(3, 0, 0, 0)
+        if last:
+            emit(4, 0, last + 1, 0)
+        emit(7, 0, 0, 0)
+    execution.directory.cleanup()
+    visibility.directory.cleanup()
+    receipt = dict(lines=line_count, first=first, last=last, close=close, triangles=len(triangles),
+                   checkpoint_count=checkpoint_count, checkpoint_books_compared=checkpoint_compared, checkpoint_mismatches=checkpoint_bad,
+                   gaps=gaps, missing_or_invalid=missing, same_market_reversals=reversals,
+                   extra_feed_ms=feed_ms, removal_lead_ms=early_ms,
+                   source_files=list(map(str, sources)))
+    prefix.with_suffix(".json").write_text(json.dumps(receipt, indent=2))
+    return receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("raw", type=Path)
+    parser.add_argument("prefix", type=Path)
+    parser.add_argument("--extra-feed-ms", type=int, default=0)
+    parser.add_argument("--removal-lead-ms", type=int, default=0)
+    args = parser.parse_args()
+    print(cache(args.raw, args.prefix, args.extra_feed_ms, args.removal_lead_ms))
+
+
+if __name__ == "__main__":
+    main()

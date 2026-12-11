@@ -1,0 +1,13 @@
+{
+  "comparison_hours_utc": [
+    "20261207T05",
+    "20261207T06",
+    "20261207T07",
+    "20261207T08",
+    "20261207T09",
+    "20261207T10",
+    "20261207T11"
+  ],
+  "status": "partial",
+  "units": "USD; combined strategy settlement-floor P&L"
+}
