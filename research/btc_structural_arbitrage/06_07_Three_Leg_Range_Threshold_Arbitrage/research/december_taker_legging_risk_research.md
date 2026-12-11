@@ -1,0 +1,40 @@
+# December L2 taker-only legging-risk research (#6/#7)
+
+## Coverage and verdict
+Both passes cover all 168 Drive archives as of Dec 10 21:00 UTC: 102 session-hour keys, 86 matched segments (84 distinct UTC hours), 83.828385 hours, 427,848,980 raw messages. 16 keys lacked matching metadata; 13 matched segments had gaps or gzip errors. Prior final-hour 0-ms baseline $17,064.48 reproduced in every matched segment in both passes. 69 configurations in dec_exec, 43 in dec_exec_buffer (one duplicate zero control, 111 distinct total). All simulated IOC/taker, no maker queue.
+
+| Policy | 10ms | 25ms | 50ms | 100ms | 250ms |
+|---|---:|---:|---:|---:|---:|
+| Sell-only | -31825.29 | -37746.92 | -33753.68 | -28367.61 | -19130.23 |
+| Complete deficit to maximum fill, then sell fallback | -2088.62 | -9499.75 | -14269.95 | -15805.85 | -20288.13 |
+| Local adaptive equalization, no margin filter | 571.60 | -4736.04 | -8271.80 | -9281.23 | -11375.62 |
+| Thinnest leg first, then hedge and adaptive rescue | 5396.19 | 1528.07 | -2185.93 | -3731.92 | -5758.70 |
+| Portfolio-aware local adaptive equalization, no margin filter | 995.21 | -3532.36 | -8808.97 | -8429.71 | -10355.90 |
+| Local adaptive, 2c net margin | 8096.59 | 3957.08 | -128.66 | n/a | n/a |
+| Sequential, 50% depth, 2c margin, 10ms persistence | 5857.11 | 2794.64 | 936.50 | -4.48 | n/a |
+
+All dollar values are final portfolio worst-settlement P&L (sum of minimum settlement P&L per recorded segment), not realized live returns. Includes entry and rescue costs, rounded estimated taker fees, sale proceeds, and all residual holdings. Recorded threshold settlements and conditional inferred range settlements constrain a separate P&L interval in summary.csv.
+
+## Leading configurations (not additive)
+| Entry delay | Selected configuration | Worst-settlement P&L | Recorded-settlement bounds | Hourly floor drawdown | Daily floor profits (Dec 7,8,9,10) |
+|---|---|---:|---:|---:|---|
+| 5ms | buffer id 7: portfolio-wide rescue, 2c edge, full depth, up to 3 payup ticks/leg | 11798.82 | 11798.82–12268.82 | 66.51 | 1803.27 / 4948.59 / 2018.59 / 3028.37 |
+| 10ms | buffer id 9: local adaptive, 2c, full depth, up to 3 payup ticks | 8954.70 | 9175.70–10354.70 | 141.87 | 1144.10 / 3959.24 / 1325.38 / 2525.98 |
+| 10ms | buffer id 10: local adaptive, 2c, half depth, 10ms persistence, up to 3 payup ticks | 8225.80 | 8226.80–8583.80 | 29.61 | 850.73 / 3584.47 / 1286.63 / 2503.97 |
+| 10ms | main id 61: filtered sequential | 5857.11 | 5857.11–5857.11 | 19.96 | 659.09 / 2541.90 / 871.03 / 1785.09 |
+| 25ms | buffer id 19: thinnest first + buffered entry, 2c, full depth | 4490.42 | 4717.42–5470.42 | 89.49 | 357.39 / 2082.16 / 422.16 / 1628.71 |
+| 50ms | buffer id 24: adaptive buffered, half depth, 2c, 10ms persistence | 1883.20 | 2169.20–3524.20 | 438.54 | -301.69 / 1577.37 / -277.46 / 884.98 |
+| 50ms | main id 65: filtered sequential (consistent alternative) | 936.50 | 936.50–998.50 | 95.27 | 62.61 / 541.29 / 39.35 / 293.25 |
+| 100ms | buffer id 31: adaptive buffered, half depth, 2c, 10ms persistence | 63.80 | 376.80–1429.80 | 468.04 | -328.07 / 477.95 / -361.67 / 275.59 |
+| 250ms | buffer id 41: global rescue, 2c | -1364.91 | -1143.91–-94.91 | 1380.16 | -472.30 / -110.95 / -164.30 / -617.36 |
+
+Selected 10ms half-depth candidate: 1721 entry attempts, $289,796.61 gross buy turnover, $25,997.60 largest segment buy turnover (not peak capital), 6304 locally unresolved contracts, 15 negative settlement-floor segments. Filtered sequential: 1194 attempts, $172,752.57 gross buy turnover, $17,844.08 largest segment turnover, 1181 locally unresolved contracts, 11 negative segments. Portfolio netting without rescue showed positive recorded-settlement lower P&L in some settings but massive adverse-settlement losses; rejected as structural-risk solution.
+
+## Implementation
+Independent residual depth ledger per config. Fixed entry latency detection-to-arrival on recorded receive clock; sequential buys thinnest displayed executable leg first, then sends two other legs sized to first fill, at 2x entry delay after first fill. Adaptive rescue: after simulated fill confirmation (1x delay), enumerate equalization targets between min/max fills, including depth breakpoints; quote actual executable bid/ask depth and fees, maximize local worst-state payout plus trade cash or whole portfolio floor plus cash, submit price-limited IOC one delay later, up to three attempts. Completion-only policy buys deficit to maximum at 99c then sells excess at up to two follow-ups. Sell-only policy one liquidation at 2x delay after entry. Buffered entries redistribute positive net margin into price limits, up to 3 or 5 additional ticks per leg, retaining strictly positive per-clip margin even at limits. Half/quarter depth and positive raw top-of-book persistence filters tested. Portfolio-wide variant considers single-market buys of outcomes covering all worst payoff states and sales of surplus holdings across all matched market strikes; compares against local repair, uses up to five global steps, one active order/rescue per scenario per expiry. It is a greedy heuristic, not exhaustive multi-leg optimization. Locally unresolved metric in global mode can include inventory that was offset or disposed of through global actions; final holdings and P&L are authoritative. State-space payoff vector from threshold strike order and matching range intervals; tracks all long contract positions, never assumes matched bundles are the entire P&L. Output scenario rows: [id, signed trade cash cents, portfolio worst P&L cents, best P&L cents, #6 stats, #7 stats]. Positions [scenario,ticker,side (0 YES, 1 NO),quantity]. Summary uses direct threshold and inferred range outcomes from earlier settlement scan, intersects payout bounds with exact modeled portfolio min/max. Sum of per-segment minima is conservative where recording sessions share expiry. Hourly floor drawdown is maximum drawdown of cumulative segment settlement floors, not intrahour mark-to-market or peak live exposure.
+
+## Limitations and next gate
+These are development-set backtests, not independent out-of-sample results. Actual exchange latency and within-batch processing skew, rate limits, market impact, peak concurrent capital, partial-order fill confirmation jitter and own-order feedback are not modeled. Price limits at detection and rescue are causal; fills are simulated on reconstructed receive-clock books, not verified exchange-arrival book state. Same-clock messages grouped; gaps invalidate books and can reset residual depth after resnapshot. Historical fee overrides unverified; assumed standard rounded 7% taker per slice. No direct range settlements in archive; payoff equivalence conditional on matching settlement rounding and rules. Whole-contract sizes only. Wider-range earlier windows not included; same final-hour coverage as prior. Fixed fractions/edge thresholds are selected parameters, not an independently learned fill model. No true risk-free guarantee before fills, and final positive sum of floors does not imply every hour or attempt profitable. More adverse latency and capital/fee stress, actual settlement verification, future untouched L2 and live shadow execution required before production. At 100ms best positive floor is negligible and inconsistent; at 250ms rejected.
+
+## Reproduction
+Place source 168 ZIP archives at /mnt/data. Code directories /mnt/data/dec_exec and /mnt/data/dec_exec_buffer; prior sell-only source and settlement mappings /mnt/data/dec_rescue_settlement. Compile each generated replay.cpp with `g++ -O3 -std=c++17 replay.cpp -lz -ljson-c -o replay`. Run `python scan.py` or (buffer) `python scan_stream.py`, then `python summarize.py`. Existing results.jsonl makes scanners skip completed keys; use clean directories for reruns. Config JSON defines scenarios; generators build from prior code. Full raw data not included.
