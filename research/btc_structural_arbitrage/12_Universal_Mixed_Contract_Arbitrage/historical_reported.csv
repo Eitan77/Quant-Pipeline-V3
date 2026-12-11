@@ -1,0 +1,4 @@
+month,reported_zero_latency_net_usd,reported_net_excluding_largest_hour_usd,reported_three_series_net_usd,three_series_snapshot_expirations,provenance
+2026-09,631069,12173,475,224,prior_chat_summary_not_independently_reproduced
+2026-10,106202,75832,9248,720,prior_chat_summary_not_independently_reproduced
+2026-11,4495,3834,38,21,prior_chat_summary_not_independently_reproduced

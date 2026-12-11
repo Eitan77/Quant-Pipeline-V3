@@ -1,0 +1,40 @@
+{
+  "expiry": "26OCT1322",
+  "contract_count": 377,
+  "states": 190,
+  "source_rows": 161723,
+  "selected_rows": 32972,
+  "members": 397,
+  "errors": [],
+  "scenario": "provisional cent-grid metadata; top-of-book one negative cycle per timestamp; not exhaustive or realized fills",
+  "results": {
+    "250": {
+      "timestamps": 25319,
+      "negative_cycle_timestamps": 36,
+      "profitable_cycle_timestamps": 13,
+      "three_series_cycle_timestamps": 0,
+      "largest_three_series_cycle": {
+        "profit": 0.0,
+        "quantity": 0,
+        "cost": 0.0,
+        "payout": 0,
+        "timestamp": null,
+        "legs": []
+      }
+    },
+    "2000": {
+      "timestamps": 25319,
+      "negative_cycle_timestamps": 617,
+      "profitable_cycle_timestamps": 150,
+      "three_series_cycle_timestamps": 0,
+      "largest_three_series_cycle": {
+        "profit": 0.0,
+        "quantity": 0,
+        "cost": 0.0,
+        "payout": 0,
+        "timestamp": null,
+        "legs": []
+      }
+    }
+  }
+}
