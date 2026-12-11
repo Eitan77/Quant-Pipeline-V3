@@ -7,15 +7,20 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from clock_inventory import EVENT, TICKER, number
+from clock_inventory import EVENT, RECV, SENT, TICKER, number
 from dual_cache import MS, cents
 
 
 def join(trace, raw_files, tape):
     with trace.open(newline="") as stream:
-        legs = [r for r in csv.DictReader(stream)
-                if r["exchange_edge_failed"] == "1" and int(r["depletion_ns"])
-                and int(r["visible_bid_cent"]) > int(r["exchange_bid_cent"])]
+        all_legs = list(csv.DictReader(stream))
+    legs = [r for r in all_legs if r["exchange_edge_failed"] == "1" and int(r["depletion_ns"])
+            and int(r["visible_bid_cent"]) > int(r["exchange_bid_cent"])]
+    detection_tickers = defaultdict(set)
+    trigger_sends = defaultdict(list)
+    trigger_events = defaultdict(list)
+    for row in all_legs:
+        detection_tickers[int(row["detection_ns"])].add(row["ticker"].encode())
     candidates = defaultdict(list)
     for i, row in enumerate(legs):
         key = row["ticker"], int(row["depletion_ns"]) // MS
@@ -28,6 +33,14 @@ def join(trace, raw_files, tape):
                 if b'\\"type\\":\\"orderbook_delta\\"' not in line:
                     continue
                 match = TICKER.search(line)
+                recv_ns = number(RECV, line)
+                if match and recv_ns in detection_tickers and match[1] in detection_tickers[recv_ns]:
+                    sent_ms = number(SENT, line)
+                    if sent_ms:
+                        trigger_sends[recv_ns].append(sent_ms)
+                    event_ms = number(EVENT, line)
+                    if event_ms:
+                        trigger_events[recv_ns].append(event_ms)
                 ticker = encoded.get(match[1]) if match else None
                 if not ticker:
                     continue
@@ -76,7 +89,14 @@ def join(trace, raw_files, tape):
                       withdrawal_published_late=False)
         if len(receipt) == 1:
             recv, sent = receipt[0]
+            trigger = trigger_sends[int(row["detection_ns"])]
+            trigger_event = trigger_events[int(row["detection_ns"])]
             output.update(withdrawal_received_late=recv > int(row["detection_ns"]),
+                          trigger_exchange_min_ms=min(trigger_event) if trigger_event else None,
+                          trigger_exchange_max_ms=max(trigger_event) if trigger_event else None,
+                          trigger_sending_min_ms=min(trigger) if trigger else None,
+                          trigger_sending_max_ms=max(trigger) if trigger else None,
+                          withdrawal_sent_before_trigger=bool(sent and trigger and sent < min(trigger)),
                           withdrawal_published_late=bool(sent and sent * MS > int(row["detection_ns"])),
                           delta_recv_ns=recv, delta_sending_ms=sent)
         yield output
