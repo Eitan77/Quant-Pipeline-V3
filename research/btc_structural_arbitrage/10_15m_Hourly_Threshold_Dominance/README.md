@@ -1,5 +1,5 @@
-# 10 — BTC final-15-minute / hourly threshold dominance
+# Strategy #10 — 15m / hourly threshold dominance
 
-Research only; not approved for deployment. Buy the lower-strike YES and higher-strike NO with the same settlement benchmark and expiration. Fully filled compatible pairs pay at least $1 and can pay $2. Independent FOK legs can fail and cause losses.
+**Audit status: UNVALIDATED — DO NOT DEPLOY.** The earlier $24,808 at 10 ms result is withdrawn as an executable-profit estimate. All 28 bonus-producing orders relied on interrupted 15m books. On 19 retained usable windows, a 250ms or 1000ms maximum book-age gate reduced 10ms simulated net P&L from $8,245.08 to -$115.10.
 
-Original historical tape/snapshot screening and December incremental replay artifacts are preserved separately from the audit. September–November quote-age screens are not executable P&L. December reported floor P&L at 0/1/5/10/25/50 ms: $4,010.40 / $1,646.44 / -$954.13 / -$1,156.83 / -$4,897.59 / -$8,056.62; 97 usable hourly windows Dec 6–10. These are unvalidated original results, not production forecasts. Audit will document settlement, liquidity, latency, and coverage limitations.
+See [AUDIT.md](AUDIT.md) for complete findings, scope, limitations and reproduction instructions. [Audit ZIP](archive/strategy10_audit.zip) contains code, ledgers, targeted raw-depth checks, history joins and sensitivity replays (82 files; SHA256 07316e6c0658033e339db8739e4b269477be83ba8aa3bfedf2cba43d6c3433e0). Original research archives and logs remain unchanged in archive/. Full 97-window corrected replay remains outstanding.
