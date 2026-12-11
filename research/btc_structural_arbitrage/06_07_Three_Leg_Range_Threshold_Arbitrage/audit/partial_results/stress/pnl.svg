@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="943" height="440">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif" font-size="12" fill="#182333">
+<text x="20" y="31" font-size="18">Partial latency and timestamp stress</text>
+<text x="20" y="55">Settlement-floor P&amp;L (USD) · One-way order latency</text>
+<text x="169" y="84" text-anchor="middle">1 ms</text>
+<text x="258" y="84" text-anchor="middle">3 ms</text>
+<text x="347" y="84" text-anchor="middle">5 ms</text>
+<text x="436" y="84" text-anchor="middle">8 ms</text>
+<text x="525" y="84" text-anchor="middle">10 ms</text>
+<text x="614" y="84" text-anchor="middle">12 ms</text>
+<text x="703" y="84" text-anchor="middle">15 ms</text>
+<text x="792" y="84" text-anchor="middle">20 ms</text>
+<text x="881" y="84" text-anchor="middle">25 ms</text>
+<text x="20" y="111">$50</text>
+<rect x="125" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,92.3%)"/>
+<text x="168" y="111" text-anchor="middle">-2.77</text>
+<rect x="214" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,92.5%)"/>
+<text x="257" y="111" text-anchor="middle">-2.51</text>
+<rect x="303" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,92.5%)"/>
+<text x="346" y="111" text-anchor="middle">-2.51</text>
+<rect x="392" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,94.2%)"/>
+<text x="435" y="111" text-anchor="middle">-0.71</text>
+<rect x="481" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,93.1%)"/>
+<text x="524" y="111" text-anchor="middle">-1.71</text>
+<rect x="570" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,93.7%)"/>
+<text x="613" y="111" text-anchor="middle">-1.20</text>
+<rect x="659" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,95.0%)"/>
+<text x="702" y="111" text-anchor="middle">-0.25</text>
+<rect x="748" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,95.2%)"/>
+<text x="791" y="111" text-anchor="middle">-0.17</text>
+<rect x="837" y="93" width="87" height="28" rx="3" fill="hsl(8,49%,95.2%)"/>
+<text x="880" y="111" text-anchor="middle">-0.18</text>
+<text x="20" y="141">$100</text>
+<rect x="125" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,92.3%)"/>
+<text x="168" y="141" text-anchor="middle">-2.77</text>
+<rect x="214" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,92.5%)"/>
+<text x="257" y="141" text-anchor="middle">-2.51</text>
+<rect x="303" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,92.5%)"/>
+<text x="346" y="141" text-anchor="middle">-2.51</text>
+<rect x="392" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,94.2%)"/>
+<text x="435" y="141" text-anchor="middle">-0.71</text>
+<rect x="481" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,93.1%)"/>
+<text x="524" y="141" text-anchor="middle">-1.71</text>
+<rect x="570" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,93.7%)"/>
+<text x="613" y="141" text-anchor="middle">-1.20</text>
+<rect x="659" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,95.0%)"/>
+<text x="702" y="141" text-anchor="middle">-0.25</text>
+<rect x="748" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,95.2%)"/>
+<text x="791" y="141" text-anchor="middle">-0.17</text>
+<rect x="837" y="123" width="87" height="28" rx="3" fill="hsl(8,49%,95.2%)"/>
+<text x="880" y="141" text-anchor="middle">-0.18</text>
+<text x="20" y="171">$250</text>
+<rect x="125" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,92.3%)"/>
+<text x="168" y="171" text-anchor="middle">-2.77</text>
+<rect x="214" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,92.5%)"/>
+<text x="257" y="171" text-anchor="middle">-2.51</text>
+<rect x="303" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,92.5%)"/>
+<text x="346" y="171" text-anchor="middle">-2.51</text>
+<rect x="392" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,94.2%)"/>
+<text x="435" y="171" text-anchor="middle">-0.71</text>
+<rect x="481" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,93.1%)"/>
+<text x="524" y="171" text-anchor="middle">-1.71</text>
+<rect x="570" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,93.7%)"/>
+<text x="613" y="171" text-anchor="middle">-1.20</text>
+<rect x="659" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,95.0%)"/>
+<text x="702" y="171" text-anchor="middle">-0.25</text>
+<rect x="748" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,95.2%)"/>
+<text x="791" y="171" text-anchor="middle">-0.17</text>
+<rect x="837" y="153" width="87" height="28" rx="3" fill="hsl(8,49%,95.2%)"/>
+<text x="880" y="171" text-anchor="middle">-0.18</text>
+<text x="20" y="201">$500</text>
+<rect x="125" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,90.0%)"/>
+<text x="168" y="201" text-anchor="middle">-6.61</text>
+<rect x="214" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,90.1%)"/>
+<text x="257" y="201" text-anchor="middle">-6.35</text>
+<rect x="303" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,90.1%)"/>
+<text x="346" y="201" text-anchor="middle">-6.35</text>
+<rect x="392" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,93.9%)"/>
+<text x="435" y="201" text-anchor="middle">-0.97</text>
+<rect x="481" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,91.5%)"/>
+<text x="524" y="201" text-anchor="middle">-3.95</text>
+<rect x="570" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,92.5%)"/>
+<text x="613" y="201" text-anchor="middle">-2.42</text>
+<rect x="659" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,94.5%)"/>
+<text x="702" y="201" text-anchor="middle">-0.54</text>
+<rect x="748" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,94.6%)"/>
+<text x="791" y="201" text-anchor="middle">-0.44</text>
+<rect x="837" y="183" width="87" height="28" rx="3" fill="hsl(8,49%,94.6%)"/>
+<text x="880" y="201" text-anchor="middle">-0.46</text>
+<text x="20" y="231">$1,000</text>
+<rect x="125" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,87.5%)"/>
+<text x="168" y="231" text-anchor="middle">-12.37</text>
+<rect x="214" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,87.6%)"/>
+<text x="257" y="231" text-anchor="middle">-12.11</text>
+<rect x="303" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,87.6%)"/>
+<text x="346" y="231" text-anchor="middle">-12.11</text>
+<rect x="392" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,92.6%)"/>
+<text x="435" y="231" text-anchor="middle">-2.37</text>
+<rect x="481" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,89.7%)"/>
+<text x="524" y="231" text-anchor="middle">-7.31</text>
+<rect x="570" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,90.7%)"/>
+<text x="613" y="231" text-anchor="middle">-5.23</text>
+<rect x="659" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,93.9%)"/>
+<text x="702" y="231" text-anchor="middle">-1.00</text>
+<rect x="748" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,94.0%)"/>
+<text x="791" y="231" text-anchor="middle">-0.87</text>
+<rect x="837" y="213" width="87" height="28" rx="3" fill="hsl(8,49%,94.0%)"/>
+<text x="880" y="231" text-anchor="middle">-0.88</text>
+<text x="20" y="261">$2,500</text>
+<rect x="125" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,81.3%)"/>
+<text x="168" y="261" text-anchor="middle">-33.47</text>
+<rect x="214" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,81.4%)"/>
+<text x="257" y="261" text-anchor="middle">-33.21</text>
+<rect x="303" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,81.4%)"/>
+<text x="346" y="261" text-anchor="middle">-33.21</text>
+<rect x="392" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,88.2%)"/>
+<text x="435" y="261" text-anchor="middle">-10.55</text>
+<rect x="481" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,84.8%)"/>
+<text x="524" y="261" text-anchor="middle">-20.42</text>
+<rect x="570" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,85.5%)"/>
+<text x="613" y="261" text-anchor="middle">-18.14</text>
+<rect x="659" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,90.0%)"/>
+<text x="702" y="261" text-anchor="middle">-6.51</text>
+<rect x="748" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,91.5%)"/>
+<text x="791" y="261" text-anchor="middle">-3.86</text>
+<rect x="837" y="243" width="87" height="28" rx="3" fill="hsl(8,49%,91.5%)"/>
+<text x="880" y="261" text-anchor="middle">-3.98</text>
+<text x="20" y="291">$5,000</text>
+<rect x="125" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,74.3%)"/>
+<text x="168" y="291" text-anchor="middle">-68.54</text>
+<rect x="214" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,74.3%)"/>
+<text x="257" y="291" text-anchor="middle">-68.29</text>
+<rect x="303" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,74.3%)"/>
+<text x="346" y="291" text-anchor="middle">-68.29</text>
+<rect x="392" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,83.9%)"/>
+<text x="435" y="291" text-anchor="middle">-23.66</text>
+<rect x="481" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,79.4%)"/>
+<text x="524" y="291" text-anchor="middle">-41.91</text>
+<rect x="570" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,79.8%)"/>
+<text x="613" y="291" text-anchor="middle">-40.03</text>
+<rect x="659" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,87.1%)"/>
+<text x="702" y="291" text-anchor="middle">-13.63</text>
+<rect x="748" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,89.0%)"/>
+<text x="791" y="291" text-anchor="middle">-8.64</text>
+<rect x="837" y="273" width="87" height="28" rx="3" fill="hsl(8,49%,89.0%)"/>
+<text x="880" y="291" text-anchor="middle">-8.80</text>
+<text x="20" y="321">$10,000</text>
+<rect x="125" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,64.2%)"/>
+<text x="168" y="321" text-anchor="middle">-136.78</text>
+<rect x="214" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,64.3%)"/>
+<text x="257" y="321" text-anchor="middle">-136.52</text>
+<rect x="303" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,64.3%)"/>
+<text x="346" y="321" text-anchor="middle">-136.52</text>
+<rect x="392" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,77.9%)"/>
+<text x="435" y="321" text-anchor="middle">-49.25</text>
+<rect x="481" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,71.7%)"/>
+<text x="524" y="321" text-anchor="middle">-83.77</text>
+<rect x="570" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,71.8%)"/>
+<text x="613" y="321" text-anchor="middle">-83.39</text>
+<rect x="659" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,83.4%)"/>
+<text x="702" y="321" text-anchor="middle">-25.49</text>
+<rect x="748" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,85.6%)"/>
+<text x="791" y="321" text-anchor="middle">-18.08</text>
+<rect x="837" y="303" width="87" height="28" rx="3" fill="hsl(8,49%,85.5%)"/>
+<text x="880" y="321" text-anchor="middle">-18.25</text>
+<text x="20" y="351">$15,000</text>
+<rect x="125" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="168" y="351" text-anchor="middle">-207.77</text>
+<rect x="214" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="257" y="351" text-anchor="middle">-207.52</text>
+<rect x="303" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="346" y="351" text-anchor="middle">-207.52</text>
+<rect x="392" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,72.9%)"/>
+<text x="435" y="351" text-anchor="middle">-76.31</text>
+<rect x="481" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,65.4%)"/>
+<text x="524" y="351" text-anchor="middle">-127.59</text>
+<rect x="570" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,65.3%)"/>
+<text x="613" y="351" text-anchor="middle">-128.71</text>
+<rect x="659" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,80.2%)"/>
+<text x="702" y="351" text-anchor="middle">-38.36</text>
+<rect x="748" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,82.8%)"/>
+<text x="791" y="351" text-anchor="middle">-27.73</text>
+<rect x="837" y="333" width="87" height="28" rx="3" fill="hsl(8,49%,82.7%)"/>
+<text x="880" y="351" text-anchor="middle">-27.90</text>
+<text x="20" y="381">$20,000</text>
+<rect x="125" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="168" y="381" text-anchor="middle">-207.77</text>
+<rect x="214" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="257" y="381" text-anchor="middle">-207.52</text>
+<rect x="303" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="346" y="381" text-anchor="middle">-207.52</text>
+<rect x="392" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,72.9%)"/>
+<text x="435" y="381" text-anchor="middle">-76.31</text>
+<rect x="481" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,65.4%)"/>
+<text x="524" y="381" text-anchor="middle">-127.59</text>
+<rect x="570" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,65.3%)"/>
+<text x="613" y="381" text-anchor="middle">-128.71</text>
+<rect x="659" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,80.2%)"/>
+<text x="702" y="381" text-anchor="middle">-38.36</text>
+<rect x="748" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,82.8%)"/>
+<text x="791" y="381" text-anchor="middle">-27.73</text>
+<rect x="837" y="363" width="87" height="28" rx="3" fill="hsl(8,49%,82.7%)"/>
+<text x="880" y="381" text-anchor="middle">-27.90</text>
+<text x="20" y="411">Unlimited</text>
+<rect x="125" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="168" y="411" text-anchor="middle">-207.77</text>
+<rect x="214" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="257" y="411" text-anchor="middle">-207.52</text>
+<rect x="303" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,56.0%)"/>
+<text x="346" y="411" text-anchor="middle">-207.52</text>
+<rect x="392" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,72.9%)"/>
+<text x="435" y="411" text-anchor="middle">-76.31</text>
+<rect x="481" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,65.4%)"/>
+<text x="524" y="411" text-anchor="middle">-127.59</text>
+<rect x="570" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,65.3%)"/>
+<text x="613" y="411" text-anchor="middle">-128.71</text>
+<rect x="659" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,80.2%)"/>
+<text x="702" y="411" text-anchor="middle">-38.36</text>
+<rect x="748" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,82.8%)"/>
+<text x="791" y="411" text-anchor="middle">-27.73</text>
+<rect x="837" y="393" width="87" height="28" rx="3" fill="hsl(8,49%,82.7%)"/>
+<text x="880" y="411" text-anchor="middle">-27.90</text>
+</g></svg>

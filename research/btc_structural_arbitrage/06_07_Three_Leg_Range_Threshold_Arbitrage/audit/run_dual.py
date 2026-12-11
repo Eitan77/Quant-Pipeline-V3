@@ -40,6 +40,11 @@ def replay(engine, prefix, receipt, cash, pending):
     command = [engine, str(close * NS), str(2**31-1), "0", prefix.with_suffix(".meta"),
                ledger, prefix.with_suffix(".bin")]
     result = json.loads(subprocess.check_output(command, text=True))
+    update_accounts(result, close, cash, pending)
+    return result
+
+
+def update_accounts(result, close, cash, pending):
     for i, account in enumerate(CONFIG):
         if not account["capital_usd"]:
             continue
@@ -50,7 +55,6 @@ def replay(engine, prefix, receipt, cash, pending):
         if pnl - flow or flow < 0:
             pending[i].append(((close + 900) * NS, pnl - flow, max(0, -flow)))
         assert cash[i] >= 0 and audit[3] <= account["capital_usd"] * SCALE
-    return result
 
 
 def write_csv(path, rows):
@@ -133,8 +137,9 @@ def main():
     parser.add_argument("--removal-lead-ms", type=int, default=0)
     parser.add_argument("--legacy", action="store_true")
     parser.add_argument("--original-manifest", action="store_true")
+    parser.add_argument("--resume", action="store_true", help="Continue a stopped run with the same inputs and clocks")
     args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=False)
+    args.output.mkdir(parents=True, exist_ok=args.resume)
     available = defaultdict(list)
     for path in sorted(args.root.rglob("*_raw.jsonl.gz")):
         available[path.name[:11]].append(path)
@@ -158,9 +163,28 @@ def main():
     cash = [account["capital_usd"] * SCALE for account in CONFIG]
     pending = [[] for _ in CONFIG]
     replays = []
-    with (args.output / "coverage.jsonl").open("w", buffering=1) as coverage, (args.output / "results.jsonl").open("w", buffering=1) as results:
+    existing = set()
+    coverage_path = args.output / "coverage.jsonl"
+    results_path = args.output / "results.jsonl"
+    if args.resume and coverage_path.exists() and results_path.exists():
+        receipts = {r["hour"]: r for r in map(json.loads, coverage_path.read_text().splitlines())}
+        for row in map(json.loads, results_path.read_text().splitlines()):
+            hour, result = row["hour"], row["result"]
+            receipt = receipts[hour]
+            assert receipt.get("extra_feed_ms", 0) == args.extra_feed_ms
+            assert receipt.get("removal_lead_ms", 0) == args.removal_lead_ms
+            for queue in pending:
+                while queue and queue[0][0] <= receipt["first"]:
+                    queue.pop(0)
+            update_accounts(result, receipt["close"], cash, pending)
+            replays.append((hour, result))
+            existing.add(hour)
+        existing.update(hour for hour, receipt in receipts.items()
+                        if receipt.get("triangles") == 0 or "error" in receipt)
+    with coverage_path.open("a", buffering=1) as coverage, results_path.open("a", buffering=1) as results:
         with ProcessPoolExecutor(args.workers) as pool:
             by_hour = sorted(available, key=lambda h: (h[:11], expected[available[h][0].parent.name, h[:11].replace("T", "")]["first"] if expected else 0))
+            by_hour = [hour for hour in by_hour if hour not in existing]
             for start in range(0, len(by_hour), args.workers):
                 batch = by_hour[start:start + args.workers]
                 tasks = [(available[h], args.output, args.extra_feed_ms, args.removal_lead_ms, args.legacy)

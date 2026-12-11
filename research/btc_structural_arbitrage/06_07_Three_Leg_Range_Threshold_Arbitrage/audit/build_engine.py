@@ -34,7 +34,7 @@ def source(dual):
 
     code = code.replace("struct Order{", """struct Debit { int market, side, price; ll quantity; };
 struct Order{ll unsettled_cash=0; vector<Debit> debits; """)
-    code = code.replace("ll cash_live[N]", "vector<Book> exchange_books; Order* executing=nullptr;\nll cash_live[N]")
+    code = code.replace("ll cash_live[N]", "vector<Book> exchange_books; Order* executing=nullptr; ofstream trace; int trace_scenario=-1; unordered_map<ll,pair<ll,ll>> withdrawals;\nll cash_live[N]")
     code = code.replace("if(commit)consume(x,v,sd,bid,100*q);", """if(commit){
     consume(x,v,sd,bid,100*q);
     executing->debits.push_back({b,sd,bid,100*q});
@@ -71,9 +71,19 @@ struct Order{ll unsettled_cash=0; vector<Debit> debits; """)
         if(exchange)books.swap(exchange_books);
         execute(move(o));
         if(exchange)books.swap(exchange_books);""")
-    code = code.replace('ll clamps=0,max_clamp=0,missing_ts=0;FILE*', 'exchange_books=books;\nll clamps=0,max_clamp=0,missing_ts=0;FILE*')
+    code = code.replace('ll clamps=0,max_clamp=0,missing_ts=0;FILE*', 'exchange_books=books;if(auto p=getenv(\"TRACE_CSV\")){trace.open(p);assert(trace);trace_scenario=40;if(auto v=getenv(\"TRACE_SCENARIO\"))trace_scenario=atoi(v);trace<<\"detection_ns,strategy,ticker,bid_side,visible_bid_cent,exchange_bid_cent,depletion_ns,depleted_hundredths,exchange_edge_failed\\n\";}\nll clamps=0,max_clamp=0,missing_ts=0;FILE*')
     code = code.replace("case 7:cancelpending();break;", """case 7:cancelpending();break;
-    case 8:setlevel(exchange_books[e.i],e.a/100,e.a%100,e.b);break;
+    case 8:{
+        auto &book=exchange_books[e.i];
+        ll key=e.i*200LL+e.a;
+        ll removed=book.obs[e.a/100][e.a%100]-e.b;
+        if(trace.is_open()){
+            if(removed>0)withdrawals[key]={last,removed};
+            else if(removed<0)withdrawals.erase(key);
+        }
+        setlevel(book,e.a/100,e.a%100,e.b);
+        break;
+    }
     case 9:exchange_books[e.i].valid=e.a;break;
     case 10:books[e.i].valid=false;break;
     case 11:exchange_books[e.i].valid=false;break;""")
@@ -100,6 +110,17 @@ for(int j=0;j<3;j++){
 }
 if(!event_known)unknown_signals[v]++;
 else if((target-event_sum-c.edge)*10000LL<=event_fee)stale_signals[v]++;
+if(v==trace_scenario&&event_known){
+    bool stale=(target-event_sum-c.edge)*10000LL<=event_fee;
+    for(int j=0;j<3;j++){
+        int leg=legs[j], side=ss[j], observed=b[j]->obest[side];
+        auto match=withdrawals.find(leg*200LL+side*100+observed);
+        ll at=0, qty=0;
+        if(match!=withdrawals.end()){at=match->second.first;qty=match->second.second;}
+        trace<<t<<","<<tr.typ+6<<","<<tickers[leg]<<","<<(side?"no":"yes")<<","<<observed<<","
+             <<exchange_books[leg].obest[side]<<","<<at<<","<<qty<<","<<stale<<"\\n";
+    }
+}
 """)
     code = code.replace('cout<<"],\\\"audit\\\":[";', '''cout<<"],\\\"clock_signals\\\":[";
 for(int v=0;v<N;v++){if(v)cout<<",";cout<<"["<<stale_signals[v]<<","<<unknown_signals[v]<<","<<rescue_floor_change[v]<<"]";}

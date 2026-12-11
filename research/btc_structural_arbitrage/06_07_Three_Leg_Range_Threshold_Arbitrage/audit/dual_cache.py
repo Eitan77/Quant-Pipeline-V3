@@ -5,6 +5,7 @@ import heapq
 import json
 import struct
 import tempfile
+import zlib
 from collections import defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -60,7 +61,7 @@ def cents(value):
     return int(amount)
 
 
-def triples(events, close):
+def triples(events, close, known=None):
     markets = {}
     with gzip.open(events, "rb") as stream:
         for line in stream:
@@ -68,7 +69,14 @@ def triples(events, close):
                 continue
             record = json.loads(line)
             if record.get("event") == "metadata":
-                markets.update((m["ticker"], m) for m in record["markets"])
+                for market in record["markets"]:
+                    ticker = market["ticker"]
+                    if known is None:
+                        markets[ticker] = market
+                    else:
+                        markets.setdefault(ticker, market)
+                        if "recv_ns" in record:
+                            known[ticker] = min(known.get(ticker, record["recv_ns"]), record["recv_ns"])
     valid = {
         ticker: m for ticker, m in markets.items()
         if m.get("custom_strike", {}).get("round_digits") == "2"
@@ -103,20 +111,29 @@ def read_checkpoints(raw):
             yield cursor["line"], checkpoint
 
 
-def captured_rows(sources):
+def captured_rows(sources, errors):
     starts = []
     for item in sources:
-        with gzip.open(item, "rb") as stream:
-            starts.append((json.loads(next(stream))["recv_ns"], item))
+        try:
+            with gzip.open(item, "rb") as stream:
+                starts.append((json.loads(next(stream))["recv_ns"], item))
+        except (OSError, EOFError, zlib.error, StopIteration, ValueError) as exc:
+            errors[str(item)] = str(exc)
     starts.sort()
     for segment, (begin, item) in enumerate(starts):
         end = starts[segment + 1][0] if segment + 1 < len(starts) else None
-        with gzip.open(item, "rb") as stream:
-            for cursor, line in enumerate(stream, 1):
-                row = json.loads(line)
-                if end is not None and row["recv_ns"] >= end:
-                    break
-                yield item, cursor, row, begin if segment else 0
+        try:
+            with gzip.open(item, "rb") as stream:
+                for cursor, line in enumerate(stream, 1):
+                    if not line.endswith(b"\n"):
+                        errors[str(item)] = "Partial final JSON line"
+                        break
+                    row = json.loads(line)
+                    if end is not None and row["recv_ns"] >= end:
+                        break
+                    yield item, cursor, row, begin if segment else 0
+        except (OSError, EOFError, zlib.error, ValueError) as exc:
+            errors[str(item)] = str(exc)
 
 
 def cache(raw, prefix, feed_ms, early_ms):
@@ -124,8 +141,10 @@ def cache(raw, prefix, feed_ms, early_ms):
     raw = sources[0]
     hour = datetime.strptime(raw.name[:11], "%Y%m%dT%H").replace(tzinfo=timezone.utc)
     close = int(hour.timestamp()) + 3600
-    triangles = sorted({triangle for item in sources
-                        for triangle in triples(item.with_name(item.name.replace("_raw.", "_events.")), close)})
+    metadata_received = {}
+    triangles = sorted({triangle for item in sources for triangle in
+                        triples(item.with_name(item.name.replace("_raw.", "_events.")), close, metadata_received)
+                        if all(ticker in metadata_received for ticker in triangle)})
     prefix.with_suffix(".meta").write_text("".join(" ".join(t) + "\n" for t in triangles))
     ids = dict.fromkeys(t for tri in triangles for t in tri)
     ids = {ticker: index for index, ticker in enumerate(ids)}
@@ -134,7 +153,10 @@ def cache(raw, prefix, feed_ms, early_ms):
     execution = Timeline(prefix.parent, "exchange-")
     checkpoint_count = checkpoint_compared = checkpoint_bad = gaps = missing = reversals = line_count = 0
     dirty = set()
+    source_errors = {}
+    warm_until = {}
     last_event = {}
+    last_raw_event = {}
     checkpoints = {}
     if triangles:
         for item in sources:
@@ -142,6 +164,8 @@ def cache(raw, prefix, feed_ms, early_ms):
                 checkpoints[item, cursor] = (int(cp["created_ns"]),
                                              {ticker: state for ticker, state in cp["books"].items() if ticker in ids})
     first = last = last_sequence = 0
+    offsets = {}
+    adjusted_receipts = 0
     conn = None
 
     def snapshot(bids, asks, inverted=False):
@@ -165,13 +189,20 @@ def cache(raw, prefix, feed_ms, early_ms):
             timeline.append((time, (2, index, time, 0)))
 
     if triangles:
-        for item, cursor, record, handoff in captured_rows(sources):
+        for item, cursor, record, handoff in captured_rows(sources, source_errors):
             line_count += 1
-            recv = max(int(record["recv_ns"]), last - feed_ms * MS)
-            bot = recv + feed_ms * MS
-            first, last = first or bot, max(last, bot)
+            raw_recv = int(record["recv_ns"])
             message = json.loads(record["raw"])
             send = message.get("sending_ts_ms", 0)
+            connection = record["connection_id"]
+            # A receipt precedes transmission only when the wall clocks differ.
+            # Use the minimum nonnegative offset implied by packets seen so far.
+            offset = max(offsets.get(connection, 0), send * MS - raw_recv)
+            offsets[connection] = offset
+            adjusted_receipts += offset > 0
+            recv = max(raw_recv + offset, last - feed_ms * MS)
+            bot = recv + feed_ms * MS
+            first, last = first or bot, max(last, bot)
             sequence = message.get("seq")
             if message.get("sid") == 1 and sequence is not None:
                 changed_connection = record["connection_id"] != conn
@@ -185,6 +216,9 @@ def cache(raw, prefix, feed_ms, early_ms):
             msg = message.get("msg", {})
             index = ids.get(msg.get("market_ticker")) if isinstance(msg, dict) else None
             kind = message["type"]
+            if index is not None:
+                eligible = metadata_received[msg["market_ticker"]] + offset + feed_ms * MS
+                bot = max(bot, eligible, warm_until.get(index, 0))
             if index is not None and kind == "orderbook_snapshot":
                 new = snapshot(msg.get("yes_dollars_fp"), msg.get("no_dollars_fp"))
                 old = books.get(index, {})
@@ -194,6 +228,7 @@ def cache(raw, prefix, feed_ms, early_ms):
                 add(execution, event, index, new, old, True)
                 books[index] = new
                 last_event[index] = event
+                last_raw_event.pop(index, None)
                 dirty.discard(index)
             elif index is not None and kind == "orderbook_delta" and index in books and index not in dirty:
                 event_ms = msg.get("ts_ms")
@@ -207,8 +242,9 @@ def cache(raw, prefix, feed_ms, early_ms):
                     execution.append((min(recv, send * MS or recv), (11, index, 0, 0)))
                     dirty.add(index)
                 else:
-                    if event < last_event[index]:
+                    if event < last_raw_event.get(index, 0):
                         reversals += 1
+                    last_raw_event[index] = max(event, last_raw_event.get(index, 0))
                     # Preserve the authoritative same-market sequence. Never transfer this
                     # local correction to timestamps of updates in another market.
                     event = max(event + (-early_ms if new < old else early_ms) * MS, last_event[index])
@@ -234,11 +270,14 @@ def cache(raw, prefix, feed_ms, early_ms):
                         # Quarantine suspect history after the mismatch and restore from this receipt.
                         dirty.add(index)
                     if index not in books or index in dirty:
-                        add(visibility, when + feed_ms * MS, index, new, old, False)
+                        available = max(when, metadata_received[ticker] + offset) + feed_ms * MS
+                        add(visibility, available, index, new, old, False)
                         add(execution, when, index, new, old, True)
                         books[index] = new
+                        last_raw_event.pop(index, None)
                         dirty.discard(index)
                         last_event[index] = when
+                        warm_until[index] = available
 
     with prefix.with_suffix(".bin").open("wb") as out:
         def emit(*event):
@@ -264,7 +303,8 @@ def cache(raw, prefix, feed_ms, early_ms):
                    checkpoint_count=checkpoint_count, checkpoint_books_compared=checkpoint_compared, checkpoint_mismatches=checkpoint_bad,
                    gaps=gaps, missing_or_invalid=missing, same_market_reversals=reversals,
                    extra_feed_ms=feed_ms, removal_lead_ms=early_ms,
-                   source_files=list(map(str, sources)))
+                   source_files=list(map(str, sources)), source_errors=source_errors,
+                   max_receive_clock_offset_ns=max(offsets.values(), default=0), adjusted_receipts=adjusted_receipts)
     prefix.with_suffix(".json").write_text(json.dumps(receipt, indent=2))
     return receipt
 
