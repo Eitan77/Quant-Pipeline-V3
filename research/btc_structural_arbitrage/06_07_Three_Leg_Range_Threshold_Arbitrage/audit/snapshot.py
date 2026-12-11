@@ -1,6 +1,7 @@
 """Save reports and heatmaps on completed common replay hours."""
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from heatmap import render
@@ -8,16 +9,37 @@ from run_dual import summarize
 
 
 def read_run(folder):
-    results = {}
+    groups = defaultdict(list)
     with (folder / "results.jsonl").open() as stream:
         for line in stream:
             if line.endswith("\n"):
                 row = json.loads(line)
                 hour = row["hour"][:11]
-                if hour in results:
-                    raise ValueError(f"Multiple segments for {hour}; reconcile before comparing")
-                results[hour] = row["result"]
-    return results
+                groups[hour].append(row["result"])
+    return {hour: combine(segments) for hour, segments in groups.items()}
+
+
+def combine(segments):
+    if len(segments) == 1:
+        return segments[0]
+    # Historical baseline settles each recorder segment separately. Add its
+    # recorded floor contributions when grouping those segments by UTC hour.
+    first = segments[0]
+    scenarios = []
+    for i, sample in enumerate(first["scenarios"]):
+        entries = [segment["scenarios"][i] for segment in segments]
+        totals = [sum(entry[j] for entry in entries) for j in range(1, 4)]
+        counts = [[sum(entry[group][k] for entry in entries) for k in range(len(sample[group]))]
+                  for group in (4, 5)]
+        scenarios.append([sample[0], *totals, *counts])
+    audit = [max((s["audit"][i] for s in segments), key=lambda x: x[2])
+             for i in range(len(scenarios))]
+    result = dict(scenarios=scenarios, audit=audit)
+    if all("clock_signals" in segment for segment in segments):
+        result["clock_signals"] = [[sum(s["clock_signals"][i][k] for s in segments)
+                                    for k in range(len(first["clock_signals"][i]))]
+                                   for i in range(len(scenarios))]
+    return result
 
 
 if __name__ == "__main__":
