@@ -1,0 +1,10 @@
+{
+  "expected_keys": 89,
+  "observed_keys": 89,
+  "replayed_keys": 89,
+  "expected_keys_reconciled": true,
+  "runtime_or_source_errors": [],
+  "original_manifest_mismatches": [],
+  "metadata_exclusions_no_valid_triangle": [],
+  "missing_results": []
+}

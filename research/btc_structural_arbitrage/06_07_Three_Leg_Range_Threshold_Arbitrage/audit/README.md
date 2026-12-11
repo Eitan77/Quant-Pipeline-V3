@@ -77,3 +77,7 @@ The valuation uses finalized KXBTC and KXBTCD settlement catalogs for December 2
 Pass the same scratch directory as `--decoded-root` to the aligned, stress and clock-envelope replays. They reuse compressed normalized records keyed by the source paths, sizes and modification times. Book availability, event ordering and execution remain separate in each replay. The reuse test checks identical normalized records, preserved source-error receipts and absence of a second raw decode.
 
 The next aligned snapshot covers 43 common hours with finalized payouts. At $10,000 and 8 ms, P&L was +$607.01 on the legacy fills and +$416.18 on the aligned fills. Aligned P&L was +$3.71 without the best hour and +$72.56 without the best day. Its fee-inclusive settlement floor was -$9,983.82. The initial full-basket rate was 0.74%, and 395 submissions appeared stale on the reconstructed exchange book at detection.
+
+## Exact original reproduction
+
+The original control in `results/original` matches all 89 session-hour manifest keys, raw line counts and first and last publication times. All 99 archived capital-by-order-latency settlement-floor P&L cells reproduce exactly. At $10,000 and 8 ms the reproduced value is +$1,451.4465. Both original segments are preserved in the two UTC hours with two archived recorder sessions.
