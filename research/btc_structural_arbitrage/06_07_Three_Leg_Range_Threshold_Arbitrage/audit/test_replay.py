@@ -1,5 +1,6 @@
 """Exercise the native dual-clock replay with known exchange/receive ordering."""
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -15,7 +16,7 @@ START = (CLOSE - 600) * 1_000_000_000
 SCENARIO = next(i for i, c in enumerate(CONFIG) if c["capital_usd"] == 10000 and c["delay_ms"] == 8)
 
 
-def fixture(engine, withdrawal_ms):
+def fixture(engine, withdrawal_ms, rescue_window=False, extra_confirmation_ms=0):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
         meta, ledger, data = (path / name for name in ("markets", "ledger", "events"))
@@ -35,12 +36,23 @@ def fixture(engine, withdrawal_ms):
             emit(3, 0, 0, 0)
             emit(4, 0, START + withdrawal_ms * MS, 0)
             emit(8, 1, 75, 0)
+            if rescue_window:
+                emit(4, 0, START + 10 * MS, 0)
+                for leg in (0, 2):
+                    emit(1, leg, 24, 10000)
+                    emit(8, leg, 24, 10000)
             emit(4, 0, START + 15 * MS, 0)
             emit(1, 1, 75, 0)
-            emit(4, 0, START + 100 * MS, 0)
+            if rescue_window:
+                emit(4, 0, START + 30 * MS, 0)
+                for leg in (0, 2):
+                    emit(1, leg, 24, 0)
+                    emit(8, leg, 24, 0)
+            emit(4, 0, START + 200 * MS, 0)
             emit(7, 0, 0, 0)
         return json.loads(subprocess.check_output(
-            [engine, str(CLOSE * 10**9), "2147483647", "0", meta, ledger, data], text=True
+            [engine, str(CLOSE * 10**9), "2147483647", "0", meta, ledger, data], text=True,
+            env=dict(os.environ, CONFIRM_EXTRA_MS=str(extra_confirmation_ms))
         ))["scenarios"][SCENARIO][4]
 
 
@@ -77,4 +89,8 @@ if __name__ == "__main__":
     assert before[2] == equal[2] == 1, (before, equal)
     assert before[6] == equal[6] == 0, (before, equal)
     assert after[1] == 1 and after[6] > 0, after
+    normal = fixture(executable, 7, rescue_window=True)
+    delayed = fixture(executable, 7, rescue_window=True, extra_confirmation_ms=10)
+    assert normal[12] > 0 and delayed[12] == 0, (normal, delayed)
+    print("PASS: rescue arrival moves with fill confirmation and can miss time-limited liquidity.")
     print("PASS: later exchange updates do not leak into fills, same-ms removal wins the tie, and a delayed publication cannot supply withdrawn liquidity.")
