@@ -1,5 +1,12 @@
 # Strategy #10 — 15m / hourly threshold dominance
 
-**Audit status: UNVALIDATED — DO NOT DEPLOY.** The earlier $24,808 at 10 ms result is withdrawn as an executable-profit estimate. All 28 bonus-producing orders relied on interrupted 15m books. On 19 retained usable windows, a 250ms or 1000ms maximum book-age gate reduced 10ms simulated net P&L from $8,245.08 to -$115.10.
+**Status: RESEARCH ONLY — DO NOT DEPLOY.** December exchange-send-clock replay completed on 97 usable expirations out of 102 screened. The #6/#7-style two-leg recovery policy earned a modeled minimum +$526.57 at 10 ms after fees and recovery. One split-feed hour contributed +$1,018.13; excluding it, net was -$491.56. Full-depth 10 ms net was -$127.98.
 
-See [AUDIT.md](AUDIT.md) for complete findings, scope, limitations and reproduction instructions. [Audit ZIP](archive/strategy10_audit.zip) contains code, ledgers, targeted raw-depth checks, history joins and sensitivity replays (82 files; SHA256 07316e6c0658033e339db8739e4b269477be83ba8aa3bfedf2cba43d6c3433e0). Original research archives and logs remain unchanged in archive/. Full 97-window corrected replay remains outstanding.
+The original $24,808 estimate remains withdrawn. 83 of 97 usable windows are reconstructed split feeds with unverified omitted sequence numbers; only 14 use original/strict feeds. The final results are provisional, not live validation. Alternative-strike recovery was not implemented.
+
+- [Final replay methodology and limitations](december_send_recovery/SEND_FINAL_README.md)
+- [Latency results](december_send_recovery/send_summary.csv)
+- [Hourly results](december_send_recovery/send_hourly.csv)
+- [Coverage](december_send_recovery/send_coverage.csv)
+- [Independent audit of superseded replay](AUDIT.md)
+- Original archives remain unchanged under archive/.
