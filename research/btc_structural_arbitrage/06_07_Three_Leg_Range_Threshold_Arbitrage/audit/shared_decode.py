@@ -24,18 +24,21 @@ def prepare(row):
                         "sending_ts_ms": message.get("sending_ts_ms", 0), "msg": msg}}
 
 
-def decoded_rows(sources, errors, root, raw_rows):
+def cache_path(sources, root):
+    keys = [(str(source.resolve()), source.stat().st_size, source.stat().st_mtime_ns)
+            for source in sources]
+    identity = hashlib.sha256(json.dumps([FORMAT, keys]).encode()).hexdigest()[:24]
+    return root / f"{sources[0].name[:11]}-{identity}.marshal"
+
+
+def decoded_rows(sources, errors, root, raw_rows, populate_only=False):
     if root is None:
         for path, cursor, row, handoff in raw_rows(sources, errors):
             yield path, cursor, prepare(row), handoff
         return
 
     root.mkdir(parents=True, exist_ok=True)
-    names = [str(source.resolve()) for source in sources]
-    keys = [(name, source.stat().st_size, source.stat().st_mtime_ns) for name, source in zip(names, sources)]
-    identity = hashlib.sha256(json.dumps([FORMAT, keys]).encode()).hexdigest()[:24]
-    prefix = sources[0].name[:11]
-    stored = root / f"{prefix}-{identity}.marshal"
+    stored = cache_path(sources, root)
     lock = stored.with_suffix(".lock")
     start = time.monotonic()
 
@@ -68,6 +71,9 @@ def decoded_rows(sources, errors, root, raw_rows):
         finally:
             temp.unlink(missing_ok=True)
             lock.unlink(missing_ok=True)
+
+    if populate_only:
+        return
 
     with stored.open("rb") as stream:
         while True:
