@@ -128,7 +128,7 @@ cout<<"],\\\"audit\\\":[";''')
     return code
 
 
-def publication_source():
+def publication_source(matrix=None, early=False):
     code = source(True)
     # All scenarios in a feed column share the same market data.
     start = code.index("constexpr int N=99;")
@@ -138,9 +138,15 @@ def publication_source():
     config = ",".join(f'{{"proportional",{delay}000000LL,3,50,3,0,3,0,5}}'
                       for delay in delays for _ in budgets)
     budgets_cpp = ",".join(str(b * 10000) for _ in delays for b in budgets)
+    if matrix is not None:
+        config = ",".join(
+            f'{{"execution",{r["delay_ms"]}000000LL,{r["mode"]},50,3,'
+            f'{r["stability"]},3,0,5,{r["cap"]},{r["strategy"]}}}' for r in matrix
+        )
+        budgets_cpp = ",".join(str(r["capital_usd"] * 10000) for r in matrix)
     header = code[start:end]
     import re
-    header = header.replace("N=99", "N=77")
+    header = header.replace("N=99", f"N={len(matrix) if matrix is not None else 77}")
     header = re.sub(r"Config cfg\[N\]=.*?;", "Config cfg[N]={" + config + "};", header)
     header = re.sub(r"ll budget\[N\]=\{[^}]*\}", "ll budget[N]={" + budgets_cpp + "}", header)
     code = code[:start] + header + code[end:]
@@ -179,18 +185,30 @@ advance(last+1);
 cancelpending();
 fclose(ex);fclose(bt);
 """ + code[stop:]
+    if matrix is not None:
+        from execution_policies import add_policies
+        return add_policies(code, early)
     return code
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--all-policies", action="store_true")
+    parser.add_argument("--early-entry", action="store_true")
+    parser.add_argument("--execution-policies", action="store_true")
     parser.add_argument("--dual", action="store_true")
     parser.add_argument("--publication", action="store_true")
     parser.add_argument("--cxx", nargs="+", default=["g++"])
     args = parser.parse_args()
     cpp = args.output.with_suffix(".cpp")
-    cpp.write_text(publication_source() if args.publication else source(args.dual), encoding="utf-8")
+    if args.execution_policies or args.early_entry or args.all_policies:
+        from execution_policies import scenarios
+        early = args.early_entry or args.all_policies
+        code = publication_source(scenarios(early, args.all_policies), early)
+    else:
+        code = publication_source() if args.publication else source(args.dual)
+    cpp.write_text(code, encoding="utf-8")
     subprocess.run([*args.cxx, "-O3", "-std=c++17", str(cpp), "-o", str(args.output)], check=True)
 
 

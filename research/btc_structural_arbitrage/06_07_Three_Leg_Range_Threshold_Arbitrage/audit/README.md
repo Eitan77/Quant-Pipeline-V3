@@ -97,3 +97,108 @@ The run takes a snapshot of the input path list at launch. An hour with no quali
 ### Publication-clock sweep results
 
 The run checked all 125 indexed UTC hours and replayed 110 eligible hours across 616 configurations. Fifteen hours lacked qualifying triangle metadata. Three replayed hours have source or active-tail gzip errors and use their readable complete lines. At $10,000 and 8 ms one-way order latency, 0/1/3/5/7/10/15/20 ms feed produced finalized-payout P&L of +$350.11/+$166.68/-$54.42/-$183.54/-$296.27/-$417.30/-$490.99/-$558.61. Finalized catalog coverage spans 84–85 traded or no-position hours at these settings. The settlement floor covers all 110 eligible hours and is negative at all eight feed settings for this capital and order delay. Results and coverage are under `results/publication`.
+
+### Execution-policy experiments
+
+Build with `build_engine.py --execution-policies`, run with
+`run_publication.py --execution-policies`, and export with
+`report_publication.py`. The run stores its scenario definitions and raw
+input inventory beside its hourly results. Compare only common hours when
+using finalized payouts across policies. The full-scope settlement floor
+uses every eligible replayed hour.
+
+The initial matrix uses $1,000 and $10,000, 5/8/12 ms one-way order
+latency, and 1/3/5/10 ms added publication-to-bot latency. Fixed caps of
+5/20/50 contracts replace the original account-size multiplier. Available
+capital still constrains every order. The persistence variants require
+the top-of-book opportunity to survive 3 or 8 ms on the bot clock.
+
+The guarded rescue evaluates every independent fill corner against the
+basket's confirmed positions, using limit prices and a conservative fee
+bound. The portfolio variant searches eligible contracts loaded by the
+triangle cache. It trades one hedge at a time and waits for confirmation,
+so exchange-time fills from other in-flight baskets cannot influence its
+rescue choice. Compare it with the serialized guarded control to measure
+the effect of the hedge policy at the same concurrency. The portfolio
+variant's unmatched-leg counter describes the original triangle and does
+not credit cross-contract hedge coverage.
+
+Build the passive and anticipatory test with `build_engine.py --early-entry`.
+Run it with `run_publication.py --early-entry --tape PATH`. The maker order
+posts one contract on the range's current best bid for 100 ms. The execution
+clock requires a strictly worse same-side public trade of at least one whole
+contract during that window. Market-hours without a local tape file cannot
+supply a maker fill. This is a conservative trade-through proxy and charges
+the taker fee for the passive fill. It does not identify queue position.
+
+The anticipatory rule takes one range contract when the synthetic threshold
+pair gets cheaper and the visible full basket is still short of break-even
+by less than one cent after fees. Both rules calculate the other two order
+limits against bot-visible depth after first-leg fill confirmation. The
+portfolio account includes every first-leg fill, including fills that receive
+no hedge. Report the number of first-leg fills, two-leg hedge submissions,
+full baskets, settlement floor and observed tape coverage together.
+
+For one shared L2 preparation per hour, build with `--all-policies` and run
+with `--all-policies --tape PATH --all-hedges`. The optional hedge expansion
+retains the original triangle entry universe and includes additional same-
+settlement contracts whose payout boundaries are supported by the metadata.
+The hourly receipt records both the added hedge markets and the trade-tape
+coverage. Existing publication and policy-only runs keep their original
+market scope unless hedge expansion is enabled.
+
+Resume an interrupted CPU replay with the same command and --resume.
+
+### Completed CPU reference
+
+The CPU reference indexed 127 hours and replayed 112 eligible hours across
+384 configurations (43,008 scenario-hours). Fifteen hours had no eligible
+triangle. Two replayed hours reported input-record errors. Maker trade
+files were readable for 4,305 of 40,748 modeled market-hours (10.6%),
+with 2,082,639 retained prints. File coverage alone does not establish
+complete trade capture or actual passive queue fills.
+
+At $10,000, 8 ms order latency and 3 ms feed delay:
+
+- Guarded rescue lost $86.82 and underperformed the original rescue by
+  $32.43 on 83 common finalized hours. Skipping rescue earned $2,532.69
+  at finalized payouts with a full-scope floor of -$9,757.33.
+- Caps of 5, 20 and 50 reduced losses and improved the floor relative to
+  guarded rescue. All three remained negative at finalized payouts.
+- Portfolio rescue improved by $242.35 versus the same serialized
+  original-triangle rescue on 83 common finalized hours. Its own net
+  was +$115.73, its floor was -$117.43, and excluding its best day
+  gave -$187.60.
+- Standalone guarded #6 and #7 both lost at finalized payouts. #6 had
+  the better full-scope settlement floor at this setting.
+- The 8 ms persistence filter earned $294.51 at finalized payouts,
+  with a -$429.25 floor and -$67.62 excluding its best day. The 3 ms
+  filter also turned negative when its best day was removed.
+- Both maker policies lost on the observed tape, -$13.61 for #6 and
+  -$3.31 for #7. The one-contract clips and partial print coverage
+  limit comparisons of aggregate P&L with larger taker baskets.
+- Both anticipatory rules lost at finalized payouts, -$279.79 for #6
+  and -$98.35 for #7. Their settlement floors were also negative.
+
+These findings are for the CPU reference and the named latency/capital
+setting. The complete hourly, daily, and paired results are generated by
+the report scripts from the CPU reference run directory
+`cpu-reference-20261211-162526`.
+
+Across the 24 capital and latency settings per policy, three historical
+screens were positive finalized P&L, a positive full-record settlement
+floor and positive finalized P&L without the best day. Guarded rescue
+passed three settings, each beating baseline on common finalized hours.
+Of the fixed caps, only the 50-contract cap both passed the screens and
+beat baseline, in one setting. Portfolio rescue passed four and beat
+baseline in three of those. Standalone #6 passed three settings but none
+beat the combined baseline on matching hours. Standalone #7 passed none.
+The 3 ms persistence filter passed two and beat baseline in one. The
+8 ms filter passed five and beat baseline in three. Both maker policies
+and both anticipatory variants lost at finalized payouts in every setting.
+These are descriptive in-sample comparisons across configurations.
+
+The completed CPU reference inputs, scenario manifest, compressed hourly
+engine output, and generated reports are in [results/execution_policies](results/execution_policies/).
+The input manifest records paths to the original local L2 files. The raw
+market-data files are stored separately from this research branch.

@@ -1,0 +1,866 @@
+[
+  {
+    "name": "baseline",
+    "mode": 3,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "no_rescue",
+    "mode": 5,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_5",
+    "mode": 10,
+    "cap": 5,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_20",
+    "mode": 10,
+    "cap": 20,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_50",
+    "mode": 10,
+    "cap": 50,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_6",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_7",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_serial",
+    "mode": 11,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "portfolio_serial",
+    "mode": 12,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "persistent_3ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 3,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "persistent_8ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 8,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "maker_6",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "maker_7",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "anticipatory_6",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "anticipatory_7",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 1000
+  },
+  {
+    "name": "baseline",
+    "mode": 3,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "no_rescue",
+    "mode": 5,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_5",
+    "mode": 10,
+    "cap": 5,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_20",
+    "mode": 10,
+    "cap": 20,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_50",
+    "mode": 10,
+    "cap": 50,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_6",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_7",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_serial",
+    "mode": 11,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "portfolio_serial",
+    "mode": 12,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "persistent_3ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 3,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "persistent_8ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 8,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "maker_6",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "maker_7",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "anticipatory_6",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "anticipatory_7",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 5,
+    "capital_usd": 10000
+  },
+  {
+    "name": "baseline",
+    "mode": 3,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "no_rescue",
+    "mode": 5,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_5",
+    "mode": 10,
+    "cap": 5,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_20",
+    "mode": 10,
+    "cap": 20,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_50",
+    "mode": 10,
+    "cap": 50,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_6",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_7",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_serial",
+    "mode": 11,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "portfolio_serial",
+    "mode": 12,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "persistent_3ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 3,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "persistent_8ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 8,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "maker_6",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "maker_7",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "anticipatory_6",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "anticipatory_7",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 1000
+  },
+  {
+    "name": "baseline",
+    "mode": 3,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "no_rescue",
+    "mode": 5,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_5",
+    "mode": 10,
+    "cap": 5,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_20",
+    "mode": 10,
+    "cap": 20,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_50",
+    "mode": 10,
+    "cap": 50,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_6",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_7",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_serial",
+    "mode": 11,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "portfolio_serial",
+    "mode": 12,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "persistent_3ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 3,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "persistent_8ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 8,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "maker_6",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "maker_7",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "anticipatory_6",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "anticipatory_7",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 8,
+    "capital_usd": 10000
+  },
+  {
+    "name": "baseline",
+    "mode": 3,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "no_rescue",
+    "mode": 5,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_5",
+    "mode": 10,
+    "cap": 5,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_20",
+    "mode": 10,
+    "cap": 20,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_cap_50",
+    "mode": 10,
+    "cap": 50,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_6",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_7",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "guarded_serial",
+    "mode": 11,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "portfolio_serial",
+    "mode": 12,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "persistent_3ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 3,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "persistent_8ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 8,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "maker_6",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "maker_7",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "anticipatory_6",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "anticipatory_7",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 1000
+  },
+  {
+    "name": "baseline",
+    "mode": 3,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "no_rescue",
+    "mode": 5,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_5",
+    "mode": 10,
+    "cap": 5,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_20",
+    "mode": 10,
+    "cap": 20,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_cap_50",
+    "mode": 10,
+    "cap": 50,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_6",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_7",
+    "mode": 10,
+    "cap": 0,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "guarded_serial",
+    "mode": 11,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "portfolio_serial",
+    "mode": 12,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "persistent_3ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 3,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "persistent_8ms",
+    "mode": 10,
+    "cap": 0,
+    "strategy": -1,
+    "stability": 8,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "maker_6",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "maker_7",
+    "mode": 13,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "anticipatory_6",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 0,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  },
+  {
+    "name": "anticipatory_7",
+    "mode": 14,
+    "cap": 1,
+    "strategy": 1,
+    "stability": 0,
+    "delay_ms": 12,
+    "capital_usd": 10000
+  }
+]

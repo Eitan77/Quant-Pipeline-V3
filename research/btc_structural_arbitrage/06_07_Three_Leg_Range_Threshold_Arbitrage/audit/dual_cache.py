@@ -10,6 +10,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
+from time import perf_counter
 
 from shared_decode import decoded_rows
 
@@ -63,7 +64,7 @@ def cents(value):
     return int(amount)
 
 
-def triples(events, close, known=None, errors=None):
+def triples(events, close, known=None, errors=None, compatible=None):
     markets = {}
     try:
         with gzip.open(events, "rb") as stream:
@@ -92,6 +93,8 @@ def triples(events, close, known=None, errors=None):
         and int(datetime.fromisoformat(m["close_time"]).timestamp()) == close
         and m.get("floor_strike") is not None
     }
+    if compatible is not None:
+        compatible.update(valid)
     thresholds = {cents(m["floor_strike"]): (ticker, m)
                   for ticker, m in valid.items()
                   if ticker.startswith("KXBTCD-") and m.get("strike_type") == "greater"}
@@ -102,6 +105,24 @@ def triples(events, close, known=None, errors=None):
         high = thresholds.get(cents(m["cap_strike"]))
         if low and high and m["rules_secondary"] == low[1]["rules_secondary"] == high[1]["rules_secondary"]:
             yield ticker, low[0], high[0]
+
+
+def hedge_intervals(triangles, markets, known):
+    """Map accepted range and threshold contracts into strict cent boundaries."""
+    groups = {markets[tri[0]]["rules_secondary"] for tri in triangles}
+    extras = {}
+    for ticker, market in markets.items():
+        if ticker not in known or market.get("rules_secondary") not in groups:
+            continue
+        lower = cents(market["floor_strike"])
+        kind = market.get("strike_type")
+        if ticker.startswith("KXBTCD-") and kind == "greater":
+            extras[ticker] = lower, None
+        elif ticker.startswith("KXBTC-") and kind == "between" and market.get("cap_strike") is not None:
+            upper = cents(market["cap_strike"])
+            if lower <= upper:
+                extras[ticker] = lower - 1, upper
+    return extras
 
 
 def read_checkpoints(raw, errors=None):
@@ -147,18 +168,28 @@ def captured_rows(sources, errors):
             errors[str(item)] = str(exc)
 
 
-def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_root=None):
+def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_root=None, tape=None, all_hedges=False):
     sources = raw if isinstance(raw, list) else [raw]
     raw = sources[0]
     hour = datetime.strptime(raw.name[:11], "%Y%m%dT%H").replace(tzinfo=timezone.utc)
     close = int(hour.timestamp()) + 3600
     metadata_received = {}
+    compatible = {} if all_hedges else None
     source_errors = {}
     triangles = sorted({triangle for item in sources for triangle in
-                        triples(item.with_name(item.name.replace("_raw.", "_events.")), close, metadata_received, source_errors)
+                        triples(item.with_name(item.name.replace("_raw.", "_events.")), close, metadata_received, source_errors, compatible)
                         if all(ticker in metadata_received for ticker in triangle)})
     prefix.with_suffix(".meta").write_text("".join(" ".join(t) + "\n" for t in triangles))
     ids = dict.fromkeys(t for tri in triangles for t in tri)
+    extra = {}
+    if all_hedges:
+        for ticker, interval in sorted(hedge_intervals(triangles, compatible, metadata_received).items()):
+            if ticker not in ids:
+                ids[ticker] = None
+                extra[ticker] = interval
+        with prefix.with_suffix(".meta.hedges").open("w") as file:
+            for ticker, (lower, upper) in extra.items():
+                file.write(f"{ticker} {lower} {upper if upper is not None else '-'}\n")
     ids = {ticker: index for index, ticker in enumerate(ids)}
     books = {}
     visibility = Timeline(prefix.parent, "bot-")
@@ -308,11 +339,29 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
                         last_event[index] = when
                         warm_until[index] = available
 
+    prints = 0
+    tape_markets = 0
+    if publication and tape is not None:
+        from maker_tape import trade_events
+        for ticker, index in ids.items():
+            paths = tape.get(ticker, ())
+            if not paths:
+                continue
+            try:
+                for time, side, price, quantity in trade_events(paths, ticker, (close-3600)*10**9, close*10**9):
+                    execution.append((time, (12, index, 100*side+price, quantity)))
+                    prints += 1
+                tape_markets += 1
+            except (OSError, ValueError, EOFError) as exc:
+                source_errors[f"tape:{ticker}"] = str(exc)
     if publication:
+        sort_started = perf_counter()
         for ext, timeline in ((".exchange", execution), (".bot", visibility)):
-            with prefix.with_suffix(ext).open("wb", buffering=1024**2) as stream:
+            path = prefix.with_suffix(ext)
+            with path.open("wb", buffering=1024**2) as stream:
                 for time, event in timeline.sorted():
                     stream.write(TIMED.pack(time, *event))
+        event_sort_seconds = perf_counter() - sort_started
         combined = ()
     else:
         combined = heapq.merge(execution.sorted(), visibility.sorted(), key=lambda row: row[0])
@@ -341,6 +390,13 @@ def cache(raw, prefix, feed_ms, early_ms, clock_model="recorded_bound", decoded_
                    extra_feed_ms=feed_ms, removal_lead_ms=early_ms,
                    source_files=list(map(str, sources)), source_errors=source_errors,
                    max_receive_clock_offset_ns=max(offsets.values(), default=0), adjusted_receipts=adjusted_receipts, clock_model=clock_model, messages_missing_publication=missing_publication)
+    if publication:
+        receipt["event_sort_backend"] = "cpu"
+        receipt["event_sort_seconds"] = round(event_sort_seconds, 3)
+    if all_hedges:
+        receipt["extra_hedge_markets"] = len(extra)
+    if tape is not None:
+        receipt.update(tape_prints=prints, tape_markets=tape_markets, modeled_markets=len(ids))
     prefix.with_suffix(".json").write_text(json.dumps(receipt, indent=2))
     return receipt
 
